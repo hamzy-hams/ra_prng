@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install build and test dependencies
-        run: python -m pip install --upgrade pip build cython numpy pytest
+        run: python -m pip install --upgrade pip setuptools wheel build cython numpy pytest
 
       - name: Build C binaries, shared libraries, and Cython BitGenerator
         run: make ARCH_FLAGS="-mavx2" all build-ext-bitgen
@@ -32,7 +32,7 @@ jobs:
           if /tmp/ra_core_san --stream singleblock 42 -1 > /dev/null 2>&1; then exit 1; fi
 
       - name: Install legacy package (editable)
-        run: pip install -e '.[dev]'
+        run: pip install --no-build-isolation -e '.[dev]'
 
       - name: Smoke test - legacy ra_prng2 and ctypes binding
         run: |
@@ -50,14 +50,15 @@ jobs:
 
       - name: Verify standalone pip-ra-core sdist and wheel build
         run: |
-          python -m build pip-ra-core --outdir /tmp/ra_core_dist
-          pip install --force-reinstall /tmp/ra_core_dist/ra_core-*.tar.gz
-          python -c "
+          python -m build --no-isolation pip-ra-core --outdir /tmp/ra_core_dist
+          pip install --no-build-isolation --force-reinstall /tmp/ra_core_dist/ra_core-*.tar.gz
+          cd /tmp && python -c "
           import pickle, numpy as np, ra_core
           g = np.random.Generator(ra_core.RaCoreBitGenerator(42))
           g2 = pickle.loads(pickle.dumps(g))
           assert (g.integers(0, 1000, size=64) == g2.integers(0, 1000, size=64)).all()
-          print('sdist install and pickle OK')
+          assert len(g.spawn(3)) == 3
+          print('sdist install, pickle, and spawn OK:', ra_core.__file__)
           "
 
       - name: Verify paper reproducibility manifest
