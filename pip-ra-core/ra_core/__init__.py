@@ -9,7 +9,11 @@ README.md for details and examples of every function/class below.
 import ctypes
 import os
 import struct
+import sys
 from pathlib import Path
+
+if sys.byteorder != "little":
+    raise RuntimeError("ra_core requires a little-endian host")
 
 from . import _engine
 
@@ -59,6 +63,8 @@ def generate(key: int, addr_hi: int, n: int, *, mode: str = "auto") -> bytes:
     mode: "auto" (default) picks "singleblock" for n<=255 (faster fixed-size
     path) and "orbit" otherwise; pass "orbit"/"singleblock" to force one.
     """
+    if n < 0:
+        raise ValueError(f"n must be >= 0, got {n}")
     if n == 0:
         return b""
     if mode == "auto":
@@ -69,7 +75,9 @@ def generate(key: int, addr_hi: int, n: int, *, mode: str = "auto") -> bytes:
     if mode == "singleblock":
         if n > _SINGLEBLOCK_MAX:
             raise ValueError(f"mode='singleblock' only supports n<=255, got n={n}")
-        lib.ra_core_singleblock_into(_mask32(key), _mask32(addr_hi), n, buf)
+        rc = lib.ra_core_singleblock_into(_mask32(key), _mask32(addr_hi), n, buf)
+        if rc != 0:
+            raise ValueError(f"ra_core_singleblock_into failed for n={n}")
     elif mode == "orbit":
         lib.ra_core_orbit_into(_mask32(key), _mask32(addr_hi), n, buf)
     else:
@@ -96,7 +104,9 @@ def generate_x8(keys, addr_his, n: int) -> bytes:
     k_arr = (ctypes.c_uint32 * 8)(*(_mask32(k) for k in keys))
     a_arr = (ctypes.c_uint32 * 8)(*(_mask32(a) for a in addr_his))
     out = (ctypes.c_uint32 * (n * 8))()
-    _engine._lib_handle().ra_core_singleblock_x8_into(k_arr, a_arr, n, out)
+    rc = _engine._lib_handle().ra_core_singleblock_x8_into(k_arr, a_arr, n, out)
+    if rc != 0:
+        raise ValueError(f"ra_core_singleblock_x8_into failed for n={n}")
     return bytes(out)
 
 
@@ -104,6 +114,14 @@ def spawn_streams(key: int, n: int, addr_hi_start: int = 0) -> list:
     """n independent RaCoreEngine streams for the same key, addr_hi =
     addr_hi_start, addr_hi_start+1, ... - safe for parallel/reproducible-
     per-worker generation (each worker gets its own address, no overlap)."""
+    if n < 0:
+        raise ValueError(f"n must be >= 0, got {n}")
+    if not (0 <= addr_hi_start <= 0xFFFFFFFF):
+        raise ValueError(f"addr_hi_start must be in [0, 0xFFFFFFFF], got {addr_hi_start}")
+    if addr_hi_start + n > 0x100000000:
+        raise ValueError(
+            f"addr_hi_start ({addr_hi_start}) + n ({n}) exceeds 32-bit addr_hi space"
+        )
     return [RaCoreEngine(key, addr_hi_start + i) for i in range(n)]
 
 
@@ -122,8 +140,12 @@ def shuffle(seq, key: int) -> list:
     n = len(items)
     if n < 2:
         return items
+    if n > 0xFFFFFFFF:
+        raise ValueError(f"shuffle supports len(seq) <= 0xFFFFFFFF, got {n}")
     idx = (ctypes.c_uint32 * n)()
-    _engine._lib_handle().ra_core_shuffle_indices(_mask32(key), n, idx)
+    rc = _engine._lib_handle().ra_core_shuffle_indices(_mask32(key), n, idx)
+    if rc != 0:
+        raise ValueError(f"ra_core_shuffle_indices failed for n={n}")
     return [items[i] for i in idx]
 
 
@@ -174,11 +196,21 @@ class RaCoreEngine:
     def next(self, n: int) -> bytes:
         """Generate n little-endian uint32 words (as bytes), continuing
         from this engine's current position."""
+        if n < 0:
+            raise ValueError(f"n must be >= 0, got {n}")
         if n == 0:
             return b""
         buf = (ctypes.c_uint32 * n)()
         _engine._lib_handle().ra_core_engine_next(self._state, n, buf)
         return bytes(buf)
+
+    def discard(self, z: int) -> None:
+        """Advance this engine's stream by z 32-bit words without returning them."""
+        if z < 0:
+            raise ValueError(f"z must be >= 0, got {z}")
+        if z == 0:
+            return
+        _engine._lib_handle().ra_core_engine_discard(self._state, z)
 
     def next_u32(self) -> int:
         """Pull a single 32-bit unsigned integer (xoshiro/PCG style).
@@ -197,14 +229,14 @@ class RaCoreEngine:
         return float(_engine._lib_handle().ra_core_engine_next_double(self._state))
 
     def fork(self) -> "RaCoreEngine":
-        """A new, independent RaCoreEngine that has gone through one forced
-        early reseed - this engine (self) is left completely untouched and
-        keeps generating its own trajectory as if fork() had never been
-        called."""
+        """Derive a new independent RaCoreEngine at position 0 from this
+        engine's coordinates, position, and monotonic fork counter. This
+        engine's own output stream is left completely untouched."""
         child = RaCoreEngine._blank()
-        child._key = self._key
-        child._addr_hi = self._addr_hi
-        _engine._lib_handle().ra_core_engine_fork(self._state, child._state)
+        lib = _engine._lib_handle()
+        lib.ra_core_engine_fork(self._state, child._state)
+        child._key = int(lib.ra_core_engine_key(child._state))
+        child._addr_hi = int(lib.ra_core_engine_addr_hi(child._state))
         return child
 
     def save(self, path) -> None:
@@ -231,7 +263,9 @@ class RaCoreEngine:
         self = cls._blank()
         buf = (ctypes.c_uint8 * expected).from_buffer_copy(data)
         lib = _engine._lib_handle()
-        lib.ra_core_engine_load(self._state, buf)
-        self._key = lib.ra_core_engine_key(self._state)
-        self._addr_hi = lib.ra_core_engine_addr_hi(self._state)
+        rc = lib.ra_core_engine_load(self._state, buf)
+        if rc != 0:
+            raise ValueError(f"{path}: corrupt or invalid ra_core_engine_t state")
+        self._key = int(lib.ra_core_engine_key(self._state))
+        self._addr_hi = int(lib.ra_core_engine_addr_hi(self._state))
         return self

@@ -221,3 +221,191 @@ def test_golden_kat_v2_final_vectors():
         assert eng_words[:8] == want_first8
         assert (eng_words[254], eng_words[255], eng_words[256]) == want_boundary
         assert eng.position == 300
+
+
+def test_engine_fork_distinct_across_positions_and_repeats():
+    positions = (0, 1, 2, 3, 50, 254, 255, 256, 257, 510, 511)
+    seen = set()
+    for pos in positions:
+        parent = ra_core.RaCoreEngine(key=42, addr_hi=7)
+        if pos > 0:
+            parent.next(pos)
+        child = parent.fork()
+        assert child.position == 0
+        out = child.next(16)
+        assert out == ra_core.generate(child.key, child.addr_hi, 16, mode="orbit")
+        seen.add(out)
+    assert len(seen) == len(positions)
+
+    parent = ra_core.RaCoreEngine(key=777, addr_hi=3)
+    parent.next(19)
+    children = [parent.fork() for _ in range(4)]
+    child_outs = [c.next(16) for c in children]
+    assert len(set(child_outs)) == 4
+    assert all(c.position == 16 for c in children)
+
+    ref = ra_core.RaCoreEngine(key=777, addr_hi=3)
+    ref.next(19)
+    assert parent.next(32) == ref.next(32)
+
+
+def test_engine_save_load_all_modes_deterministic_and_validated(tmp_path):
+    import struct
+
+    for pos in (0, 1, 2, 3, 130, 254, 255, 256, 511):
+        e1 = ra_core.RaCoreEngine(key=0x12345678, addr_hi=9)
+        e2 = ra_core.RaCoreEngine(key=0x12345678, addr_hi=9)
+        if pos > 0:
+            e1.next(pos)
+            e2.next(pos)
+        p1 = tmp_path / f"state_{pos}_a.bin"
+        p2 = tmp_path / f"state_{pos}_b.bin"
+        e1.save(p1)
+        e2.save(p2)
+        assert p1.read_bytes() == p2.read_bytes()
+
+        restored = ra_core.RaCoreEngine.load(p1)
+        assert restored.key == e1.key
+        assert restored.addr_hi == e1.addr_hi
+        assert restored.position == pos
+        assert restored.next(64) == e1.next(64)
+
+    base = ra_core.RaCoreEngine(key=42, addr_hi=0)
+    base.next(300)
+    valid_path = tmp_path / "valid.bin"
+    base.save(valid_path)
+    raw = bytearray(valid_path.read_bytes())
+
+    corrupt_cases = []
+    # Invalid mode (> 4) at offset 76
+    b = bytearray(raw)
+    b[76] = 99
+    corrupt_cases.append(b)
+    # Mode 4 with out-of-bounds block_pos/block_len (offsets 80, 84)
+    b = bytearray(raw)
+    b[76] = 4
+    struct.pack_into("<II", b, 80, 500, 600)
+    corrupt_cases.append(b)
+    # Mode 3 with out-of-bounds i_cur (offset 32)
+    b = bytearray(raw)
+    b[76] = 3
+    struct.pack_into("<I", b, 8, 1)  # odd step_m
+    struct.pack_into("<I", b, 32, 500)
+    corrupt_cases.append(b)
+    # Mode 3 with illegal even non-zero i_cur = 2
+    b = bytearray(raw)
+    b[76] = 3
+    struct.pack_into("<I", b, 8, 1)  # odd step_m
+    struct.pack_into("<I", b, 32, 2)
+    corrupt_cases.append(b)
+
+    for idx, payload in enumerate(corrupt_cases):
+        bad_path = tmp_path / f"corrupt_{idx}.bin"
+        bad_path.write_bytes(bytes(payload))
+        with pytest.raises(ValueError):
+            ra_core.RaCoreEngine.load(bad_path)
+
+
+def test_engine_u64_double_discard_and_input_validation():
+    ref_words = np.frombuffer(
+        ra_core.generate(0xCAFEBABE, 11, 700, mode="orbit"), dtype="<u4"
+    )
+    e = ra_core.RaCoreEngine(0xCAFEBABE, 11)
+    u64 = e.next_u64()
+    assert u64 == ((int(ref_words[1]) << 32) | int(ref_words[0]))
+    assert e.position == 2
+
+    dbl = e.next_double()
+    want_u64 = (int(ref_words[3]) << 32) | int(ref_words[2])
+    assert 0.0 <= dbl < 1.0
+    assert dbl == (want_u64 >> 11) * (1.0 / 9007199254740992.0)
+    assert e.position == 4
+
+    for z in (0, 1, 2, 7, 254, 255, 256, 600):
+        ed = ra_core.RaCoreEngine(0xCAFEBABE, 11)
+        ed.discard(z)
+        assert ed.position == z
+        assert ed.next_u32() == int(ref_words[z])
+
+    keys = [0, 1, 2, 3, 4, 5, 6, 7]
+    addrs = [7, 6, 5, 4, 3, 2, 1, 0]
+    assert ra_core.generate(1, 0, 0) == b""
+    assert ra_core.generate_x8(keys, addrs, 0) == b""
+    for n in (5, 6, 7, 9):
+        interleaved = np.frombuffer(
+            ra_core.generate_x8(keys, addrs, n), dtype="<u4"
+        ).reshape(n, 8)
+        for lane in range(8):
+            want = np.frombuffer(
+                ra_core.generate(keys[lane], addrs[lane], n, mode="singleblock"),
+                dtype="<u4",
+            )
+            assert (interleaved[:, lane] == want).all()
+
+    with pytest.raises(ValueError):
+        ra_core.generate(1, 0, -1)
+    with pytest.raises(ValueError):
+        ra_core.generate_x8(keys, addrs, -1)
+    with pytest.raises(ValueError):
+        e.next(-1)
+    with pytest.raises(ValueError):
+        e.discard(-1)
+    with pytest.raises(ValueError):
+        ra_core.spawn_streams(1, -1)
+    with pytest.raises(ValueError):
+        ra_core.spawn_streams(1, 4, addr_hi_start=0xFFFFFFFF)
+
+
+def test_numpy_bitgenerator_alignment_stage2_state_pickle_and_spawn():
+    import pickle
+    from ra_core import RaCoreBitGenerator
+
+    # __new__ without __init__ must still hold a valid 64-byte aligned state
+    bare = RaCoreBitGenerator.__new__(RaCoreBitGenerator)
+    assert bare.position == 0
+    assert "RaCoreBitGenerator(" in repr(bare)
+
+    bg = RaCoreBitGenerator(42, 5)
+    assert bg.ctypes.state.value % 64 == 0
+
+    # Cross Stage 1 -> Stage 2 (> 255 words)
+    drawn = bg.random_raw(300)
+    e = ra_core.RaCoreEngine(42, 5)
+    ref_words = np.frombuffer(e.next(600), dtype="<u4").astype(np.uint64)
+    ref = (ref_words[1::2] << 32) | ref_words[0::2]
+    assert (drawn == ref).all()
+    assert bg.position == 600
+
+    # .state getter/setter roundtrip + invalid state rejection
+    saved = bg.state
+    bg_restored = RaCoreBitGenerator(0, 0)
+    bg_restored.state = saved
+    assert bg_restored.key == 42
+    assert bg_restored.addr_hi == 5
+    assert bg_restored.position == 600
+    assert (bg.random_raw(32) == bg_restored.random_raw(32)).all()
+
+    bad = bytearray(saved["state"])
+    bad[76] = 99
+    with pytest.raises(ValueError):
+        bg_restored.state = {"bit_generator": "RaCoreBitGenerator", "state": bytes(bad)}
+
+    # Pickle roundtrip on BitGenerator and numpy.random.Generator
+    bg_p = pickle.loads(pickle.dumps(bg))
+    assert (bg.random_raw(16) == bg_p.random_raw(16)).all()
+
+    gen = np.random.Generator(RaCoreBitGenerator(99, 1))
+    gen.integers(0, 1000, size=10)
+    gen_p = pickle.loads(pickle.dumps(gen))
+    assert (gen.integers(0, 1000, size=64) == gen_p.integers(0, 1000, size=64)).all()
+
+    # Entropy init, SeedSequence init, and .spawn()
+    bg_ent = RaCoreBitGenerator()
+    assert len(bg_ent.random_raw(4)) == 4
+    ss = np.random.SeedSequence(2026)
+    bg_ss1 = RaCoreBitGenerator(ss)
+    bg_ss2 = RaCoreBitGenerator(np.random.SeedSequence(2026))
+    assert (bg_ss1.random_raw(16) == bg_ss2.random_raw(16)).all()
+    children = bg.spawn(4)
+    outs = [tuple(c.random_raw(8).tolist()) for c in children]
+    assert len(set(outs)) == 4

@@ -8,12 +8,23 @@ shared library built by `pip install .` (packaged install) or
 """
 
 import ctypes
+import sys
 from pathlib import Path
 
+
+def _shared_lib_name() -> str:
+    if sys.platform == "darwin":
+        return "libra_core_engine.dylib"
+    if sys.platform == "win32":
+        return "ra_core_engine.dll"
+    return "libra_core_engine.so"
+
+
+_LIB_NAME = _shared_lib_name()
 _MODULE_DIR = Path(__file__).resolve().parent
-_INSTALLED_LIB_PATH = _MODULE_DIR / "libra_core_engine.so"  # pip install case
+_INSTALLED_LIB_PATH = _MODULE_DIR / _LIB_NAME  # pip install case
 _REPO_ROOT = _MODULE_DIR.parents[1]  # pip-ra-core/ra_core/ -> pip-ra-core/ -> repo root
-_DEV_LIB_PATH = _REPO_ROOT / "build" / "lib" / "libra_core_engine.so"  # make build-ext-core case
+_DEV_LIB_PATH = _REPO_ROOT / "build" / "lib" / _LIB_NAME  # make build-ext-core case
 
 
 def _find_lib_path() -> Path:
@@ -22,10 +33,10 @@ def _find_lib_path() -> Path:
     if _DEV_LIB_PATH.exists():
         return _DEV_LIB_PATH
     raise FileNotFoundError(
-        f"libra_core_engine.so not found at {_INSTALLED_LIB_PATH} or {_DEV_LIB_PATH}. "
+        f"{_LIB_NAME} not found at {_INSTALLED_LIB_PATH} or {_DEV_LIB_PATH}. "
         "In a dev checkout, run `make build-ext-core`. If this package was "
-        "installed via pip, gcc was likely missing at install time - "
-        "reinstall after installing gcc."
+        "installed via pip, a C compiler was likely missing at install time - "
+        "reinstall after installing a C compiler."
     )
 
 
@@ -48,7 +59,7 @@ def _load_library() -> ctypes.CDLL:
     lib.ra_core_singleblock_into.argtypes = [
         ctypes.c_uint32, ctypes.c_uint32, ctypes.c_size_t, ctypes.POINTER(ctypes.c_uint32),
     ]
-    lib.ra_core_singleblock_into.restype = None
+    lib.ra_core_singleblock_into.restype = ctypes.c_int
 
     lib.ra_core_singleblock_x8_into.argtypes = [
         ctypes.POINTER(ctypes.c_uint32),
@@ -56,7 +67,7 @@ def _load_library() -> ctypes.CDLL:
         ctypes.c_size_t,
         ctypes.POINTER(ctypes.c_uint32),
     ]
-    lib.ra_core_singleblock_x8_into.restype = None
+    lib.ra_core_singleblock_x8_into.restype = ctypes.c_int
 
     lib.ra_core_engine_struct_size.argtypes = []
     lib.ra_core_engine_struct_size.restype = ctypes.c_size_t
@@ -78,6 +89,9 @@ def _load_library() -> ctypes.CDLL:
     lib.ra_core_engine_next_double.argtypes = [ctypes.c_void_p]
     lib.ra_core_engine_next_double.restype = ctypes.c_double
 
+    lib.ra_core_engine_discard.argtypes = [ctypes.c_void_p, ctypes.c_uint64]
+    lib.ra_core_engine_discard.restype = None
+
     lib.ra_core_engine_position.argtypes = [ctypes.c_void_p]
     lib.ra_core_engine_position.restype = ctypes.c_uint64
 
@@ -94,12 +108,12 @@ def _load_library() -> ctypes.CDLL:
     lib.ra_core_engine_save.restype = None
 
     lib.ra_core_engine_load.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint8)]
-    lib.ra_core_engine_load.restype = None
+    lib.ra_core_engine_load.restype = ctypes.c_int
 
     lib.ra_core_shuffle_indices.argtypes = [
         ctypes.c_uint32, ctypes.c_size_t, ctypes.POINTER(ctypes.c_uint32),
     ]
-    lib.ra_core_shuffle_indices.restype = None
+    lib.ra_core_shuffle_indices.restype = ctypes.c_int
 
     return lib
 

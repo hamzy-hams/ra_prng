@@ -9,12 +9,23 @@ Requires the shared library built by `make build-ext`
 """
 
 import ctypes
+import sys
 from pathlib import Path
 
+
+def _shared_lib_name() -> str:
+    if sys.platform == "darwin":
+        return "libra_prng2.dylib"
+    if sys.platform == "win32":
+        return "ra_prng2.dll"
+    return "libra_prng2.so"
+
+
+_LIB_NAME = _shared_lib_name()
 _MODULE_DIR = Path(__file__).resolve().parent
-_INSTALLED_LIB_PATH = _MODULE_DIR / "libra_prng2.so"  # pip install case
+_INSTALLED_LIB_PATH = _MODULE_DIR / _LIB_NAME  # pip install case
 _REPO_ROOT = _MODULE_DIR.parents[1]
-_DEV_LIB_PATH = _REPO_ROOT / "build" / "lib" / "libra_prng2.so"  # make build-ext case
+_DEV_LIB_PATH = _REPO_ROOT / "build" / "lib" / _LIB_NAME  # make build-ext case
 
 
 def _find_lib_path() -> Path:
@@ -23,10 +34,10 @@ def _find_lib_path() -> Path:
     if _DEV_LIB_PATH.exists():
         return _DEV_LIB_PATH
     raise FileNotFoundError(
-        f"libra_prng2.so not found at {_INSTALLED_LIB_PATH} or {_DEV_LIB_PATH}. "
+        f"{_LIB_NAME} not found at {_INSTALLED_LIB_PATH} or {_DEV_LIB_PATH}. "
         "In a dev checkout, run `make build-ext`. If this package was "
-        "installed via pip, gcc was likely missing at install time - "
-        "reinstall after installing gcc."
+        "installed via pip, a C compiler was likely missing at install time - "
+        "reinstall after installing a C compiler."
     )
 
 

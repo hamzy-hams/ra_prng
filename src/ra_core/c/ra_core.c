@@ -17,12 +17,24 @@
 // Copyright (c) 2025-2026 Hamas A. Rahman (derivative research variant)
 // Licensed under CC BY-NC-SA 4.0, matching the original this derives from.
 
+#if !defined(_POSIX_C_SOURCE) || _POSIX_C_SOURCE < 200809L
+#undef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
+
+#include <errno.h>
+#include <limits.h>
+#include <stdalign.h>
+#include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdint.h>
-#include <stdbool.h>
 #include <string.h>
 #include <time.h>
+
+#if defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && (__BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__)
+#error "ra_core requires a little-endian target architecture"
+#endif
 
 #include "ra_core.h"
 
@@ -41,7 +53,12 @@ uint32_t ra_core_singleblock(uint32_t key, uint32_t addr_hi, size_t rng, FILE *r
         fwrite(buf, sizeof(uint32_t), rng, raw_stream);
     } else {
         uint32_t sink = buf[rng - 1u];
+#if defined(__GNUC__) || defined(__clang__)
         __asm__ volatile("" : "+r"(sink));
+#else
+        volatile uint32_t vsink = sink;
+        (void)vsink;
+#endif
     }
     return cons;
 }
@@ -69,7 +86,12 @@ uint32_t ra_core_orbit(uint32_t key, uint32_t addr_hi, size_t rng, FILE *raw_str
             fwrite(cycle_buf, sizeof(uint32_t), emitted, raw_stream);
         } else if (emitted > 0) {
             uint32_t sink = cycle_buf[emitted - 1u];
+#if defined(__GNUC__) || defined(__clang__)
             __asm__ volatile("" : "+r"(sink));
+#else
+            volatile uint32_t vsink = sink;
+            (void)vsink;
+#endif
         }
         if (done) return cons;
     }
@@ -81,12 +103,19 @@ uint32_t ra_core_orbit(uint32_t key, uint32_t addr_hi, size_t rng, FILE *raw_str
 // ----------------------------------------------------------------------
 
 typedef uint32_t (*core_fn_t)(uint32_t key, uint32_t addr_hi, size_t rng, FILE *raw_stream);
+typedef uint32_t (*core_buf_fn_t)(uint32_t key, uint32_t addr_hi, size_t rng, uint32_t *out_buf);
 
-typedef struct { const char *name; core_fn_t fn; long max_rng; } core_entry_t;
+#if !defined(RA_CORE_NO_MAIN)
+typedef struct {
+    const char *name;
+    core_fn_t fn;
+    core_buf_fn_t buf_fn;
+    long max_rng;
+} core_entry_t;
 
 static const core_entry_t CORES[] = {
-    { "orbit", ra_core_orbit, -1 },        // -1 == no cap
-    { "singleblock", ra_core_singleblock, RA_MAX_SINGLE },
+    { "orbit", ra_core_orbit, ra_orbit_v2_buf, -1 },        // -1 == no cap
+    { "singleblock", ra_core_singleblock, ra_singleblock_v2_buf, RA_MAX_SINGLE },
 };
 
 static const core_entry_t *find_core(const char *name) {
@@ -101,7 +130,32 @@ static const core_entry_t *find_core(const char *name) {
     exit(1);
 }
 
-static void validate_keys(uint32_t *keys, int *nkeys_out) {
+static bool parse_u32(const char *s, uint32_t *out) {
+    if (!s || *s == '\0' || *s == '-') return false;
+    errno = 0;
+    char *end = NULL;
+    unsigned long long val = strtoull(s, &end, 0);
+    if (errno == ERANGE || end == s || *end != '\0' || val > (unsigned long long)UINT32_MAX) {
+        return false;
+    }
+    *out = (uint32_t)val;
+    return true;
+}
+
+static bool parse_size(const char *s, size_t *out) {
+    if (!s || *s == '\0' || *s == '-') return false;
+    errno = 0;
+    char *end = NULL;
+    unsigned long long val = strtoull(s, &end, 0);
+    if (errno == ERANGE || end == s || *end != '\0' || val > (unsigned long long)SIZE_MAX) {
+        return false;
+    }
+    *out = (size_t)val;
+    return true;
+}
+#endif
+
+static inline void validate_keys(uint32_t *keys, int *nkeys_out) {
     int nkeys = 0;
     keys[nkeys++] = 0u;
     keys[nkeys++] = 0xFFFFFFFFu;
@@ -113,13 +167,11 @@ static void validate_keys(uint32_t *keys, int *nkeys_out) {
     *nkeys_out = nkeys;
 }
 
-static uint32_t checksum_key_core(core_fn_t fn, uint32_t key) {
+static inline uint32_t checksum_key_core(core_buf_fn_t fn, uint32_t key) {
     uint32_t chk = 0;
     uint32_t buf[256];
     for (size_t n = 1; n <= 255; ++n) {
-        FILE *fs = fmemopen(buf, n * sizeof(uint32_t) + 1, "wb");
-        fn(key, 0u, n, fs); // addr_hi=0: KAT baseline == "single global address"
-        fclose(fs);
+        fn(key, 0u, n, buf); // addr_hi=0: KAT baseline == "single global address"
         for (size_t j = 0; j < n; ++j) {
             chk = rot32(chk ^ buf[j], 7) + 0x9E3779B9u;
         }
@@ -127,36 +179,36 @@ static uint32_t checksum_key_core(core_fn_t fn, uint32_t key) {
     return chk;
 }
 
-// Golden KAT checksums for ra_core v2 Final (W2_D2_xag_opt + Opsi_A3, 2026-11-04)
-// across all 39 canonical test keys x n in 1..255 at addr_hi = 0.
-static const uint32_t SINGLEBLOCK_KAT_CHECKSUMS[39] = {
-    0xa601a39bu, 0x0e36cdc1u, 0x83538c63u, 0xdeb93947u, 0x41b26d19u, 0xe0b632cbu,
-    0x32404898u, 0xa601a39bu, 0x26af61fbu, 0xe0fa072bu, 0x501c821au, 0xaa9cfd6cu,
-    0x37f6fb8cu, 0x795ce40fu, 0x6583fe64u, 0x31ea64fdu, 0xd7da1f0du, 0xbdb7e501u,
-    0xe89da650u, 0xe8a2df45u, 0x2eace98cu, 0xdfd593e0u, 0xa2a37cdbu, 0x6261f9e0u,
-    0xef58d066u, 0x2b79c0f6u, 0x6f79b53bu, 0x6125cc8cu, 0x4f486283u, 0xfc7a7088u,
-    0x63da1252u, 0xd2450c85u, 0xcd355550u, 0x6c08b053u, 0xd2b8d748u, 0x3b05bb20u,
-    0xe57c7ef6u, 0xd1176e47u, 0xd104e8b7u,
-};
+static inline int run_validate(void) {
+    // Golden KAT checksums for ra_core v2 Final (W2_D2_xag_opt + Opsi_A3, 2026-11-04)
+    // across all 39 canonical test keys x n in 1..255 at addr_hi = 0.
+    static const uint32_t SINGLEBLOCK_KAT_CHECKSUMS[39] = {
+        0xa601a39bu, 0x0e36cdc1u, 0x83538c63u, 0xdeb93947u, 0x41b26d19u, 0xe0b632cbu,
+        0x32404898u, 0xa601a39bu, 0x26af61fbu, 0xe0fa072bu, 0x501c821au, 0xaa9cfd6cu,
+        0x37f6fb8cu, 0x795ce40fu, 0x6583fe64u, 0x31ea64fdu, 0xd7da1f0du, 0xbdb7e501u,
+        0xe89da650u, 0xe8a2df45u, 0x2eace98cu, 0xdfd593e0u, 0xa2a37cdbu, 0x6261f9e0u,
+        0xef58d066u, 0x2b79c0f6u, 0x6f79b53bu, 0x6125cc8cu, 0x4f486283u, 0xfc7a7088u,
+        0x63da1252u, 0xd2450c85u, 0xcd355550u, 0x6c08b053u, 0xd2b8d748u, 0x3b05bb20u,
+        0xe57c7ef6u, 0xd1176e47u, 0xd104e8b7u,
+    };
 
-static const uint32_t ORBIT_KAT_CHECKSUMS[39] = {
-    0xa601a39bu, 0x0e36cdc1u, 0x83538c63u, 0xdeb93947u, 0x41b26d19u, 0xe0b632cbu,
-    0x32404898u, 0xa601a39bu, 0x26af61fbu, 0xe0fa072bu, 0x501c821au, 0xaa9cfd6cu,
-    0x37f6fb8cu, 0x795ce40fu, 0x6583fe64u, 0x31ea64fdu, 0xd7da1f0du, 0xbdb7e501u,
-    0xe89da650u, 0xe8a2df45u, 0x2eace98cu, 0xdfd593e0u, 0xa2a37cdbu, 0x6261f9e0u,
-    0xef58d066u, 0x2b79c0f6u, 0x6f79b53bu, 0x6125cc8cu, 0x4f486283u, 0xfc7a7088u,
-    0x63da1252u, 0xd2450c85u, 0xcd355550u, 0x6c08b053u, 0xd2b8d748u, 0x3b05bb20u,
-    0xe57c7ef6u, 0xd1176e47u, 0xd104e8b7u,
-};
+    static const uint32_t ORBIT_KAT_CHECKSUMS[39] = {
+        0xa601a39bu, 0x0e36cdc1u, 0x83538c63u, 0xdeb93947u, 0x41b26d19u, 0xe0b632cbu,
+        0x32404898u, 0xa601a39bu, 0x26af61fbu, 0xe0fa072bu, 0x501c821au, 0xaa9cfd6cu,
+        0x37f6fb8cu, 0x795ce40fu, 0x6583fe64u, 0x31ea64fdu, 0xd7da1f0du, 0xbdb7e501u,
+        0xe89da650u, 0xe8a2df45u, 0x2eace98cu, 0xdfd593e0u, 0xa2a37cdbu, 0x6261f9e0u,
+        0xef58d066u, 0x2b79c0f6u, 0x6f79b53bu, 0x6125cc8cu, 0x4f486283u, 0xfc7a7088u,
+        0x63da1252u, 0xd2450c85u, 0xcd355550u, 0x6c08b053u, 0xd2b8d748u, 0x3b05bb20u,
+        0xe57c7ef6u, 0xd1176e47u, 0xd104e8b7u,
+    };
 
-static int run_validate(void) {
     uint32_t keys[2 + 5 + 32];
     int nkeys = 0;
     validate_keys(keys, &nkeys);
 
     long sb_mismatches = 0;
     for (int ki = 0; ki < nkeys; ++ki) {
-        uint32_t got = checksum_key_core(ra_core_singleblock, keys[ki]);
+        uint32_t got = checksum_key_core(ra_singleblock_v2_buf, keys[ki]);
         uint32_t want = SINGLEBLOCK_KAT_CHECKSUMS[ki];
         if (got != want) {
             ++sb_mismatches;
@@ -169,7 +221,7 @@ static int run_validate(void) {
 
     long orbit_mismatches = 0;
     for (int ki = 0; ki < nkeys; ++ki) {
-        uint32_t got = checksum_key_core(ra_core_orbit, keys[ki]);
+        uint32_t got = checksum_key_core(ra_orbit_v2_buf, keys[ki]);
         uint32_t want = ORBIT_KAT_CHECKSUMS[ki];
         if (got != want) {
             ++orbit_mismatches;
@@ -191,17 +243,25 @@ static int run_validate(void) {
 }
 
 #if !defined(RA_CORE_NO_MAIN)
+static void print_usage(FILE *out, const char *prog) {
+    fprintf(out,
+        "Usage:\n"
+        "  %s validate\n"
+        "  %s checksum-gen <core>\n"
+        "  %s --stream <core> <key> <n>              (addr_hi implied 0)\n"
+        "  %s --stream <core> <key> <addr_hi> <n>     (explicit addr_hi)\n"
+        "Cores: orbit singleblock (singleblock valid only for rng in [1,255])\n",
+        prog, prog, prog, prog);
+}
+
 int main(int argc, char **argv) {
     if (argc < 2) {
-        fprintf(stderr,
-            "Usage:\n"
-            "  %s validate\n"
-            "  %s checksum-gen <core>\n"
-            "  %s --stream <core> <key> <n>              (addr_hi implied 0)\n"
-            "  %s --stream <core> <key> <addr_hi> <n>     (explicit addr_hi)\n"
-            "Cores: orbit singleblock (singleblock valid only for rng in [1,255])\n",
-            argv[0], argv[0], argv[0], argv[0]);
+        print_usage(stderr, argv[0]);
         return 1;
+    }
+    if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {
+        print_usage(stdout, argv[0]);
+        return 0;
     }
 
     if (strcmp(argv[1], "validate") == 0) {
@@ -216,26 +276,39 @@ int main(int argc, char **argv) {
         printf("static const uint32_t %s_KAT_CHECKSUMS[%d] = {\n",
                strcmp(core->name, "orbit") == 0 ? "ORBIT" : "SINGLEBLOCK", nkeys);
         for (int ki = 0; ki < nkeys; ++ki) {
-            uint32_t chk = checksum_key_core(core->fn, keys[ki]);
+            uint32_t chk = checksum_key_core(core->buf_fn, keys[ki]);
             printf("    0x%08xu,%s", chk, (ki % 6 == 5) ? "\n" : " ");
         }
         printf("\n};\n");
         return 0;
     }
 
-    if (strcmp(argv[1], "--stream") == 0 && argc >= 5) {
+    if (strcmp(argv[1], "--stream") == 0 && (argc == 5 || argc == 6)) {
         const core_entry_t *core = find_core(argv[2]);
-        uint32_t key = (uint32_t)strtoul(argv[3], NULL, 0);
+        uint32_t key = 0u;
         uint32_t addr_hi = 0u;
-        size_t rng;
+        size_t rng = 0u;
+        if (!parse_u32(argv[3], &key)) {
+            fprintf(stderr, "--stream: invalid key '%s'\n", argv[3]);
+            return 1;
+        }
         if (argc == 5) {
-            rng = (size_t)strtoull(argv[4], NULL, 0);
+            if (!parse_size(argv[4], &rng)) {
+                fprintf(stderr, "--stream: invalid n '%s'\n", argv[4]);
+                return 1;
+            }
         } else {
-            addr_hi = (uint32_t)strtoul(argv[4], NULL, 0);
-            rng = (size_t)strtoull(argv[5], NULL, 0);
+            if (!parse_u32(argv[4], &addr_hi)) {
+                fprintf(stderr, "--stream: invalid addr_hi '%s'\n", argv[4]);
+                return 1;
+            }
+            if (!parse_size(argv[5], &rng)) {
+                fprintf(stderr, "--stream: invalid n '%s'\n", argv[5]);
+                return 1;
+            }
         }
 
-        if (core->max_rng >= 0 && (long)rng > core->max_rng) {
+        if (core->max_rng >= 0 && rng > (size_t)core->max_rng) {
             fprintf(stderr,
                 "--stream: n=%zu exceeds core '%s' max_rng=%ld.\n",
                 rng, core->name, core->max_rng);
@@ -243,10 +316,11 @@ int main(int argc, char **argv) {
         }
 
         struct timespec t0, t1;
-        clock_gettime(CLOCK_MONOTONIC, &t0);
+        timespec_get(&t0, TIME_UTC);
         uint32_t last_cons = core->fn(key, addr_hi, rng, stdout);
-        clock_gettime(CLOCK_MONOTONIC, &t1);
-        double elapsed = (t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) / 1e9;
+        timespec_get(&t1, TIME_UTC);
+        double elapsed = (double)(t1.tv_sec - t0.tv_sec)
+                       + (double)(t1.tv_nsec - t0.tv_nsec) / 1e9;
 
         fprintf(stderr, "Streamed %zu pseudorandom outputs in %.3f seconds\n", rng, elapsed);
         fprintf(stderr, "Last cons from RNGing: %u\n", last_cons);

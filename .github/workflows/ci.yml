@@ -17,17 +17,26 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Build C binaries and shared library
-        run: make build-c build-ext
+      - name: Install build and test dependencies
+        run: python -m pip install --upgrade pip build cython numpy pytest
 
-      - name: Install package (editable)
-        run: make dev-install
+      - name: Build C binaries, shared libraries, and Cython BitGenerator
+        run: make ARCH_FLAGS="-mavx2" all build-ext-bitgen
 
-      - name: Smoke test - Python module import
-        run: python -c "import ra_prng2; print(ra_prng2.rot32(1, 1))"
-
-      - name: Smoke test - ctypes binding
+      - name: Strict ISO C11 and ASan/UBSan verification
         run: |
+          gcc -std=c11 -O3 -mavx2 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Wstrict-prototypes -Isrc/ra_core/c -fsyntax-only src/ra_core/c/ra_core.c src/ra_core/c/ra_core_engine.c
+          gcc -std=c11 -O2 -g -mavx2 -fsanitize=address,undefined -fno-sanitize-recover=all -Wall -Wextra -Wpedantic src/ra_core/c/ra_core.c -o /tmp/ra_core_san
+          /tmp/ra_core_san validate
+          /tmp/ra_core_san --help > /dev/null
+          if /tmp/ra_core_san --stream singleblock 42 -1 > /dev/null 2>&1; then exit 1; fi
+
+      - name: Install legacy package (editable)
+        run: pip install -e '.[dev]'
+
+      - name: Smoke test - legacy ra_prng2 and ctypes binding
+        run: |
+          python -c "import ra_prng2; print(ra_prng2.rot32(1, 1))"
           python -c "
           from bindings.cpython._ra_prng2 import RaPrng2
           r = RaPrng2(seed=42)
@@ -36,5 +45,20 @@ jobs:
           print('ctypes binding OK:', v)
           "
 
-      - name: Run test suite
-        run: make test
+      - name: Run full test suite (ra_core validate, legacy tests, pip-ra-core tests)
+        run: make ARCH_FLAGS="-mavx2" test
+
+      - name: Verify standalone pip-ra-core sdist and wheel build
+        run: |
+          python -m build pip-ra-core --outdir /tmp/ra_core_dist
+          pip install --force-reinstall /tmp/ra_core_dist/ra_core-*.tar.gz
+          python -c "
+          import pickle, numpy as np, ra_core
+          g = np.random.Generator(ra_core.RaCoreBitGenerator(42))
+          g2 = pickle.loads(pickle.dumps(g))
+          assert (g.integers(0, 1000, size=64) == g2.integers(0, 1000, size=64)).all()
+          print('sdist install and pickle OK')
+          "
+
+      - name: Verify paper reproducibility manifest
+        run: sha256sum -c research/2026-9_ra-core-paper/MANIFEST.sha256

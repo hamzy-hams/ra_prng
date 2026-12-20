@@ -7,11 +7,20 @@
 //   - 8-Way AVX2 SIMD Batch Generator (`ra_core_singleblock_x8_into` / `ra_core_x8`):
 //     100% bit-exact lockstep 8-lane vector evaluation (`u32x8`) on Opsi_A3.
 
-#include <stdalign.h>
+#if !defined(_POSIX_C_SOURCE) || _POSIX_C_SOURCE < 200809L
+#undef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#endif
 
-#define main ra_core_unused_main
+#include <stdalign.h>
+#include <stdlib.h>
+#if defined(_WIN32)
+#include <malloc.h>
+#endif
+
+#define RA_CORE_NO_MAIN
 #include "ra_core.c"
-#undef main
+#undef RA_CORE_NO_MAIN
 
 #include "ra_core_engine.h"
 
@@ -23,13 +32,11 @@ uint32_t ra_core_eval_k1(uint32_t key, uint32_t addr_hi) {
     return ra_eval_k1_word(key, addr_hi);
 }
 
-void ra_core_singleblock_into(uint32_t key, uint32_t addr_hi, size_t rng, uint32_t *out) {
-    if (rng == 0) return;
-    if (rng > (size_t)RA_MAX_SINGLE) {
-        fprintf(stderr, "ra_core_singleblock_into: rng=%zu > %d out of scope\n", rng, RA_MAX_SINGLE);
-        abort();
-    }
+int ra_core_singleblock_into(uint32_t key, uint32_t addr_hi, size_t rng, uint32_t *out) {
+    if (rng == 0) return 0;
+    if (rng > (size_t)RA_MAX_SINGLE || out == NULL) return -1;
     (void)ra_singleblock_v2_buf(key, addr_hi, rng, out);
+    return 0;
 }
 
 void ra_core_orbit_into(uint32_t key, uint32_t addr_hi, size_t rng, uint32_t *out) {
@@ -70,10 +77,12 @@ static inline __attribute__((always_inline)) void ra_derive_m_x8_A3(
     *step_m_out = ((km_k + km_p) * 0x06a0dd9bu) | 1u;
 }
 
-void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his[8],
-                                 size_t rng, uint32_t *out_interleaved) {
-    if (rng == 0) return;
-    if (rng > (size_t)RA_MAX_SINGLE) abort();
+int ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his[8],
+                                size_t rng, uint32_t *out_interleaved) {
+    if (rng == 0) return 0;
+    if (rng > (size_t)RA_MAX_SINGLE || keys == NULL || addr_his == NULL || out_interleaved == NULL) {
+        return -1;
+    }
 
     u32x8 vkey, vaddr;
     memcpy(&vkey, keys, 32);
@@ -91,7 +100,7 @@ void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his
         u32x8 c = rot32_x8((a >> 13) ^ a, b);
         c ^= c >> 17u;
         memcpy(out_interleaved, &c, 32);
-        return;
+        return 0;
     }
 
     if (rng == 2) {
@@ -114,7 +123,7 @@ void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his
         c_1 ^= c_1 >> 17u;
         memcpy(out_interleaved,     &c_0, 32);
         memcpy(out_interleaved + 8, &c_1, 32);
-        return;
+        return 0;
     }
 
     if (rng <= 4) {
@@ -144,7 +153,7 @@ void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his
             memcpy(out + 8, &c_1, 32);
             out += 16;
             rem -= 2u;
-            if (rem == 0u) return;
+            if (rem == 0u) return 0;
             s = s_2;
             d0 = c_0 & (uint32_t)RA_MASK;
             d1 = c_1 & (uint32_t)RA_MASK;
@@ -159,7 +168,7 @@ void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his
         u32x8 c_0 = rot32_x8((a_0 >> 13) ^ a_0, b_0);
         c_0 ^= c_0 >> 17u;
         memcpy(out, &c_0, 32);
-        return;
+        return 0;
     }
 
     alignas(32) u32x8 M[RA_N];
@@ -199,7 +208,7 @@ void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his
     }
 
     rem -= 7u;
-    if ((int32_t)rem <= 0) return;
+    if ((int32_t)rem <= 0) return 0;
 
     u32x8 o_term7 = m1 << 7;
     for (;;) {
@@ -220,11 +229,12 @@ void ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his
         d_use = d;
         d = d_next;
     }
+    return 0;
 }
 
-void ra_core_x8(const uint32_t keys[8], const uint32_t addr_his[8],
-                size_t rng, uint32_t *out_interleaved) {
-    ra_core_singleblock_x8_into(keys, addr_his, rng, out_interleaved);
+int ra_core_x8(const uint32_t keys[8], const uint32_t addr_his[8],
+               size_t rng, uint32_t *out_interleaved) {
+    return ra_core_singleblock_x8_into(keys, addr_his, rng, out_interleaved);
 }
 
 // ----------------------------------------------------------------------
@@ -259,12 +269,36 @@ struct ra_core_engine_s {
     uint32_t block_len;
     uint64_t it;
     uint8_t  d_hist[RA_N];
+    uint32_t fork_seq;
     alignas(64) uint32_t L[RA_N];
     alignas(64) uint32_t M[RA_N + 8];
     uint32_t block_buf[RA_N];
 };
 
+_Static_assert(sizeof(ra_core_engine_t) == 3520u, "ra_core_engine_t size must remain 3520 bytes");
+
 size_t ra_core_engine_struct_size(void) { return sizeof(ra_core_engine_t); }
+
+ra_core_engine_t *ra_core_engine_alloc(void) {
+#if defined(_WIN32)
+    return (ra_core_engine_t *)_aligned_malloc(sizeof(ra_core_engine_t), 64u);
+#else
+    void *p = NULL;
+    if (posix_memalign(&p, 64u, sizeof(ra_core_engine_t)) != 0) {
+        return NULL;
+    }
+    return (ra_core_engine_t *)p;
+#endif
+}
+
+void ra_core_engine_free(ra_core_engine_t *e) {
+    if (!e) return;
+#if defined(_WIN32)
+    _aligned_free(e);
+#else
+    free(e);
+#endif
+}
 
 static void ra_core_engine_fill_block(ra_core_engine_t *e) {
     uint64_t cnt = (uint64_t)RA_N;
@@ -305,6 +339,7 @@ void ra_core_engine_init(ra_core_engine_t *e, uint32_t key, uint32_t addr_hi) {
     e->key = key;
     e->addr_hi = addr_hi;
     e->mode = 0u;
+    e->fork_seq = 0u;
 }
 
 uint32_t ra_core_engine_next_u32(ra_core_engine_t *e) {
@@ -416,7 +451,9 @@ uint32_t ra_core_engine_next_u32(ra_core_engine_t *e) {
         e->m_ring[2] = 0u;
         e->m_ring[3] = 0u;
         e->m_ring[4] = 0u;
+        e->m_ring[5] = 0u;
         e->m_ring[7] = m255;
+        e->cached_word = 0u;
 
         uint32_t acc_m = 255u * step_m;
         uint32_t m254  = rot32(acc_m, k_mix ^ 254u);
@@ -456,7 +493,7 @@ uint64_t ra_core_engine_next_u64(ra_core_engine_t *e) {
 }
 
 double ra_core_engine_next_double(ra_core_engine_t *e) {
-    return (ra_core_engine_next_u64(e) >> 11) * (1.0 / 9007199254740992.0);
+    return (double)(ra_core_engine_next_u64(e) >> 11) * (1.0 / 9007199254740992.0);
 }
 
 void ra_core_engine_next(ra_core_engine_t *e, size_t n, uint32_t *out) {
@@ -515,42 +552,101 @@ uint64_t ra_core_engine_position(const ra_core_engine_t *e) {
 uint32_t ra_core_engine_key(const ra_core_engine_t *e) { return e->key; }
 uint32_t ra_core_engine_addr_hi(const ra_core_engine_t *e) { return e->addr_hi; }
 
-void ra_core_engine_fork(const ra_core_engine_t *src, ra_core_engine_t *child) {
-    *child = *src;
-    if (child->mode == 0u) {
-        ra_init_orbit_v2(child->L, child->M, child->key, child->addr_hi, &child->cons);
-        child->it = 0ULL;
-    } else if (child->mode < 4u) {
-        while (!(child->mode == 3u && child->i_cur == 0u)) {
-            (void)ra_core_engine_next_u32(child);
-        }
-        uint32_t k_mix = 0u;
-        ra_init_orbit_v2(child->L, child->M, child->key, child->addr_hi, &k_mix);
-        for (uint32_t i = (uint32_t)RA_MAX_SINGLE; i >= 1u; --i) {
-            uint8_t d_use = child->d_hist[i];
-            uint32_t tmp = child->L[i];
-            uint32_t li_new = child->L[d_use];
-            child->L[i] = li_new;
-            child->L[d_use] = tmp;
-            child->M[i + 7u] += li_new;
-        }
-        END_CYCLE_M_W2(child->M, child->L);
-        child->cons = k_mix ^ (child->cached_word + child->s + child->L[0]);
-        child->it = 1ULL;
+void ra_core_engine_fork(ra_core_engine_t *src, ra_core_engine_t *child) {
+    uint64_t pos = ra_core_engine_position(src);
+    uint32_t seq = src->fork_seq++;
+    uint32_t pos_lo = (uint32_t)pos;
+    uint32_t pos_hi = (uint32_t)(pos >> 32);
+    uint32_t m0 = fmix32(src->key ^ 0x9E3779B9u ^ pos_lo)
+                + rot32(seq ^ 0x85EBCA6Bu, 13)
+                + (pos_hi * 0xC2B2AE35u);
+    uint32_t m1 = fmix32(src->addr_hi ^ 0xC2B2AE35u ^ pos_hi)
+                + rot32(pos_lo ^ 0x06A0DD9Bu, 17)
+                + (seq * 0x9E3779B1u);
+    uint32_t child_key     = fmix32(m0 ^ rot32(m1, 11) ^ 0xD1B54A35u);
+    uint32_t child_addr_hi = fmix32(m1 ^ rot32(child_key, 19) ^ 0x94D049BBu);
+    if (__builtin_expect(child_key == src->key && child_addr_hi == src->addr_hi, 0)) {
+        child_addr_hi ^= 0x9E3779B9u;
     }
-    END_CYCLE_M_W2(child->M, child->L);
-    child->cons = fmix32(child->cons ^ child->L[0] ^ child->M[0] ^ 0x9E3779B9u);
-    child->block_len = 0u;
-    child->block_pos = 0u;
-    child->mode = 4u;
+    ra_core_engine_init(child, child_key, child_addr_hi);
 }
 
 void ra_core_engine_save(const ra_core_engine_t *e, uint8_t *out) {
-    memcpy(out, e, sizeof(ra_core_engine_t));
+    alignas(64) ra_core_engine_t clean;
+    memset(&clean, 0, sizeof(clean));
+    clean.key      = e->key;
+    clean.addr_hi  = e->addr_hi;
+    clean.mode     = e->mode;
+    clean.fork_seq = e->fork_seq;
+
+    if (e->mode == 1u) {
+        clean.step_m  = e->step_m;
+        clean.cons    = e->cons;
+        clean.s       = e->s;
+        clean.o       = e->o;
+        clean.o_term7 = e->o_term7;
+        clean.d       = e->d;
+    } else if (e->mode == 2u || e->mode == 3u) {
+        clean.step_m  = e->step_m;
+        clean.acc_m   = e->acc_m;
+        clean.s       = e->s;
+        clean.d       = e->d;
+        clean.o       = e->o;
+        clean.o_term7 = e->o_term7;
+        clean.i_cur   = e->i_cur;
+        clean.cons    = e->cons;
+        if (e->mode == 2u || e->i_cur == 0u) {
+            clean.cached_word = e->cached_word;
+        }
+        memcpy(clean.m_ring, e->m_ring, sizeof(clean.m_ring));
+        if (e->i_cur < (uint32_t)RA_MAX_SINGLE) {
+            size_t start = (size_t)e->i_cur + 1u;
+            memcpy(clean.d_hist + start, e->d_hist + start, (size_t)RA_N - start);
+        }
+    } else if (e->mode == 4u) {
+        clean.cons      = e->cons;
+        clean.block_pos = e->block_pos;
+        clean.block_len = e->block_len;
+        clean.it        = e->it;
+        memcpy(clean.L, e->L, sizeof(clean.L));
+        // M[RA_N + 7] is unused guard padding; leave zeroed.
+        memcpy(clean.M, e->M, (size_t)(RA_N + 7) * sizeof(uint32_t));
+        uint32_t live_len = (e->block_len <= (uint32_t)RA_N) ? e->block_len : (uint32_t)RA_N;
+        if (live_len > 0u) {
+            memcpy(clean.block_buf, e->block_buf, (size_t)live_len * sizeof(uint32_t));
+        }
+    }
+    memcpy(out, &clean, sizeof(clean));
 }
 
-void ra_core_engine_load(ra_core_engine_t *e, const uint8_t *in) {
-    memcpy(e, in, sizeof(ra_core_engine_t));
+int ra_core_engine_load(ra_core_engine_t *e, const uint8_t *in) {
+    if (e == NULL || in == NULL) return -1;
+    alignas(64) ra_core_engine_t tmp;
+    memcpy(&tmp, in, sizeof(tmp));
+
+    if (tmp.mode > 4u) return -1;
+    if (tmp.mode == 0u) {
+        tmp.block_pos = 0u;
+        tmp.block_len = 0u;
+        tmp.it = 0ULL;
+    } else if (tmp.mode == 1u) {
+        if ((tmp.step_m & 1u) == 0u || tmp.d > 0xFFu) return -1;
+    } else if (tmp.mode == 2u) {
+        if ((tmp.step_m & 1u) == 0u || (tmp.i_cur & 1u) == 0u ||
+            tmp.i_cur > 251u || tmp.d > 0xFFFFu) {
+            return -1;
+        }
+    } else if (tmp.mode == 3u) {
+        bool valid_i = (tmp.i_cur == 0u) || ((tmp.i_cur & 1u) == 1u && tmp.i_cur <= 253u);
+        if ((tmp.step_m & 1u) == 0u || !valid_i || tmp.d > 0xFFFFu) return -1;
+    } else {
+        if (tmp.it < 1ULL || tmp.it > (UINT64_MAX / 255ULL)) return -1;
+        if (tmp.block_len > (uint32_t)RA_MAX_SINGLE || tmp.block_pos > tmp.block_len) return -1;
+        if ((tmp.it * 255ULL) < (uint64_t)(tmp.block_len - tmp.block_pos)) return -1;
+    }
+
+    *e = tmp;
+    return 0;
 }
 
 // Convenience short-name aliases (`ra_engine_*`)
@@ -588,9 +684,14 @@ void ra_engine_discard(ra_core_engine_t *e, uint64_t z) {
 
 #define RA_CORE_SHUFFLE_BLOCK_K 255u
 
-void ra_core_shuffle_indices(uint32_t key, size_t n, uint32_t *out_indices) {
+int ra_core_shuffle_indices(uint32_t key, size_t n, uint32_t *out_indices) {
+    if (n == 0) return 0;
+    if (out_indices == NULL) return -1;
+#if SIZE_MAX > UINT32_MAX
+    if (n > (size_t)UINT32_MAX) return -1;
+#endif
     for (size_t i = 0; i < n; ++i) out_indices[i] = (uint32_t)i;
-    if (n < 2) return;
+    if (n < 2) return 0;
 
     uint32_t block[RA_CORE_SHUFFLE_BLOCK_K];
     uint32_t block_len = 0, block_pos = 0;
@@ -603,7 +704,9 @@ void ra_core_shuffle_indices(uint32_t key, size_t n, uint32_t *out_indices) {
                                         ? remaining_steps
                                         : RA_CORE_SHUFFLE_BLOCK_K);
             uint32_t block_key = key + (uint32_t)(block_idx * 0x9E3779B9u);
-            ra_core_singleblock_into(block_key, /*addr_hi=*/0u, block_len, block);
+            if (ra_core_singleblock_into(block_key, /*addr_hi=*/0u, block_len, block) != 0) {
+                return -1;
+            }
             block_pos = 0;
             ++block_idx;
         }
@@ -614,4 +717,5 @@ void ra_core_shuffle_indices(uint32_t key, size_t n, uint32_t *out_indices) {
         out_indices[i] = out_indices[j];
         out_indices[j] = tmp;
     }
+    return 0;
 }

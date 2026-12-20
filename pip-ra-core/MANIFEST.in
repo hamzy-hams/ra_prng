@@ -1,0 +1,2 @@
+include ra_core/_bitgen.pyx
+recursive-include ra_core/_csrc *.c *.h

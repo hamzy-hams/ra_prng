@@ -59,8 +59,9 @@ research/2026-9_ra-core-paper/DRAFT_v1.md
 research/2026-9_ra-core-paper/ieee/REVIEW_NOTES.md
 research/2026-9_ra-core-paper/ieee/main.blg
 
-# === pip-ra-core: Cython-generated C (regenerated from _bitgen.pyx on every build) ===
+# === pip-ra-core: Cython-generated C and staged C sources ===
 pip-ra-core/ra_core/_bitgen.c
+pip-ra-core/ra_core/_csrc/
 pip-ra-core/build/
 
 # === Experiments allowlist (keep canonical ra_core v2 evidence; archive rest locally) ===

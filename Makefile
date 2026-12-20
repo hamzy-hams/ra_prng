@@ -1,15 +1,15 @@
-CC       := gcc
-# -std=gnu17 (not c11): the original sources rely on GNU/POSIX extensions
-# (clock_gettime) that strict ISO C hides. -include stdalign.h supplies the
-# `alignas` macro the sources use without requiring C23 or editing the sources.
-CFLAGS   := -O3 -march=native -std=gnu17 -include stdalign.h
-BUILD    := build
-BIN      := $(BUILD)/bin
-LIB      := $(BUILD)/lib
+CC         := gcc
+ARCH_FLAGS ?= -march=native
+# -std=gnu17 (not c11): legacy ra_prng2/3 rely on GNU/POSIX extensions.
+# -include stdalign.h supplies alignas without requiring C23.
+CFLAGS     := -O3 $(ARCH_FLAGS) -std=gnu17 -include stdalign.h
+BUILD      := build
+BIN        := $(BUILD)/bin
+LIB        := $(BUILD)/lib
 
 .PHONY: all build-c build-ext build-ext-core build-ext-bitgen install dev-install test bench clean
 
-all: build-c build-ext
+all: build-c build-ext build-ext-core
 
 build-c: $(BIN)/ra_prng2 $(BIN)/ra_prng2_thread $(BIN)/ra_prng3 $(BIN)/ra_core
 
@@ -51,7 +51,7 @@ $(LIB)/libra_core_engine.so: src/ra_core/c/ra_core_engine.c src/ra_core/c/ra_cor
 # running pip-ra-core/tests/ without a full `pip install ./pip-ra-core`.
 # Requires Cython (or a pre-generated pip-ra-core/ra_core/_bitgen.c) and numpy.
 build-ext-bitgen: $(LIB)/libra_core_engine.so
-	cd pip-ra-core && python3 setup.py build_ext --inplace
+	cd pip-ra-core && RA_CORE_ARCH_FLAGS="$(ARCH_FLAGS)" python3 setup.py build_ext --inplace
 
 # Editable install of the pure-Python ra_prng2 reference implementation (pyproject.toml).
 install: build-ext
@@ -60,10 +60,10 @@ install: build-ext
 dev-install: build-ext
 	pip install -e '.[dev]'
 
-test:
-	pytest tests/ -q; code=$$?; \
-	if [ $$code -eq 5 ]; then echo "No tests collected yet - OK"; exit 0; fi; \
-	exit $$code
+test: $(BIN)/ra_core $(LIB)/libra_prng2.so $(LIB)/libra_core_engine.so build-ext-bitgen
+	./$(BIN)/ra_core validate
+	pytest tests/ -q
+	PYTHONPATH=pip-ra-core pytest pip-ra-core/tests/ -q
 
 # No automated benchmark harness exists yet (benchmarks/results/* are precomputed
 # outputs from manual runs of Dieharder/NIST STS/TestU01/PractRand). See
@@ -72,4 +72,4 @@ bench:
 	@echo "No automated bench runner yet - see benchmarks/comparisons/source/ and benchmarks/results/"
 
 clean:
-	rm -rf $(BUILD) pip-ra-core/build pip-ra-core/ra_core/_bitgen*.so
+	rm -rf $(BUILD) pip-ra-core/build pip-ra-core/ra_core/_bitgen*.so pip-ra-core/ra_core/_bitgen.c pip-ra-core/ra_core/_csrc
