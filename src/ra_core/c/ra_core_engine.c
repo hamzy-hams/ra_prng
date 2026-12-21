@@ -126,7 +126,7 @@ int ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his[
         return 0;
     }
 
-    if (rng <= 4) {
+    if (rng <= 8) {
         u32x8 m1 = rot32_x8(step_m * (1u + RA_IDX_OFF), vk_mix ^ 1u);
         uint32_t i = i0;
         u32x8 o_0 = rot32_x8(step_m * (i0 + RA_IDX_OFF), vk_mix ^ i0) ^ (m1 << 1);
@@ -138,7 +138,9 @@ int ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his[
         while (rem >= 2u) {
             uint32_t i1 = i - 1u;
             u32x8 m_im1 = rot32_x8(step_m * (i1 + RA_IDX_OFF), vk_mix ^ i1);
-            u32x8 o_1 = m_im1 ^ (o_0 << 1);
+            u32x8 o_1 = (i == (uint32_t)(RA_N - 7))
+                      ? (m_im1 ^ ((o_0 ^ (m1 << 7)) << 1))
+                      : (m_im1 ^ (o_0 << 1));
             u32x8 a_0 = (d0 ^ o_0) ^ s;
             u32x8 s_1 = vk_mix + a_0;
             u32x8 a_1 = (d1 ^ o_1) ^ s_1;
@@ -175,59 +177,87 @@ int ra_core_singleblock_x8_into(const uint32_t keys[8], const uint32_t addr_his[
     int start = (int)RA_N - (int)rng;
     if (start < 1) start = 1;
     u32x8 acc_m = step_m * ((uint32_t)start + RA_IDX_OFF);
-    for (int i = start; i < RA_N; ++i) {
-        uint32_t idx = (uint32_t)i;
-        M[i] = rot32_x8(acc_m, vk_mix ^ idx);
+    for (int j = start; j < RA_N; ++j) {
+        uint32_t idx = (uint32_t)j;
+        M[j] = rot32_x8(acc_m, vk_mix ^ idx);
         acc_m += step_m;
     }
     u32x8 m1 = (start == 1) ? M[1] : rot32_x8(step_m * (1u + RA_IDX_OFF), vk_mix ^ 1u);
     u32x8 cons = vk_mix;
     u32x8 s = cons << 1;
-    u32x8 d_use = {0};
-    u32x8 d = (rot32_x8(cons, (u32x8){0} + 15u) ^ 0x55u) & (uint32_t)RA_MASK;
-    u32x8 o = M[RA_MAX_SINGLE] ^ (m1 << 1);
-    uint32_t rem = (uint32_t)rng;
-    uint32_t first_steps = (rem <= 7u) ? rem : 7u;
+    u32x8 d0 = {0};
+    u32x8 d1 = (rot32_x8(cons, (u32x8){0} + 15u) ^ 0x55u) & (uint32_t)RA_MASK;
+    u32x8 o_0 = M[RA_MAX_SINGLE] ^ (m1 << 1);
     uint32_t i = i0;
     uint32_t *out = out_interleaved;
 
-    for (;;) {
-        u32x8 a = (d_use ^ o) ^ s;
-        s = cons + a;
-        u32x8 b = s ^ (o + d_use);
-        u32x8 c = rot32_x8((a >> 13) ^ a, b);
-        c ^= c >> 17u;
-        memcpy(out, &c, 32);
-        out += 8;
-        u32x8 d_next = c & (uint32_t)RA_MASK;
-        d_use = d;
-        d = d_next;
-        if (--first_steps == 0u) break;
-        o = M[i - 1u] ^ (o << 1);
-        --i;
+    for (int pair = 0; pair < 3; ++pair) {
+        u32x8 o_1 = M[i - 1u] ^ (o_0 << 1);
+
+        u32x8 a_0 = (d0 ^ o_0) ^ s;
+        u32x8 s_1 = cons + a_0;
+        u32x8 a_1 = (d1 ^ o_1) ^ s_1;
+        u32x8 s_2 = cons + a_1;
+
+        u32x8 b_0 = s_1 ^ (o_0 + d0);
+        u32x8 b_1 = s_2 ^ (o_1 + d1);
+        u32x8 c_0 = rot32_x8((a_0 >> 13) ^ a_0, b_0);
+        u32x8 c_1 = rot32_x8((a_1 >> 13) ^ a_1, b_1);
+        c_0 ^= c_0 >> 17u;
+        c_1 ^= c_1 >> 17u;
+
+        memcpy(out,     &c_0, 32);
+        memcpy(out + 8, &c_1, 32);
+        out += 16;
+
+        s = s_2;
+        d0 = c_0 & (uint32_t)RA_MASK;
+        d1 = c_1 & (uint32_t)RA_MASK;
+        o_0 = M[i - 2u] ^ (o_1 << 1);
+        i -= 2u;
     }
 
-    rem -= 7u;
-    if ((int32_t)rem <= 0) return 0;
+    u32x8 o_term7_0 = m1 << 7;
+    uint32_t rem = (uint32_t)(rng - 6u);
 
-    u32x8 o_term7 = m1 << 7;
-    for (;;) {
-        u32x8 new_term = M[i - 1u];
-        u32x8 o_next = new_term ^ ((o ^ o_term7) << 1);
-        o_term7 = M[i + 6u] << 7;
-        o = o_next;
-        --i;
-        u32x8 a = (d_use ^ o) ^ s;
-        s = cons + a;
-        u32x8 b = s ^ (o + d_use);
-        u32x8 c = rot32_x8((a >> 13) ^ a, b);
-        c ^= c >> 17u;
-        memcpy(out, &c, 32);
-        out += 8;
-        if (--rem == 0u) break;
-        u32x8 d_next = c & (uint32_t)RA_MASK;
-        d_use = d;
-        d = d_next;
+    while (rem >= 2u) {
+        u32x8 o_1 = M[i - 1u] ^ ((o_0 ^ o_term7_0) << 1);
+        u32x8 o_term7_1 = M[i + 6u] << 7;
+
+        u32x8 a_0 = (d0 ^ o_0) ^ s;
+        u32x8 s_1 = cons + a_0;
+        u32x8 a_1 = (d1 ^ o_1) ^ s_1;
+        u32x8 s_2 = cons + a_1;
+
+        u32x8 b_0 = s_1 ^ (o_0 + d0);
+        u32x8 b_1 = s_2 ^ (o_1 + d1);
+        u32x8 c_0 = rot32_x8((a_0 >> 13) ^ a_0, b_0);
+        u32x8 c_1 = rot32_x8((a_1 >> 13) ^ a_1, b_1);
+        c_0 ^= c_0 >> 17u;
+        c_1 ^= c_1 >> 17u;
+
+        memcpy(out,     &c_0, 32);
+        memcpy(out + 8, &c_1, 32);
+        out += 16;
+
+        rem -= 2u;
+        if (rem == 0u) return 0;
+
+        s = s_2;
+        d0 = c_0 & (uint32_t)RA_MASK;
+        d1 = c_1 & (uint32_t)RA_MASK;
+        o_0 = M[i - 2u] ^ ((o_1 ^ o_term7_1) << 1);
+        o_term7_0 = M[i + 5u] << 7;
+        i -= 2u;
+    }
+
+    if (rem == 1u) {
+        u32x8 a_0 = (d0 ^ o_0) ^ s;
+        u32x8 s_1 = cons + a_0;
+        u32x8 b_0 = s_1 ^ (o_0 + d0);
+        u32x8 c_0 = rot32_x8((a_0 >> 13) ^ a_0, b_0);
+        c_0 ^= c_0 >> 17u;
+        memcpy(out, &c_0, 32);
     }
     return 0;
 }
@@ -342,6 +372,58 @@ void ra_core_engine_init(ra_core_engine_t *e, uint32_t key, uint32_t addr_hi) {
     e->fork_seq = 0u;
 }
 
+static inline __attribute__((always_inline)) void ra_core_engine_step_pair(
+    ra_core_engine_t *e, uint32_t *c0_out, uint32_t *c1_out) {
+    uint32_t i      = e->i_cur;
+    uint32_t k_mix  = e->cons;
+    uint32_t step_m = e->step_m;
+    uint32_t acc_m  = e->acc_m;
+    uint32_t i1     = i - 1u;
+
+    uint32_t m_0 = rot32(acc_m,          k_mix ^ i);
+    uint32_t m_1 = rot32(acc_m - step_m, k_mix ^ i1);
+
+    uint32_t t7_0 = e->o_term7;
+    uint32_t t7_1 = e->m_ring[i1 & 7u] << 7;
+    uint32_t t7_2 = e->m_ring[(i - 2u) & 7u] << 7;
+
+    uint32_t o_0 = m_0 ^ ((e->o ^ t7_0) << 1);
+    uint32_t o_1 = m_1 ^ ((o_0  ^ t7_1) << 1);
+
+    e->m_ring[i  & 7u] = m_0;
+    e->m_ring[i1 & 7u] = m_1;
+
+    uint32_t d_pair = e->d;
+    uint32_t d0 = d_pair & 0xFFu;
+    uint32_t d1 = d_pair >> 8;
+
+    uint32_t a_0 = (d0 ^ o_0) ^ e->s;
+    uint32_t s_1 = k_mix + a_0;
+    uint32_t a_1 = (d1 ^ o_1) ^ s_1;
+    uint32_t s_2 = k_mix + a_1;
+
+    uint32_t b_0 = s_1 ^ (o_0 + d0);
+    uint32_t b_1 = s_2 ^ (o_1 + d1);
+    uint32_t u_0 = (a_0 >> 13) ^ a_0;
+    uint32_t u_1 = (a_1 >> 13) ^ a_1;
+    uint32_t c_0 = rot32(u_0, b_0);
+    uint32_t c_1 = rot32(u_1, b_1);
+    c_0 ^= c_0 >> 17u;
+    c_1 ^= c_1 >> 17u;
+
+    e->d_hist[i]  = (uint8_t)d1;
+    e->d_hist[i1] = (uint8_t)(c_0 & 0xFFu);
+    e->d = (c_0 & 0xFFu) | ((c_1 & 0xFFu) << 8);
+    e->s = s_2;
+    e->o = o_1;
+    e->o_term7 = t7_2;
+    e->acc_m = acc_m - (step_m << 1);
+    e->i_cur = i - 2u;
+    e->cached_word = c_1;
+    *c0_out = c_0;
+    *c1_out = c_1;
+}
+
 uint32_t ra_core_engine_next_u32(ra_core_engine_t *e) {
     if (__builtin_expect(e->mode == 0u, 0)) {
         uint32_t step_m, k_mix;
@@ -370,51 +452,8 @@ uint32_t ra_core_engine_next_u32(ra_core_engine_t *e) {
     if (__builtin_expect(e->mode == 3u, 1)) {
         uint32_t i = e->i_cur;
         if (__builtin_expect(i >= 3u, 1)) {
-            uint32_t k_mix  = e->cons;
-            uint32_t step_m = e->step_m;
-            uint32_t acc_m  = e->acc_m;
-            uint32_t i1     = i - 1u;
-
-            uint32_t m_0 = rot32(acc_m,          k_mix ^ i);
-            uint32_t m_1 = rot32(acc_m - step_m, k_mix ^ i1);
-
-            uint32_t t7_0 = e->o_term7;
-            uint32_t t7_1 = e->m_ring[i1 & 7u] << 7;
-            uint32_t t7_2 = e->m_ring[(i - 2u) & 7u] << 7;
-
-            uint32_t o_0 = m_0 ^ ((e->o ^ t7_0) << 1);
-            uint32_t o_1 = m_1 ^ ((o_0  ^ t7_1) << 1);
-
-            e->m_ring[i  & 7u] = m_0;
-            e->m_ring[i1 & 7u] = m_1;
-
-            uint32_t d_pair = e->d;
-            uint32_t d0 = d_pair & 0xFFu;
-            uint32_t d1 = d_pair >> 8;
-
-            uint32_t a_0 = (d0 ^ o_0) ^ e->s;
-            uint32_t s_1 = k_mix + a_0;
-            uint32_t a_1 = (d1 ^ o_1) ^ s_1;
-            uint32_t s_2 = k_mix + a_1;
-
-            uint32_t b_0 = s_1 ^ (o_0 + d0);
-            uint32_t b_1 = s_2 ^ (o_1 + d1);
-            uint32_t u_0 = (a_0 >> 13) ^ a_0;
-            uint32_t u_1 = (a_1 >> 13) ^ a_1;
-            uint32_t c_0 = rot32(u_0, b_0);
-            uint32_t c_1 = rot32(u_1, b_1);
-            c_0 ^= c_0 >> 17u;
-            c_1 ^= c_1 >> 17u;
-
-            e->d_hist[i]  = (uint8_t)d1;
-            e->d_hist[i1] = (uint8_t)(c_0 & 0xFFu);
-            e->d = (c_0 & 0xFFu) | ((c_1 & 0xFFu) << 8);
-            e->s = s_2;
-            e->o = o_1;
-            e->o_term7 = t7_2;
-            e->acc_m = acc_m - (step_m << 1);
-            e->i_cur = i - 2u;
-            e->cached_word = c_1;
+            uint32_t c_0, c_1;
+            ra_core_engine_step_pair(e, &c_0, &c_1);
             e->mode = 2u;
             return c_0;
         }
@@ -487,6 +526,19 @@ uint32_t ra_core_engine_next_u32(ra_core_engine_t *e) {
 }
 
 uint64_t ra_core_engine_next_u64(ra_core_engine_t *e) {
+    if (__builtin_expect(e->mode == 4u, 1)) {
+        uint32_t pos = e->block_pos;
+        if (__builtin_expect(pos + 2u <= e->block_len, 1)) {
+            uint32_t lo = e->block_buf[pos];
+            uint32_t hi = e->block_buf[pos + 1u];
+            e->block_pos = pos + 2u;
+            return ((uint64_t)hi << 32) | (uint64_t)lo;
+        }
+    } else if (__builtin_expect(e->mode == 3u && e->i_cur >= 3u, 1)) {
+        uint32_t c_0, c_1;
+        ra_core_engine_step_pair(e, &c_0, &c_1);
+        return ((uint64_t)c_1 << 32) | (uint64_t)c_0;
+    }
     uint32_t lo = ra_core_engine_next_u32(e);
     uint32_t hi = ra_core_engine_next_u32(e);
     return ((uint64_t)hi << 32) | (uint64_t)lo;
@@ -509,13 +561,33 @@ void ra_core_engine_next(ra_core_engine_t *e, size_t n, uint32_t *out) {
     while (e->mode != 4u && written < n) {
         out[written++] = ra_core_engine_next_u32(e);
     }
-    while (written < n) {
-        if (e->block_pos >= e->block_len) ra_core_engine_fill_block(e);
-        size_t avail = e->block_len - e->block_pos;
+    if (written >= n) return;
+
+    if (e->block_pos < e->block_len) {
+        size_t avail = (size_t)(e->block_len - e->block_pos);
         size_t take = (n - written < avail) ? (n - written) : avail;
         memcpy(out + written, e->block_buf + e->block_pos, take * sizeof(uint32_t));
         e->block_pos += (uint32_t)take;
         written += take;
+    }
+    if (written >= n) return;
+
+    if ((n - written) >= (size_t)RA_MAX_SINGLE) {
+        e->block_len = 0u;
+        e->block_pos = 0u;
+        while ((n - written) >= (size_t)RA_MAX_SINGLE) {
+            uint64_t cnt = (uint64_t)RA_N;
+            uint32_t *cur = out + written;
+            (void)ra_orbit_cycle_v2_buf(&e->cons, e->M, e->L, &cnt, &cur);
+            ++e->it;
+            written += (size_t)RA_MAX_SINGLE;
+        }
+    }
+    if (written < n) {
+        ra_core_engine_fill_block(e);
+        size_t take = n - written;
+        memcpy(out + written, e->block_buf, take * sizeof(uint32_t));
+        e->block_pos = (uint32_t)take;
     }
 }
 

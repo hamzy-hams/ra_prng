@@ -109,10 +109,10 @@ In `ra_core v1`, the 7-tap running-XOR recurrence over $M$ required copying 6 wo
    $$M[N] = M[1], \qquad M[N+1] = M[N+2] = \dots = M[N+6] = 0.$$
 2. Each cycle begins at index $i = N - 1 = 255$ with only **two active taps**:
    $$o_{255} = M[255] \oplus (M[N] \ll 1) = M[255] \oplus (M[1] \ll 1).$$
-3. As $i$ steps downward from $255$ to $1$, the running 7-tap polynomial shifts left and absorbs $M[i-1]$ at bit 0 while evicting $M[i+6] \ll 7$ from the top of the 7-tap window:
-   $$o_{i-1} = M[i-1] \oplus \big((o_i \oplus (M[i+6] \ll 7)) \ll 1\big).$$
+3. As $i$ steps downward from $255$ to $1$, the running polynomial shifts left, absorbs $M[i-1]$ at bit 0, and evicts $M[i+7] \ll 7$ from the top of the window:
+   $$o_{i-1} = M[i-1] \oplus \big((o_i \oplus (M[i+7] \ll 7)) \ll 1\big).$$
 
-**Algebraic Consequence for Cycle 0 (`singleblock`, $K \le 255$):** Because $M[257..262] = 0$ in Cycle 0, the eviction term $o_{\text{term7}}(i) = M[i+6] \ll 7$ is **identically zero** for the first 6 steps ($i = 255, 254, 253, 252, 251, 250$), and at $i = 249$ ($N-7$) it equals $M[256] \ll 7 = M[1] \ll 7$. Thus:
+**Algebraic Consequence for Cycle 0 (`singleblock`, $K \le 255$):** Because $M[257..262] = 0$ in Cycle 0, the eviction term $o_{\text{term7}}(i) = M[i+7] \ll 7$ is **identically zero** for the first 6 steps ($i = 255, 254, 253, 252, 251, 250$, addressing $M[262..257]$), and at $i = 249$ ($N-7$) it equals $M[256] \ll 7 = M[1] \ll 7$. Thus:
 - At **$K = 1$** ($i = 255$), only **two words** ($M[255]$ and $M[1]$) are ever referenced!
 - At **$K = 2$** ($i = 255, 254$), only **three words** ($M[255], M[254], M[1]$) are referenced!
 - For the first 3 unrolled pairs ($K = 1..6$, $i = 255..250$), the recurrence simplifies to $o_{i-1} = M[i-1] \oplus (o_i \ll 1)$ with zero eviction loads.
@@ -129,7 +129,7 @@ $$s^{(0)} = \text{cons} \ll 1, \qquad d_0^{(0)} = 0, \qquad d_1^{(0)} = \big(\op
 Because $d_0$ and $d_1$ are * both known at the start of an even/odd step pair $(i, i-1)$*, two consecutive steps can be evaluated as a **2-Step Coupled Pair**:
 
 1. **2-Step Window Update:**
-   $$o_1 = M[i-1] \oplus \big((o_0 \oplus (M[i+6] \ll 7)) \ll 1\big).$$
+   $$o_1 = M[i-1] \oplus \big((o_0 \oplus (M[i+7] \ll 7)) \ll 1\big), \qquad o_0' = M[i-2] \oplus \big((o_1 \oplus (M[i+6] \ll 7)) \ll 1\big).$$
 
 2. **Coupled 2-Step Spine (serial cost: only 2 XORs + 2 additions across the pair):**
    $$\begin{aligned}
@@ -154,7 +154,7 @@ Notice the hardware synergy: while the spine $(a_0 \to s_1 \to a_1 \to s_2)$ pre
 
 ### 2.5 In-Place Per-Step $L \to M$ Coupling and $O(1)$ End-of-Cycle Guard Fold (`END_CYCLE_M_W2`)
 
-For multi-cycle streaming ($K > 255$, `ra_core_orbit`), `ra_core v1` permuted $L$ during the cycle and then executed two separate $O(N)$ loops (`ra_reseed` and `ra_hash`) between cycles. `ra_core v2` eliminates both inter-cycle loops by **fusing the $L \to M$ state injection directly into the 2-step generation loop** at offset $i+7$ (which has already exited the active 7-tap window $[i-1 .. i+5]$!):
+For multi-cycle streaming ($K > 255$, `ra_core_orbit`), `ra_core v1` permuted $L$ during the cycle and then executed two separate $O(N)$ loops (`ra_reseed` and `ra_hash`) between cycles. `ra_core v2` eliminates both inter-cycle loops by **fusing the $L \to M$ state injection directly into the 2-step generation loop** at offsets $i+7$ and $i+6$ (which have already been evicted from the active window $[i-2 .. i+5]$!):
 
 During each 2-step pair $(i, i-1)$ for $i \in \{255, 253, \dots, 3\}$, using $d_1$ (the feedback index paired with step $i$) and $d_2 = c_0 \ \& \ \text{RA\_MASK}$ (the feedback index paired with step $i-1$):
 $$\begin{aligned}

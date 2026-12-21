@@ -144,11 +144,11 @@ Each 255-word cycle starts at $i = N - 1 = 255$ with a 2-tap initial window:
 \begin{equation}
 o_{255} = M[255] \oplus (M[N] \ll 1) = M[255] \oplus (M[1] \ll 1).
 \end{equation}
-As $i$ descends from $255$ to $1$, the sliding window shifts left, absorbs $M[i-1]$, and evicts $M[i+6] \ll 7$:
+As $i$ descends from $255$ to $1$, the sliding window shifts left, absorbs $M[i-1]$, and evicts $M[i+7] \ll 7$:
 \begin{equation}
-o_{i-1} = M[i-1] \oplus \big((o_i \oplus (M[i+6] \ll 7)) \ll 1\big).
+o_{i-1} = M[i-1] \oplus \big((o_i \oplus (M[i+7] \ll 7)) \ll 1\big).
 \end{equation}
-In Cycle~0 (\texttt{singleblock}, $K \le 255$), because $M[257\ldots 262] = 0$, the eviction term $M[i+6] \ll 7$ is \emph{identically zero} for the first 6 words ($i = 255\ldots 250$). Thus $K=1$ touches only 2 words ($M[255], M[1]$), $K=2$ touches only 3 words ($M[255], M[254], M[1]$), and the first 3 unrolled pairs ($K=1\ldots 6$) execute $o_{i-1} = M[i-1] \oplus (o_i \ll 1)$ with zero eviction loads.
+In Cycle~0 (\texttt{singleblock}, $K \le 255$), because $M[257\ldots 262] = 0$, the eviction term $M[i+7] \ll 7$ is \emph{identically zero} for the first 6 steps ($i = 255\ldots 250$), and equals $M[256] \ll 7 = M[1] \ll 7$ at $i = 249$. Thus $K=1$ touches only 2 words ($M[255], M[1]$), $K=2$ touches only 3 words ($M[255], M[254], M[1]$), and the first 3 unrolled pairs ($K=1\ldots 6$) execute $o_{i-1} = M[i-1] \oplus (o_i \ll 1)$ with zero eviction loads.
 
 \subsection{Lag-2 Delayed Feedback ($D2$) and 2-Step Unrolled Recurrence (\texttt{W2\_D2\_xag\_opt})}\label{sec:d2}
 
@@ -162,7 +162,7 @@ d_1 &= \big(\rot(\text{cons}, 15) \oplus \mathtt{0x55}\big) \ \& \ \text{RA\_MAS
 For each even/odd step pair $(i, i-1)$, both $d_0$ and $d_1$ are already available in registers. The pair executes in four stages:
 \begin{equation}\label{eq:unrolled_pair}
 \begin{aligned}
-o_1 &= M[i-1] \oplus \big((o_0 \oplus (M[i+6] \ll 7)) \ll 1\big), \\
+o_1 &= M[i-1] \oplus \big((o_0 \oplus (M[i+7] \ll 7)) \ll 1\big), \\
 a_0 &= (d_0 \oplus o_0) \oplus s, \quad s_1 = \text{cons} + a_0, \\
 a_1 &= (d_1 \oplus o_1) \oplus s_1, \quad s_2 = \text{cons} + a_1, \\
 b_0 &= s_1 \oplus (o_0 + d_0), \quad b_1 = s_2 \oplus (o_1 + d_1), \\
@@ -170,6 +170,7 @@ u_0 &= (a_0 \gg 13) \oplus a_0, \quad u_1 = (a_1 \gg 13) \oplus a_1, \\
 r_0 &= \rot(u_0, b_0), \quad r_1 = \rot(u_1, b_1), \\
 c_0 &= r_0 \oplus (r_0 \gg 17), \quad c_1 = r_1 \oplus (r_1 \gg 17), \\
 d_2 &= c_0 \ \& \ \text{RA\_MASK}, \quad d_3 = c_1 \ \& \ \text{RA\_MASK}, \\
+o_0 &\leftarrow M[i-2] \oplus \big((o_1 \oplus (M[i+6] \ll 7)) \ll 1\big), \\
 (s, d_0, d_1) &\leftarrow (s_2, d_2, d_3).
 \end{aligned}
 \end{equation}
@@ -177,7 +178,7 @@ While the coupled spine $(a_0 \to s_1 \to a_1 \to s_2)$ preserves step-by-step s
 
 \subsection{In-Place Per-Step $L \to M$ Coupling and $O(1)$ Guard Fold}\label{sec:coupling}
 
-In multi-cycle streaming ($K > 255$, \texttt{ra\_core\_orbit}), \texttt{ra\_core v2} eliminates the $O(N)$ inter-cycle \texttt{ra\_reseed} and \texttt{ra\_hash} loops by injecting permuted $L$ elements directly into $M[i+7]$ (which has already exited the active window $[i-1\ldots i+5]$) during each 2-step pair $(i, i-1)$ for $i \in \{255, 253, \dots, 3\}$:
+In multi-cycle streaming ($K > 255$, \texttt{ra\_core\_orbit}), \texttt{ra\_core v2} eliminates the $O(N)$ inter-cycle \texttt{ra\_reseed} and \texttt{ra\_hash} loops by injecting permuted $L$ elements directly into $M[i+7]$ (which has already exited the active window $[i-1\ldots i+6]$) during each 2-step pair $(i, i-1)$ for $i \in \{255, 253, \dots, 3\}$:
 \begin{equation}
 \begin{aligned}
 \swap(L[i], L[d_1]), &\qquad M[i+7] \mathrel{+}= L[i], \\

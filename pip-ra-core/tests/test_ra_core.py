@@ -409,3 +409,88 @@ def test_numpy_bitgenerator_alignment_stage2_state_pickle_and_spawn():
     children = bg.spawn(4)
     outs = [tuple(c.random_raw(8).tolist()) for c in children]
     assert len(set(outs)) == 4
+
+
+def test_generate_x8_bit_exact_all_burst_lengths():
+    keys = [
+        0x00000000, 0x0000002A, 0xDEADBEEF, 0xFFFFFFFF,
+        0x12345678, 0x9E3779B9, 0x85EBCA6B, 0xC2B2AE35,
+    ]
+    addrs = [
+        0x00000000, 0x00000001, 0x9E3779B9, 0xFFFFFFFF,
+        0xCAFEBABE, 0x000000FF, 0x7FFFFFFF, 0x80000000,
+    ]
+    refs = [
+        np.frombuffer(
+            ra_core.generate(keys[lane], addrs[lane], 255, mode="singleblock"),
+            dtype="<u4",
+        )
+        for lane in range(8)
+    ]
+    for n in range(1, 256):
+        interleaved = np.frombuffer(
+            ra_core.generate_x8(keys, addrs, n), dtype="<u4"
+        ).reshape(n, 8)
+        for lane in range(8):
+            assert (interleaved[:, lane] == refs[lane][:n]).all(), (
+                f"x8 mismatch at n={n}, lane={lane}"
+            )
+
+
+def test_engine_u64_double_and_bulk_stage2_bit_exact(tmp_path):
+    key, addr_hi = 0x13579BDF, 0x2468ACE0
+    ref_words = np.frombuffer(
+        ra_core.generate(key, addr_hi, 1400, mode="orbit"), dtype="<u4"
+    )
+
+    # Test next_u64 and next_double from even (0, 2) and odd (1) Stage-1 alignments across promotion into Stage-2
+    for offset in (0, 1, 2):
+        e = ra_core.RaCoreEngine(key, addr_hi)
+        for j in range(offset):
+            assert e.next_u32() == int(ref_words[j])
+        for draw in range(600):
+            base = offset + 2 * draw
+            want_u64 = (int(ref_words[base + 1]) << 32) | int(ref_words[base])
+            if draw % 5 == 0:
+                want_dbl = (want_u64 >> 11) * (1.0 / 9007199254740992.0)
+                assert e.next_double() == want_dbl
+            else:
+                assert e.next_u64() == want_u64
+        assert e.position == offset + 1200
+        assert e.next_u32() == int(ref_words[offset + 1200])
+
+    # Verify save/load after Stage-1 coupled next_u64 (mode 3), exact multiple Stage-2 direct next(510), and partial tail next(700)
+    for label, setup_fn, pos_after in (
+        ("stage1_u64", lambda eng: [eng.next_u64() for _ in range(5)], 10),
+        ("stage2_exact_510", lambda eng: eng.next(510), 510),
+        ("stage2_tail_700", lambda eng: eng.next(700), 700),
+    ):
+        e = ra_core.RaCoreEngine(key, addr_hi)
+        setup_fn(e)
+        assert e.position == pos_after, label
+        ckpt = tmp_path / f"{label}.bin"
+        e.save(ckpt)
+        e2 = ra_core.RaCoreEngine.load(ckpt)
+        assert e2.position == pos_after, label
+        tail1 = np.frombuffer(e.next(300), dtype="<u4")
+        tail2 = np.frombuffer(e2.next(300), dtype="<u4")
+        assert (tail1 == ref_words[pos_after : pos_after + 300]).all(), label
+        assert (tail2 == tail1).all(), label
+
+    # Verify bulk Stage-2 direct full-cycle write starting from Stage-1 near boundary and from partial Stage-2 buffer
+    e_cross = ra_core.RaCoreEngine(key, addr_hi)
+    head = np.frombuffer(e_cross.next(250), dtype="<u4")
+    mid = np.frombuffer(e_cross.next(600), dtype="<u4")
+    tail = np.frombuffer(e_cross.next(300), dtype="<u4")
+    combined = np.concatenate([head, mid, tail])
+    assert (combined == ref_words[:1150]).all()
+    assert e_cross.position == 1150
+
+    # Partial Stage-2 buffer drain + exact 2 direct cycles (55 + 510 = 565)
+    e_part = ra_core.RaCoreEngine(key, addr_hi)
+    p1 = np.frombuffer(e_part.next(455), dtype="<u4")
+    p2 = np.frombuffer(e_part.next(565), dtype="<u4")
+    p3 = np.frombuffer(e_part.next(100), dtype="<u4")
+    assert (np.concatenate([p1, p2, p3]) == ref_words[:1120]).all()
+    assert e_part.position == 1120
+
