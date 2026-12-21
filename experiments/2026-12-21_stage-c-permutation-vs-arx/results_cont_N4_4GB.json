@@ -1,0 +1,79 @@
+[
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 32,
+    "max_label": "4GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 32,
+        "len": "4GB",
+        "test": "[Low8/32]FPF-14+6/16:all",
+        "R": "-4.6",
+        "p": "1-4.9e-4",
+        "sev": "unusual"
+      }
+    ],
+    "mode": "cont",
+    "N": 4,
+    "cand": "C0",
+    "tlmax": "4GB",
+    "seed": 42,
+    "elapsed_s": 116.38,
+    "log": "logs/cont_N4_C0_4GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 32,
+    "max_label": "4GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "mode": "cont",
+    "N": 4,
+    "cand": "C1",
+    "tlmax": "4GB",
+    "seed": 42,
+    "elapsed_s": 119.02,
+    "log": "logs/cont_N4_C1_4GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 32,
+    "max_label": "4GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "mode": "cont",
+    "N": 4,
+    "cand": "C2",
+    "tlmax": "4GB",
+    "seed": 42,
+    "elapsed_s": 119.09,
+    "log": "logs/cont_N4_C2_4GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 32,
+    "max_label": "4GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "mode": "cont",
+    "N": 4,
+    "cand": "C3",
+    "tlmax": "4GB",
+    "seed": 42,
+    "elapsed_s": 119.75,
+    "log": "logs/cont_N4_C3_4GB.log"
+  }
+]

@@ -73,6 +73,17 @@ experiments/*
 !experiments/2026-11-05_gpu-batch1/
 !experiments/2026-11-05_gpu-colab-k1/
 !experiments/2026-11-05_v2-vps-final-benchmark/
+!experiments/2026-12-21_stage-c-permutation-vs-arx/
+!experiments/2026-12-21_stage-a-ablation-and-n-floor/
+experiments/2026-12-21_*/**/logs/
+experiments/2026-12-21_*/*.log
+experiments/2026-12-21_*/**/*.log
+experiments/2026-12-21_*/__pycache__/
+/experiments/2026-12-21_stage-c-permutation-vs-arx/stage_c_tool
+/experiments/2026-12-21_stage-c-permutation-vs-arx/stage_c_tool_asan
+/experiments/2026-12-21_stage-a-ablation-and-n-floor/stage_a_tool
+/experiments/2026-12-21_stage-a-ablation-and-n-floor/stage_a_tool_asan
+/experiments/2026-12-21_stage-a-ablation-and-n-floor/stage_a_testu01
 
 # Local working notes & raster plot duplicates inside shootout folder
 experiments/2026-11-04_v2-prng-shootout-and-mc/PLAN.md

@@ -1,0 +1,141 @@
+[
+  {
+    "verdict": "FAIL",
+    "max_log2": 18,
+    "max_label": "256KB",
+    "first_fail_log2": 18,
+    "first_fail_label": "256KB",
+    "first_fail_test": "Gap-16:A (FAIL !!!!!!!)",
+    "fail_count": 2,
+    "flags_at_max": [
+      {
+        "log2": 18,
+        "len": "256KB",
+        "test": "DC6-9x1Bytes-1",
+        "R": "+9.1",
+        "p": "4.7e-5",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 18,
+        "len": "256KB",
+        "test": "Gap-16:A",
+        "R": "+1150",
+        "p": "2.6e-920",
+        "sev": "FAIL !!!!!!!"
+      },
+      {
+        "log2": 18,
+        "len": "256KB",
+        "test": "Gap-16:B",
+        "R": "+1964",
+        "p": "5e-1524",
+        "sev": "FAIL !!!!!!!!"
+      },
+      {
+        "log2": 18,
+        "len": "256KB",
+        "test": "FPF-14+6/16:(0,14-5)",
+        "R": "+7.9",
+        "p": "1.9e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 18,
+        "len": "256KB",
+        "test": "FPF-14+6/16:(1,14-6)",
+        "R": "+7.8",
+        "p": "5.0e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 18,
+        "len": "256KB",
+        "test": "FPF-14+6/16:all",
+        "R": "+13.8",
+        "p": "5.8e-11",
+        "sev": "VERY SUSPICIOUS"
+      }
+    ],
+    "milestones": {
+      "17": {
+        "label": "128KB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "[Low1/32]DC6-9x1Bytes-1",
+            "R": "-5.1",
+            "p": "1-5.1e-4",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "18": {
+        "label": "256KB",
+        "verdict": "FAIL",
+        "flag_count": 6,
+        "flags": [
+          {
+            "log2": 18,
+            "len": "256KB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+9.1",
+            "p": "4.7e-5",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 18,
+            "len": "256KB",
+            "test": "Gap-16:A",
+            "R": "+1150",
+            "p": "2.6e-920",
+            "sev": "FAIL !!!!!!!"
+          },
+          {
+            "log2": 18,
+            "len": "256KB",
+            "test": "Gap-16:B",
+            "R": "+1964",
+            "p": "5e-1524",
+            "sev": "FAIL !!!!!!!!"
+          },
+          {
+            "log2": 18,
+            "len": "256KB",
+            "test": "FPF-14+6/16:(0,14-5)",
+            "R": "+7.9",
+            "p": "1.9e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 18,
+            "len": "256KB",
+            "test": "FPF-14+6/16:(1,14-6)",
+            "R": "+7.8",
+            "p": "5.0e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 18,
+            "len": "256KB",
+            "test": "FPF-14+6/16:all",
+            "R": "+13.8",
+            "p": "5.8e-11",
+            "sev": "VERY SUSPICIOUS"
+          }
+        ]
+      }
+    },
+    "mode": "cont",
+    "N": "4",
+    "spec": "DEAD_L0_R0",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "seed": 42,
+    "elapsed_s": 6.6,
+    "log": "logs/cont_N4_DEAD_L0_R0_1GB.log"
+  }
+]

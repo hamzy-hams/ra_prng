@@ -1,0 +1,28 @@
+[
+  {
+    "verdict": "PASS",
+    "total_stats": 160,
+    "anomalies": [],
+    "battery": "bigcrush",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 11342.6,
+    "log": "testu01/logs/bigcrush_C5_L2_R9_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 160,
+    "anomalies": [],
+    "battery": "bigcrush",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 13190.82,
+    "log": "testu01/logs/bigcrush_C5_L2_R9_N1_cont_bitrev32.log"
+  }
+]
