@@ -1,5 +1,10 @@
 # tools/battery/
 
+> **Full testing checklist:** `tools/battery/` covers **Tier 0–1** screening
+> helpers only. For the complete 4-tier Promotion Gate (including BigCrush,
+> `64 GiB` PractRand, and fairness benchmarks), see
+> [`docs/TESTING_SOP.md`](../../docs/TESTING_SOP.md).
+
 Satu tool generik untuk memvalidasi kandidat edit ke `ra_core_orbit` /
 `ra_core_singleblock`, tanpa perlu menulis ulang `main()`/argv parsing dan
 script `tier0_avalanche_*.py` + `tier1_gate_*.py` tiap kali ada eksperimen

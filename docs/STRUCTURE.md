@@ -48,7 +48,7 @@ tests, manuscripts, and the `ra_core v2` validation and benchmark archive.
 ├── sub-projects/                         downstream application placeholders
 │   ├── image_encrypting/
 │   └── fingerprinting_tools/
-├── docs/                                 STRUCTURE.md, ERRATA.md, api/ra_prng2.md, developer-tools/
+├── docs/                                 STRUCTURE.md, TESTING_SOP.md, ERRATA.md, api/ra_prng2.md, developer-tools/
 ├── pyproject.toml, setup.py, Makefile    root packaging and C/extension build targets
 └── .github/workflows/ci.yml              CI build + smoke-test workflow
 ```
