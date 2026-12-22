@@ -76,6 +76,7 @@ experiments/*
 !experiments/2026-12-21_stage-c-permutation-vs-arx/
 !experiments/2026-12-21_stage-a-ablation-and-n-floor/
 !experiments/2026-12-22_stage-b-k-pareto/
+!experiments/2026-12-22_stage-b-post-engine-v3/
 experiments/2026-12-21_*/**/logs/
 experiments/2026-12-21_*/*.log
 experiments/2026-12-21_*/**/*.log
@@ -95,6 +96,10 @@ experiments/2026-12-22_*/__pycache__/
 /experiments/2026-12-22_stage-b-k-pareto/stage_b2_tool_asan
 /experiments/2026-12-22_stage-b-k-pareto/stage_b3_pareto_bench
 /experiments/2026-12-22_stage-b-k-pareto/stage_b3_pareto_bench_asan
+/experiments/2026-12-22_stage-b-post-engine-v3/verify_engine_v3
+/experiments/2026-12-22_stage-b-post-engine-v3/verify_engine_v3_asan
+/experiments/2026-12-22_stage-b-post-engine-v3/bench_post_b2_engine
+/experiments/2026-12-22_stage-b-post-engine-v3/bench_post_b2_engine_asan
 
 # Local working notes & raster plot duplicates inside shootout folder
 experiments/2026-11-04_v2-prng-shootout-and-mc/PLAN.md
