@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "RA-PRNG: The RA Family of Array-Permutation and Word-DAG Pseudorandom Number Generators"
+message: "If you use RA-PRNG, RA-Core, or any member of the RA generator family in software, benchmarks, or academic work, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: "Hamas A."
+    family-names: "Rahman"
+    alias: "hamzy-hams"
+    email: "nexthamas95@gmail.com"
+repository-code: "https://github.com/hamzy-hams/ra_prng"
+url: "https://github.com/hamzy-hams/ra_prng"
+license: Apache-2.0
+keywords:
+  - pseudorandom-number-generator
+  - prng
+  - addressable-prng
+  - splittable-prng
+  - simd
+  - monte-carlo
+  - deterministic-simulation
+version: "2.0.0"
+date-released: "2026-11-05"

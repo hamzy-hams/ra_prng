@@ -1,5 +1,6 @@
-// ra_prng_struct.C
-// (based on original by Hamas A. Rahman)
+// ra_prng2_struct.c
+// Copyright (c) 2025-2026 Hamas A. Rahman (@hamzy-hams)
+// SPDX-License-Identifier: Apache-2.0
 // Compile: g++ -O3 -march=native ra_prng_struct.C -o prng_struct
 
 #include <stdio.h>

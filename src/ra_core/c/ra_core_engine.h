@@ -2,6 +2,9 @@
 // Public C prototypes for ra_core_engine.c (ra_core v2 Final: Opsi_A3 + eng_v2_E2),
 // consumed by the Cython BitGenerator extension in pip-ra-core/ra_core/_bitgen.pyx,
 // the ctypes layer in pip-ra-core/ra_core/_engine.py, and C consumers.
+//
+// Copyright (c) 2025-2026 Hamas A. Rahman (@hamzy-hams)
+// SPDX-License-Identifier: Apache-2.0
 #ifndef RA_CORE_ENGINE_H
 #define RA_CORE_ENGINE_H
 

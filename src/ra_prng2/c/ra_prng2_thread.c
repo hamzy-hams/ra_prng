@@ -1,7 +1,7 @@
 // ra_prng2_thread.C
-// Copyright (c) 2025 Hamas A. Rahman
-// Licensed under CC BY-NC-SA 4.0
-// github.com/hamzy-hams
+// Copyright (c) 2025-2026 Hamas A. Rahman
+// SPDX-License-Identifier: Apache-2.0
+// https://github.com/hamzy-hams/ra_prng
 // g++ -O3 -march=native -fopenmp ra_prng2_thread.C -o ra_prng2_thread
 
 #include <stdio.h>

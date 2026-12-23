@@ -4,7 +4,10 @@ This index ties the 5 November 2026 `ra_core v2` manuscript to the production
 implementation and the archived measurements in this repository. All paths
 below are relative to the repository root. `MANIFEST.sha256` freezes the key
 source, report, data, and manuscript files; the Git commit records the rest of
-the experiment archive.
+the experiment archive. (On 23 December 2026, the five source and manuscript
+entries in `MANIFEST.sha256` were refreshed solely for the SPDX license-header
+transition to `Apache-2.0` / `CC BY 4.0`, with zero AST, binary, or Golden KAT
+changes.)
 
 ## Implementation and verification
 

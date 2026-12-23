@@ -10,10 +10,11 @@ name = "ra-prng"
 version = "0.1.0"
 description = "Array-based deterministic PRNG (ra_prng2/ra_prng3) - CSAI2025 research code"
 readme = "README.md"
-license = { text = "CC-BY-NC-SA-4.0" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "Hamas A. Rahman", email = "nexthamas95@gmail.com" }]
 requires-python = ">=3.10"
 classifiers = [
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: C",
     "Operating System :: POSIX",
@@ -21,7 +22,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/hamzy-hams"
+Homepage = "https://github.com/hamzy-hams/ra_prng"
+Repository = "https://github.com/hamzy-hams/ra_prng"
+Author = "https://github.com/hamzy-hams"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "build"]

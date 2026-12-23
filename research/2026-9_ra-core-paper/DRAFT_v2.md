@@ -3,7 +3,7 @@
 **Author:** Hamas A. Rahman  
 **Version:** v2.0 Final (`W2_D2_xag_opt` + `Opsi_A3` + `eng_v2_E2`, 2026-11-05)  
 **Repository:** `ra_prng` (`src/ra_core/c/`, `pip-ra-core/`)  
-**License:** CC BY-NC-SA 4.0
+**License:** CC BY 4.0
 
 ---
 
