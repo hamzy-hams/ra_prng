@@ -15,18 +15,21 @@ name = "ra-core"
 version = "0.1.0"
 description = "Addressable/orbit-addressing PRNG (ra_core: orbit + singleblock) - pip binding"
 readme = "README.md"
-license = { text = "CC-BY-NC-SA-4.0" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "Hamas A. Rahman", email = "nexthamas95@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.22"]
 classifiers = [
+    "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3",
     "Programming Language :: C",
     "Operating System :: POSIX :: Linux",
 ]
 
 [project.urls]
-Homepage = "https://github.com/hamzy-hams"
+Homepage = "https://github.com/hamzy-hams/ra_prng"
+Repository = "https://github.com/hamzy-hams/ra_prng"
+Author = "https://github.com/hamzy-hams"
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "build"]

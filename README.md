@@ -1,8 +1,6 @@
-# ra_prng2 and Beyond: An Array-Based PRNG Architecture for Efficient Random Generation
+# RA-PRNG: The RA Family of Pseudorandom Number Generators
 
-> **Project ownership:** This repository is the personal independent research
-> project of **Hamas A. Rahman** (`@hamzy-hams`), hosted at
-> [`ooalahhq/ra_prng`](https://github.com/ooalahhq/ra_prng).
+> **Authorship:** Created and maintained by **Hamas A. Rahman** ([`@hamzy-hams`](https://github.com/hamzy-hams)) at [`hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
 
 `ra_prng` is a deterministic, array-based PRNG architecture that makes array-index
 permutation the *source* of randomness rather than something built on top of it.
@@ -37,6 +35,28 @@ simulations, statistical experiments, or general-purpose use.
 See [`docs/STRUCTURE.md`](docs/STRUCTURE.md) for the full directory map and
 exactly how `ra_prng2`, `ra_prng3`, `ra_core`, and the CLI shuffle variants
 under `benchmarks/comparisons/source/` relate to each other.
+
+## RA Family Architecture Taxonomy
+
+All generators developed under the **RA-PRNG** umbrella follow a unified naming
+rule: **one canonical algorithm name defines one bit-exact output stream
+(Golden KAT)**. Execution backends (scalar C, AVX2 `x8`, AVX-512 `x16`, NEON, or
+CUDA/ROCm) must emit identical bits for the same family member and are never
+assigned separate algorithm names. Conversely, variants tailored to distinct
+silicon morphologies with modified arithmetic primitives carry explicit member
+names:
+
+| Family Member | API / Code Prefix | Generation & Silicon Role | Status |
+|---|---|---|---|
+| **`RA-Core v2`** | `ra_core` (v2.0) | Production 32-bit 2D addressable `(key, addr)` + stateful streaming generator (`Opsi_A3 + W2_D2_xag_opt + eng_v2_E2`) | **Stable (`main`)** |
+| **`RA32`** (`RA32-256`, `RA32-32`, `RA32-4`, `RA32-1`) | `ra32` | Next-generation parameterized 32-bit addressable & streaming family across elastic state footprints | Upcoming (v3 line) |
+| **`RA64`** | `ra64` | Native 64-bit word addressable & streaming family for 64-bit CPU and simulation workloads | Research (v3 line) |
+| **`RA-SFPU`** | `ra_sfpu32` | Multiply-free, rotation-free Word-DAG micro-variant tailored for wide SIMD AI accelerator vector units (SFPU/VPU) | Research (v3 line) |
+| **`RA-RTL`** | `ra_rtl32` | Gate-optimized XAG hardware variant targeting `0-DSP / 0-BRAM` FPGA and ASIC synthesis | Research (v3 line) |
+| **`RA-VAES`** | `ra_vaes` | Hardware AES-instruction (`VAES` / `AESE`) accelerated variant | Exploratory |
+| **`RA-PRNG2`** | `ra_prng2` | First-generation dual-array (2x256) 32-bit generator (CSAI2025 / ICCS2026 manuscripts) | Stable (historical) |
+| **`RA-PRNG3` (*ZepFold*)** | `ra_prng3` | Early experimental 64-bit large-state prototype (superseded by the `RA64` track) | Legacy / experimental |
+| **`RA-Shuffle CLI`** | `benchmarks/comparisons/source/` | Derived file-shuffling CLI utility built on RA mixing concepts (distinct from canonical stream kernels) | Separate utility |
 
 ## Research boundary
 
@@ -199,43 +219,54 @@ pre-v2 exploratory directories are preserved in git history.
 
 ## License
 
-This project is licensed under the CC BY-NC-SA 4.0 —
-https://creativecommons.org/licenses/by-nc-sa/4.0
+This repository uses dual-track open licensing so the code can be freely adopted
+and benchmarked across open-source and commercial systems while preserving clear
+authorship attribution:
+
+* **Source code, bindings, test suites, benchmarks, and tooling** (`src/`,
+  `bindings/`, `pip-ra-core/`, `tests/`, `tools/`, `benchmarks/`): licensed
+  under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE)) with
+  mandatory attribution notices in [`NOTICE`](NOTICE).
+* **Research manuscripts, specifications, and written documentation**
+  (`research/`, `docs/`): licensed under the **Creative Commons Attribution 4.0
+  International License (CC BY 4.0)** ([`LICENSE-DOCS`](LICENSE-DOCS)).
 
 ## Citation
 
-I'm preparing the official citation format. In the meantime, please link to
-this GitHub repository and include the project name and primary author.
+Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
+(use GitHub's **"Cite this repository"** button for BibTeX or APA). When citing
+or redistributing any member of the RA-PRNG family, please attribute **Hamas A.
+Rahman** and link to [`https://github.com/hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
 
-Note: neither paper below has actually been presented or published — both
-are manuscripts written for conference submission.
+Manuscript history in `research/`:
 
 * **CSAI2025** (accepted by reviewers for oral presentation & publication,
-  but never presented or published due to lack of funding) — "ra_prng2 and
-  Beyond: An Array-Based PRNG Architecture for Efficient Random Generation" —
-  `research/csai2025_ra_prng/`
-* **ICCS2026** (prepared/submitted, not published) — "Array-Native
-  Randomness: An Efficient Unified Permutation-Generation Architecture with
-  Deterministic and High Sensitivity Properties" — `research/iccs2026_ra_prng/`
-* **`ra_core v2` manuscript (draft)** — "`ra_core v2`: Deferred Prefix
-  Computation and 2D Cross-Pre-Mixed Seeding for Addressable
-  Permutation-Stream Pseudorandom Number Generation" —
-  [`research/2026-9_ra-core-paper/DRAFT_v2.md`](research/2026-9_ra-core-paper/DRAFT_v2.md)
+  but not presented due to funding constraints): *"ra_prng2 and Beyond: An
+  Array-Based PRNG Architecture for Efficient Random Generation"*
+  (`research/csai2025_ra_prng/`)
+* **ICCS2026** (prepared manuscript): *"Array-Native Randomness: An Efficient
+  Unified Permutation-Generation Architecture with Deterministic and High
+  Sensitivity Properties"* (`research/iccs2026_ra_prng/`)
+* **`RA-Core v2` manuscript**: *"`ra_core v2`: Deferred Prefix Computation and
+  2D Cross-Pre-Mixed Seeding for Addressable Permutation-Stream Pseudorandom
+  Number Generation"*
+  ([`research/2026-9_ra-core-paper/DRAFT_v2.md`](research/2026-9_ra-core-paper/DRAFT_v2.md))
 
 ## Contribution
 
-External contributions are not officially open yet. However, technical
-feedback and discussion are very welcome via the discussion forum.
+External code contributions are gated by the 4-tier statistical and bit-exactness
+promotion policy in [`docs/TESTING_SOP.md`](docs/TESTING_SOP.md) and
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Technical feedback, benchmark reports, and
+discussions are welcome via GitHub Issues and Discussions.
 
 ## Author
 
-This project was created and maintained by **Hamas A. Rahman** (online /
-GitHub handle: **[@hamzy-hams](https://github.com/hamzy-hams)**), an
-independent researcher in random number generation, computer science, and
-the Collatz Conjecture problem. The repository is hosted at
-`ooalahhq/ra_prng`.
+Created and maintained by **Hamas A. Rahman** (**[@hamzy-hams](https://github.com/hamzy-hams)**),
+independent researcher in pseudorandom number generation, low-level systems,
+and algorithmic optimization.
 
 - **Author**: Hamas A. Rahman
 - **GitHub**: [github.com/hamzy-hams](https://github.com/hamzy-hams)
+- **Repository**: [github.com/hamzy-hams/ra_prng](https://github.com/hamzy-hams/ra_prng)
 - **Discord**: `hamzyhams`
 - **Contact Email**: nexthamas95@gmail.com

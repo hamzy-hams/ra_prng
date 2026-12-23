@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Copyright (c) 2025 Hamas A. Rahman
-# Licensed under CC BY-NC-SA 4.0
-# github.com/hamzy-hams
+# Copyright (c) 2025-2026 Hamas A. Rahman
+# SPDX-License-Identifier: Apache-2.0
+# https://github.com/hamzy-hams/ra_prng
 
 import sys
 import time

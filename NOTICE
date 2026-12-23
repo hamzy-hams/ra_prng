@@ -1,0 +1,15 @@
+RA-PRNG: The RA Family of Pseudorandom Number Generators
+Copyright (c) 2025-2026 Hamas A. Rahman (@hamzy-hams)
+https://github.com/hamzy-hams/ra_prng
+
+This product includes software and algorithmic designs created and maintained
+by Hamas A. Rahman (nexthamas95@gmail.com).
+
+Licensing Scope:
+- All source code, language bindings, test suites, benchmarks, and build or
+  verification tooling in this repository (`src/`, `bindings/`, `pip-ra-core/`,
+  `tests/`, `tools/`, `benchmarks/`) are licensed under the Apache License,
+  Version 2.0 (see `LICENSE`).
+- All research manuscripts, technical specifications, and written documentation
+  (`research/`, `docs/`) are licensed under the Creative Commons Attribution
+  4.0 International License, CC BY 4.0 (see `LICENSE-DOCS`).

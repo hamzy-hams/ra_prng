@@ -6,6 +6,9 @@
 //     even K <= 254, and K=255, plus automatic Stage-2 promotion at K >= 256).
 //   - 8-Way AVX2 SIMD Batch Generator (`ra_core_singleblock_x8_into` / `ra_core_x8`):
 //     100% bit-exact lockstep 8-lane vector evaluation (`u32x8`) on Opsi_A3.
+//
+// Copyright (c) 2025-2026 Hamas A. Rahman (@hamzy-hams)
+// SPDX-License-Identifier: Apache-2.0
 
 #if !defined(_POSIX_C_SOURCE) || _POSIX_C_SOURCE < 200809L
 #undef _POSIX_C_SOURCE

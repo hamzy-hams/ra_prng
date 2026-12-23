@@ -2,8 +2,8 @@
 // Public header and inline core primitives for ra_core v2 Final
 // (W2_D2_xag_opt + Opsi_A3 2D Cross-Pre-Mix Key-Mixing).
 //
-// Copyright (c) 2025-2026 Hamas A. Rahman
-// Licensed under CC BY-NC-SA 4.0.
+// Copyright (c) 2025-2026 Hamas A. Rahman (@hamzy-hams)
+// SPDX-License-Identifier: Apache-2.0
 
 #ifndef RA_CORE_H
 #define RA_CORE_H

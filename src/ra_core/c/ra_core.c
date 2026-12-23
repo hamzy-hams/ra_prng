@@ -14,8 +14,8 @@
 // Compile: gcc -O3 -march=native -std=gnu17 -include stdalign.h
 //          ra_core.c -o ra_core -Wall -Wextra
 //
-// Copyright (c) 2025-2026 Hamas A. Rahman (derivative research variant)
-// Licensed under CC BY-NC-SA 4.0, matching the original this derives from.
+// Copyright (c) 2025-2026 Hamas A. Rahman (@hamzy-hams)
+// SPDX-License-Identifier: Apache-2.0
 
 #if !defined(_POSIX_C_SOURCE) || _POSIX_C_SOURCE < 200809L
 #undef _POSIX_C_SOURCE
