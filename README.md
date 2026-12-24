@@ -3,23 +3,104 @@
 > **Authorship:** Created and maintained by **Hamas A. Rahman** ([`@hamzy-hams`](https://github.com/hamzy-hams)) at [`hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
 
 `RA-PRNG` is a family of deterministic, non-cryptographic pseudorandom number
-generators spanning permutation-coupled array engines, parameterized 2D
-addressable `(key, addr)` generators, and multiply-free register-only kernels
-tailored to distinct silicon targets. Rooted in first-principles permutation and
-statistical-battery experiments dating back to 2023-2024 and formalized in
-mid-2025 with the CSAI2025 paper covering 32-bit `RA-PRNG2` and 64-bit
-`RA-PRNG3` (*ZepFold*), the architecture evolved through `RA-Core v1` and the
-current production `RA-Core v2` addressable/streaming engine on `main` into the
-upcoming `v3` generation: elastic state footprints down to zero-table register
-state (`RA32` and `RA64`), wide-vector AI accelerator kernels without integer
-multipliers or rotators (`RA-SFPU`), and `0-DSP / 0-BRAM` Boolean XAG hardware
-cores (`RA-RTL`). Across these profiles, the family targets deterministic
-parallel simulations, variable-length Monte Carlo trajectories, AI/ML training
-and on-the-fly noise rematerialization, and resource-constrained hardware.
+generators built to solve a specific architectural gap: **getting $O(1)$ 2D
+`(key, addr)` random access and exact algebraic period guarantees without paying
+per-word cryptographic round costs or relying on hardware integer multipliers.**
+
+Most fast generators force a choice between two extremes: stateless
+counter-based ciphers that re-run 10 to 20 expensive mixing rounds on every
+coordinate, or small-state 1D sequential engines that are fast in a single loop
+but expensive to seed per trajectory and tied to 64-bit multipliers or strict
+F2-linearity. RA splits the work into two stages:
+
+1. **Pay full avalanche once upstream:** Opening a `(key, addr)` coordinate runs
+   a compact bijective mixer once to separate neighboring streams cleanly across
+   all bit planes.
+2. **Stream multiply-free downstream:** Subsequent words advance through a
+   locally bijective (`Z3 UNSAT`) state transition that mixes integer addition
+   carry and bitwise shifts/rotations directly inside the state, anchored by an
+   **odd-Weyl counter** for an exact minimum period (`2^256` cycles in
+   `RA32`/`RA64`). Projecting a wider internal state to 32-bit or 64-bit output
+   yields natural Poisson collision statistics without zero-state stalls or
+   inter-seed differential leaks.
+
+Because the steady-state loop uses **zero integer multiplications (`0-imul`)**,
+the architecture adapts cleanly across hardware targets where multiplier-heavy
+or stateful designs hit a wall:
+
+- **Multiple CPU architectures & wide SIMD (`x86-64 AVX2/AVX-512`, `ARM NEON/SVE`, `RISC-V RVV`):**
+  Vectorizes natively at ~17.6 to 17.8 GiB/s on AVX2 without requiring 64-bit
+  vector multiply instructions (`vpmullq`).
+- **Multiplier-less AI vector engines (`RA-SFPU` on Tenstorrent Wormhole / Blackhole / Quasar):**
+  Runs in 12 cycles/row in 3 vector registers using zero multipliers and zero
+  barrel rotators.
+- **0-DSP / 0-BRAM FPGA & ASIC logic (`RA-RTL`):**
+  Synthesizes a 1-word/clock steady datapath in ~272 LUT4 and a standalone
+  addressable core in ~824 LUT4 at >120 MHz (~55x smaller LUT footprint than
+  multiplier-emulated addressable generators).
+- **End-to-end parallel workloads:**
+  Delivers scheduler-invariant deterministic trees and 1.9x to 2.8x speedups on
+  short-to-medium `(key, addr)` Monte Carlo trajectories (photon transport with
+  early exit, critical-temperature Ising, option pricing) via zero-table
+  register-only startup.
 
 > **Note:** Some code comments/identifiers are still in Indonesian and have not
 > yet been translated to English.
 > This PRNG is **not designed or intended for cryptographic use!!!**
+
+### Pareto Frontier: When NOT to Use vs. When to Use RA
+
+**When NOT to use RA (where existing designs already sit at the ceiling):**
+- **Single-stream 1D scalar loops on 64-bit CPUs:** Because RA updates a
+  non-linear carry accumulator inside the state, strict unindexed scalar
+  generation (~4.7 to 5.1 cycles per 64-bit word) runs ~1.5x slower than top
+  small-state 1D sequential engines (~2.5 to 3.1 cycles/word). If you only need
+  one flat sequential stream on a general-purpose CPU and never jump across
+  `(key, addr)` coordinates, a dedicated 1D generator is faster.
+- **Single-draw (`K = 1`) compute on GPUs with dedicated 1-cycle integer `IMAD` units:**
+  On GPU architectures where 32-bit integer multiply-add is native and global
+  memory bandwidth dominates single draws, hardware-matched counter-based
+  generators remain at parity or faster.
+- **Cryptographic or adversarial security contexts:** RA is strictly
+  non-cryptographic; use `ChaCha20` or hardware AES-CTR when unpredictability
+  against an active adversary is required.
+
+**When to use RA (where RA wins structurally):**
+- **Parallel 2D `(key, addr)` simulations & variable-length Monte Carlo bursts:**
+  Pay full avalanche mixing once per coordinate with zero-table register startup,
+  then stream subsequent words cheaply (1.9x to 2.8x end-to-end speedup over
+  per-block counter ciphers on short-to-medium trajectories, with
+  scheduler-invariant results across work-stealing trees).
+- **Wide SIMD across multiple CPU architectures (`x86-64 AVX2/AVX-512`, `ARM NEON/SVE`, `RISC-V RVV`):**
+  Sustains ~17.6 to 17.8 GiB/s on AVX2 with zero integer multiplications
+  (`0-imul`), avoiding the 64-bit vector multiply bottleneck (`vpmullq`).
+- **Multiplier-less AI accelerators & vector NPUs (`RA-SFPU`):**
+  Runs in 12 cycles/row in 3 vector registers with zero multipliers and zero
+  barrel rotators (Tenstorrent Wormhole, Blackhole, Quasar SFPU pipelines).
+- **0-DSP / 0-BRAM FPGA & custom digital logic (`RA-RTL`):**
+  Synthesizes 1-word/clock steady datapaths in ~272 LUT4 and standalone
+  2D-addressable cores in ~824 LUT4 at >120 MHz (~55x smaller logic footprint
+  than multiplier-emulated addressable generators, freeing DSP slices for compute).
+
+### Verification & Benchmark Presentation (v3 Release Target)
+
+Every production member is gated by formal round bijectivity proofs (`Z3`),
+reduced-round ablation failure boundaries, multi-seed/multi-orientation
+`PractRand` (up to 1 TiB + 57 adversarial 2D regimes), 3-mode/3-slice
+`TestU01 BigCrush` with decade p-value residual histograms, `Blackman-Vigna HWD`,
+`modlin`, exact Poisson collision checks (`coll-birth` / `Colsampler`), and
+pinned-core `LFENCE + RDTSCP` cycle tables with `CV%` stability ratings.
+
+<!-- TODO (v3 release / #159): Insert benchmark tables, Pareto K=1..256 figure,
+     standalone C99 KAT snippet, and Zenodo/arXiv DOI paper link here. -->
+
+### Background & Lineage
+
+Rooted in first-principles permutation and statistical-battery experiments
+dating back to 2023-2024 and formalized in mid-2025 with the CSAI2025 paper
+covering 32-bit `RA-PRNG2` and 64-bit `RA-PRNG3` (*ZepFold*), the architecture
+evolved through `RA-Core v1` and the current production `RA-Core v2`
+addressable/streaming engine on `main` into the upcoming `v3` generation.
 
 ## What's in this repository
 
