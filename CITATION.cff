@@ -7,6 +7,7 @@ authors:
     family-names: "Rahman"
     alias: "hamzy-hams"
     email: "nexthamas95@gmail.com"
+    orcid: "https://orcid.org/0009-0002-6083-0295"
 repository-code: "https://github.com/hamzy-hams/ra_prng"
 url: "https://github.com/hamzy-hams/ra_prng"
 license: Apache-2.0
