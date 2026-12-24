@@ -5,15 +5,17 @@
 `RA-PRNG` is a family of deterministic, non-cryptographic pseudorandom number
 generators spanning permutation-coupled array engines, parameterized 2D
 addressable `(key, addr)` generators, and multiply-free register-only kernels
-tailored to distinct silicon targets. The lineage began with in-place dual-array
-index permutation (`RA-PRNG2`) and evolved through the current production
-`RA-Core v2` addressable/streaming engine on `main` into the upcoming `v3`
-generation: elastic state footprints down to zero-table register state (`RA32`
-and `RA64`), wide-vector AI accelerator kernels without integer multipliers or
-rotators (`RA-SFPU`), and `0-DSP / 0-BRAM` Boolean XAG hardware cores
-(`RA-RTL`). Across these profiles, the family targets deterministic parallel
-simulations, variable-length Monte Carlo trajectories, AI/ML training and
-on-the-fly noise rematerialization, and resource-constrained hardware.
+tailored to distinct silicon targets. Rooted in first-principles permutation and
+statistical-battery experiments dating back to 2023-2024 and formalized in
+mid-2025 with the CSAI2025 paper covering 32-bit `RA-PRNG2` and 64-bit
+`RA-PRNG3` (*ZepFold*), the architecture evolved through `RA-Core v1` and the
+current production `RA-Core v2` addressable/streaming engine on `main` into the
+upcoming `v3` generation: elastic state footprints down to zero-table register
+state (`RA32` and `RA64`), wide-vector AI accelerator kernels without integer
+multipliers or rotators (`RA-SFPU`), and `0-DSP / 0-BRAM` Boolean XAG hardware
+cores (`RA-RTL`). Across these profiles, the family targets deterministic
+parallel simulations, variable-length Monte Carlo trajectories, AI/ML training
+and on-the-fly noise rematerialization, and resource-constrained hardware.
 
 > **Note:** Some code comments/identifiers are still in Indonesian and have not
 > yet been translated to English.
@@ -188,10 +190,26 @@ is not a general GPU performance claim.
 
 #### Historical development and benchmark notes
 
-`ra_core` evolved from the September 2026 `v1` dual-mode addressable design
-(`ra_core_orbit` for continuous multi-cycle streams and `ra_core_singleblock`
-for bounded `K <= 255` bursts), which introduced 64-bit `(key, addr_hi)`
-addressing to eliminate birthday-paradox collisions under repeated 32-bit keys.
+The RA lineage grew out of first-principles random-sampling experiments started
+before this repository existed (2022-2024): early Python prototypes built to
+sample large integer search spaces (originally for reverse-Collatz exploration)
+were iteratively stripped of slow bit-by-bit state steps, reworked into
+whole-word array permutations to pass the NIST Statistical Test Suite, and
+ported to low-level C in 2024-2025. That effort crystallized in mid-2025 (June
+2025) as `ra_prng2` (32-bit dual-array in-place permutation) and `ra_prng3`
+(*ZepFold*, an early 64-bit large-state prototype), both presented in the
+CSAI2025 paper (*"ra_prng2 and Beyond..."*) and expanded in the ICCS2026
+manuscript. While those first-generation stateful engines passed standard
+batteries (BigCrush, PractRand 128 GB, NIST STS, Dieharder) with competitive
+sequential throughput, parallel simulation and reproducible replay workloads
+demanded direct `(key, addr)` random access without copying kilobyte-scale state
+tables.
+
+That requirement led to `ra_core`, beginning with the September 2026 `v1`
+dual-mode addressable design (`ra_core_orbit` for continuous multi-cycle streams
+and `ra_core_singleblock` for bounded `K <= 255` bursts), which introduced
+64-bit `(key, addr_hi)` addressing to eliminate birthday-paradox collisions
+under repeated 32-bit keys.
 Subsequent diagnostics showed that `v1` still suffered from 1D affine
 key-mixing coupling under constant-coordinate seeding, an `O(N)` end-of-cycle
 reseed scan, and a serial lag-1 feedback dependency; these motivated the
@@ -259,9 +277,10 @@ Rahman** and link to [`https://github.com/hamzy-hams/ra_prng`](https://github.co
 
 Manuscript history in `research/`:
 
-* **CSAI2025** (accepted by reviewers for oral presentation & publication,
-  but not presented due to funding constraints): *"ra_prng2 and Beyond: An
-  Array-Based PRNG Architecture for Efficient Random Generation"*
+* **CSAI2025** (mid-2025 manuscript covering `ra_prng2` and `ra_prng3` /
+  *ZepFold*; accepted by reviewers for oral presentation & publication, but not
+  presented due to funding constraints): *"ra_prng2 and Beyond: An Array-Based
+  PRNG Architecture for Efficient Random Generation"*
   (`research/csai2025_ra_prng/`)
 * **ICCS2026** (prepared manuscript): *"Array-Native Randomness: An Efficient
   Unified Permutation-Generation Architecture with Deterministic and High
