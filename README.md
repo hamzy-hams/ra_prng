@@ -2,14 +2,18 @@
 
 > **Authorship:** Created and maintained by **Hamas A. Rahman** ([`@hamzy-hams`](https://github.com/hamzy-hams)) at [`hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
 
-`ra_prng` is a deterministic, array-based PRNG architecture that makes array-index
-permutation the *source* of randomness rather than something built on top of it.
-Two internal 256-entry arrays continuously permute and mutate each other; entropy
-generation and index shuffling happen inside the same in-place loop. That keeps
-internal state small (~2 KB, L1-cache friendly) while still passing large-scale
-statistical batteries, which makes it well suited to data shuffling in AI/ML
-training pipelines, neural-network weight initialization, deterministic
-simulations, statistical experiments, or general-purpose use.
+`RA-PRNG` is a family of deterministic, non-cryptographic pseudorandom number
+generators spanning permutation-coupled array engines, parameterized 2D
+addressable `(key, addr)` generators, and multiply-free register-only kernels
+tailored to distinct silicon targets. The lineage began with in-place dual-array
+index permutation (`RA-PRNG2`) and evolved through the current production
+`RA-Core v2` addressable/streaming engine on `main` into the upcoming `v3`
+generation: elastic state footprints down to zero-table register state (`RA32`
+and `RA64`), wide-vector AI accelerator kernels without integer multipliers or
+rotators (`RA-SFPU`), and `0-DSP / 0-BRAM` Boolean XAG hardware cores
+(`RA-RTL`). Across these profiles, the family targets deterministic parallel
+simulations, variable-length Monte Carlo trajectories, AI/ML training and
+on-the-fly noise rematerialization, and resource-constrained hardware.
 
 > **Note:** Some code comments/identifiers are still in Indonesian and have not
 > yet been translated to English.
@@ -200,22 +204,37 @@ was a GCC `-O3` Dead-Code Elimination artifact caused by benchmarking with
 documented in [`docs/ERRATA.md`](docs/ERRATA.md), and the pre-v2 experiment
 artifacts remain preserved in pre-v2 git history.
 
-## Current research (`experiments/`)
+## Current research (`experiments/`) & `v3` track
 
-The seven dated directories retained under `experiments/` preserve the complete
-verification and benchmark trail backing `ra_core v2` (`src/ra_core/c/` and
-`pip-ra-core/`) and its manuscript (`research/2026-9_ra-core-paper/`). Earlier
-pre-v2 exploratory directories are preserved in git history.
+The seven dated directories currently published on `main` under `experiments/`
+preserve the complete verification and benchmark trail backing `ra_core v2`
+(`src/ra_core/c/` and `pip-ra-core/`) and its manuscript
+(`research/2026-9_ra-core-paper/`). Active `v3`-generation design, ablation,
+and cross-silicon validation runs are developed in dedicated research branches
+and held under pre-publication review until their promotion gates and technical
+notes are finalized.
 
-## Roadmap
+## Roadmap (Target `v3` Release: January 2027)
 
-* Review the `ra_core v2` manuscript and archive a reproducible release
-  snapshot of the source and evidence.
-* Extend the exploratory GPU comparison to controlled devices and optimized
-  library baselines if broader GPU performance claims become a goal.
-* Study full-generator period and stream relationships formally; the current
-  paper reports empirical batteries and reduced toy-model cycles, not a
-  general period or independence proof.
+* **`RA32` parameterized 2D addressable & streaming family (in Tier 3 preparation, targeted for January 2027):**
+  completed fundamental subtractive-ablation and state-floor studies across
+  elastic state footprints (`N in {256, 32, 4, 1}`, including swap-free and
+  zero-table register-only operation), establishing structural minimum-period
+  guarantees, zero-stack bounded burst evaluation, and lockstep SIMD (`AVX2 x8`
+  / `AVX-512`) parity ahead of promotion via [`docs/TESTING_SOP.md`](docs/TESTING_SOP.md).
+* **`RA-SFPU` multiply-free AI accelerator vector kernels (validated, targeted for January 2027):**
+  instruction-exact, bit-exact 32-bit Word-DAG stream and keyed-tile kernels
+  for wide SIMD AI vector units lacking integer multipliers and barrel rotators,
+  verified across multi-gigabyte multi-regime PractRand batteries with zero
+  register-config or replay-buffer clobber.
+* **`RA-RTL` (`0-DSP / 0-BRAM`) & `RA64` tracks (active synthesis & evaluation):**
+  XAG Boolean gate-level synthesis targeting multiplier-free, block-RAM-free
+  FPGA/ASIC deployment alongside native 64-bit word-width expansion and GPU/SIMT
+  on-the-fly rematerialization benchmarks.
+* **Preprint specification, interactive bit-exact visualizer & external benchmarks (January 2027):**
+  synchronized public release of the `v3` manuscript and DOI-archived technical
+  notes, an interactive step-by-step web visualizer, and upstream benchmark
+  submissions following `promo/v3 -> main` promotion.
 
 ## License
 
