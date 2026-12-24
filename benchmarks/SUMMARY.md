@@ -7,22 +7,34 @@ and legacy generations against KAT-verified external baselines.
 
 - `statistical/` — `PractRand` (`128 GiB` / `1 TiB`), `TestU01 BigCrush` (3 orientations), `vigna/modlin-rs` (`F_p` & `F_2`), `vigna/coll-birth-rs` (`64x1` & `32x2`), `NIST STS`, `gjrand`, plus `legacy/` archives (`ra_prng2_original`, `ra_prng3`, `ra_core_v2`).
 - `competitors/` — Speed, entropy, and file-shuffling comparisons vs `xoshiro256**`, `PCG32`, `Philox4x32`, `ChaCha20`, `/dev/urandom` (consolidated from `benchmarks/comparisons/`).
-- `speed/` — Multi-regime throughput & cycle-stability summaries (reserved for Tier 3 `LFENCE+RDTSCP` `CV%` tables).
-- `workloads/` — Real-world Monte Carlo / simulation workload comparisons (reserved for `#153` consolidation).
-- `hardware/` — FPGA/ASIC LUT/DSP/BRAM synthesis & AI VPU cycle summaries.
+- `speed/` — Multi-regime cross-machine `LFENCE+RDTSCP` `CV%` cycle-stability tables ([`speed/cycle_stability_v3.md`](speed/cycle_stability_v3.md)).
+- `workloads/` — Real-world end-to-end Monte Carlo, Ising, quantitative finance, scheduler-invariance, and shuffling suites ([`workloads/workloads_v3.md`](workloads/workloads_v3.md)).
+- `hardware/` — FPGA/ASIC LUT/DSP/BRAM synthesis & Tensix SFPU cycle summaries ([`hardware/hardware_synthesis_v3.md`](hardware/hardware_synthesis_v3.md)).
 
 > Legacy paths `benchmarks/results/` and `benchmarks/comparisons/` are kept
 > temporarily until `promo/v3 -> main` (`#153`) to avoid breaking historical
 > references.
 
-## Cross-Family Statistical Matrix (2026-12-24 VPS Batch)
+## Cross-Family Statistical Matrix (2026-12-24 VPS Wave 1 + Wave 2 Live Snapshot)
 
-| Variant | FFI Speed (MiB/s) | PractRand Final | `modlin` Rank `F_p` (`R=500`) | `modlin` LinComp `F_p` (`L=10000`) | `modlin` Rank `F_2` (`R=1000`) | `coll-birth` `64x1` (`40M`) | `coll-birth` `32x2` (`40M`, exp. `867.36`) |
-| --- | ---: | --- | --- | --- | --- | --- | --- |
-| **`RA32`** (`C6_L2_R9_N256_B256`) | `1549.5` | `BigCrush` 3-mode + `NIST STS` + `gjrand` archived | `corank=0, p=1` | `5000, p=1` | `corank=2, p=0.1336` | `0 coll, p=0.5` | `893 coll, p=0.1962` |
-| **`RA64`** (`C6_L2_R9_64`) | `3848.1` | **`1 TiB x2` PASS** (`0 anomalies` / 397 tests each) | `corank=0, p=1` | `5000, p=1` | `corank=1, p=0.7112` | `0 coll, p=0.5` | `887 coll, p=0.2568` |
-| **`RA-SFPU v2`** (`RA_SFPU_v2_12c`) | `2256.0` | **`128 GiB x2` PASS** (`0 anomalies` / 355 tests each) | `corank=0, p=1` | `5000, p=1` | `corank=1, p=0.7112` | `0 coll, p=0.5` | `840 coll, p=0.8189` |
-| **`RA-RTL`** (`RA_RTL_SPN64_N1`) | `1235.1` | **`128 GiB x2` PASS** (`0 anomalies` / 355 tests each) | `corank=0, p=1` | `5000, p=1` | `corank=1, p=0.7112` | `0 coll, p=0.5` | `841 coll, p=0.8097` |
+| Variant | FFI Speed (MiB/s) | PractRand | `gjrand --standard` (`normal` / `bitrev32`) | `NIST STS` (`100x1M`) | `modlin` (`F_p` / `F_2`) | `coll-birth` (`64x1` / `32x2`) |
+| --- | ---: | --- | --- | --- | --- | --- |
+| **`RA32`** (`C6_L2_R9_N256_B256`) | `1549.5` | `BigCrush` 3-mode archived | **PASS** (archived) | **PASS** (archived) | `corank=0, p=1` / `corank=2, p=0.1336` | `0 coll, p=0.5` / `893, p=0.1962` |
+| **`RA64`** (`C6_L2_R9_64` `v0.9.0-rc`) | `3848.1` | **`1 TiB x2` PASS** + **`12/12` 2D/downscaled `4 GiB` PASS** | **FAIL (`slicerda`, `P=2.56e-16`)** — open defect, blocks promotion | **PASS** (`normal` `p_T>=0.33`; `bitrev32` `0` starred) | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `887, p=0.2568` |
+| **`RA-SFPU v2`** (`RA_SFPU_v2_12c`) | `2256.0` | **`128 GiB x2` PASS** | **PASS** (`P=0.104` / `P=0.0384`) | **PASS** (`normal` 1 border `95/100, p_T=0.494`; `bitrev32` 1 border `59/64, p_T=0.276`) | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `840, p=0.8189` |
+| **`RA-RTL`** (`RA_RTL_SPN64_N1`) | `1235.1` | **`128 GiB x2` PASS** | **PASS** (`13/13`, `P=0.888` / `P=0.807`) | **PASS `normal` (`188/188`, `0` starred)**; `bitrev32` queued on VPS | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `841, p=0.8097` |
+
+## Active Tier-3 Defect Finding (`RA64 v0.9.0-rc` `gjrand slicerda`)
+
+- Under strict `1 FAIL = FAIL` policy (`docs/TESTING_SOP.md`), `RA64 v0.9.0-rc` is **blocked from promotion** despite passing `PractRand 1 TiB x2`, `12/12` 2D/downscaled `4 GiB` PractRand regimes, `vigna/modlin-rs`, `vigna/coll-birth-rs`, and `NIST STS`.
+- **`gjrand --standard` `slicerda`** caught a Grade 16 failure (`P = 2.56e-16`, slice bit `8`, lag `128 = 32 x 4`), reproducible on seeds `0`, `1`, `0xCAFEBABE`, and `0xCAFEBABF`.
+- **Root cause:** Open-loop second-order polynomial update across `N=4` slots sharing one constant `step_l` (`M[i] = rotl64(mv, 37) + L[i]; L[i] += step_l`) without nonlinear `s`/`c` feedback into `M[i]` (unlike `RA32`). Closing the feedback loop (`M[i] = mv + rotl64(L[i] ^ s_next, 29)` + cycle `cons` feedback) eliminated the defect across all failing seeds (`P = 0.022..0.978`) and is staged as `RA64 v0.9.1-rc`.
+
+## Speed, Workloads & Hardware Summaries (`2026-12-24`)
+
+- [`speed/cycle_stability_v3.md`](speed/cycle_stability_v3.md) — Cross-machine (`VPS 8-vCPU` + `Local i3-1115G4`) `LFENCE+RDTSCP` `RawCV%` / `IQRCV%` across 5 regimes (`RA64` `2.18–2.31` cyc/u64 at `2D K=1` beating `xoshiro256++`, `Squares64`, and `Philox4x32-10`; `RA32-N256` `1.23–1.56` cyc/u32 at `2D K=4`; `RA-SFPU` `22.0–27.1 GiB/s` auto-vectorized at `Batch2KB`).
+- [`workloads/workloads_v3.md`](workloads/workloads_v3.md) — 4 mandatory Tier-3 workloads (Monte Carlo Photon Transport $P \in \{0.50..0.98\}$, Bounded-Burst $\pi$ + $32 \times 32$ 2D Ising $T_c$, Asian Option GBM, and `BIT-EXACT` `DFS == BFS == Work-Stealing` branching tree + Fisher-Yates shuffling).
+- [`hardware/hardware_synthesis_v3.md`](hardware/hardware_synthesis_v3.md) — FPGA/ASIC `Yosys 0.66` + `nextpnr-ecp5` (`RA-RTL` `0-DSP/0-BRAM`, `272–824 LUT4 @ 121–124 MHz`, `15.5x` smaller / `8.4x` faster than `Philox2x32-6 -nodsp`) and Tenstorrent Tensix SFPU (`RA_SFPU v2` `12.00 cyc/row` across WH/BH/Quasar, `2.14x–2.51x` tile speedup).
 
 ## Legacy Archives Consolidated
 

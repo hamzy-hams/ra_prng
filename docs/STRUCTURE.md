@@ -25,13 +25,23 @@ tests, manuscripts, and the `ra_core v2` validation and benchmark archive.
 │   └── setup.py, pyproject.toml, README.md
 ├── tests/                                ra_prng2 Python unit tests & C/Python equivalence tests
 ├── tools/battery/                        shared avalanche and PractRand test-gate helpers
+├── family/                               v3 parameterized family standalone C99 headers & Golden KATs
+│   ├── ra32/                             RA32_C6_L2_R9 (ra32.h, KAT.hex, README.md)
+│   ├── ra64/                             RA64_C6_L2_R9_64 (ra64.h, KAT.hex, README.md)
+│   ├── ra_sfpu/                          RA_SFPU_v2_12c (ra_sfpu.h, KAT.hex, README.md)
+│   ├── ra_rtl/                           RA_RTL_SPN64_N1 (ra_rtl.h, KAT.hex, README.md)
+│   └── test_family_kat.c                 4,096-word cross-reference parity & KAT verification harness
 ├── benchmarks/
-│   ├── results/                          precomputed statistical-test output (Dieharder,
-│   │                                     NIST STS, TestU01, PractRand) for ra_prng2/3
-│   └── comparisons/                      speed/entropy comparisons vs xoshiro256**, PCG32,
-│       ├── source/                       Philox4x32, ChaCha20, /dev/urandom + derived
-│       │                                 file-shuffling CLI variants (see source/README.md)
-│       └── RNGing_speed/, entropy/, scrambling_speed/   raw result .txt files
+│   ├── SUMMARY.md                        unified cross-family benchmark hub
+│   ├── statistical/                      PractRand, TestU01 BigCrush, NIST STS, gjrand, modlin, coll-birth
+│   │   ├── ra32/, ra64/, ra_sfpu/, ra_rtl/   v3 family statistical archives
+│   │   └── legacy/                       consolidated ra_prng2, ra_prng3, and ra_core v2 archives
+│   ├── speed/                            cross-machine LFENCE+RDTSCP CV% cycle-stability tables
+│   ├── workloads/                        mandatory Tier-3 simulation, invariance, and shuffling workloads
+│   ├── hardware/                         FPGA/ASIC Yosys/nextpnr synthesis & Tensix SFPU cycle tables
+│   ├── competitors/                      external baseline speed/entropy/scrambling archives
+│   ├── results/                          legacy statistical archive paths (retained until promo/v3 -> main)
+│   └── comparisons/                      legacy comparison paths (retained until promo/v3 -> main)
 ├── experiments/                          preserved ra_core v2 validation & benchmark evidence
 │   ├── 2026-11-04_v2-final-battery/      production promotion, Golden KATs, SAC/BIC, Dieharder, PractRand
 │   ├── 2026-11-04_v2-engine-opt/         stateful OTF engine ablation (eng_v2_E2)
