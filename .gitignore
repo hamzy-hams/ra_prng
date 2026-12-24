@@ -46,12 +46,18 @@ secrets.toml
 # detail akses VPS (IP/user) -- repo ini publik, jangan pernah commit
 VPS_ACCESS.md
 
-# === Local agent/workspace artifacts & internal notes ===
+# === Local agent/workspace artifacts & internal notes (NEVER leak to public origin) ===
 graphify-out/
 CLAUDE.md
 .agents/
 RESULT.md
 docs/PITCH.md
+docs/RESEARCH_STATUS.md
+docs/V3_BENCHMARK_AND_EVIDENCE_ATLAS.md
+docs/PRNG_ENGINEERING_AND_ARCHITECTURE_PLAYBOOK.md
+docs/NEXT_SESSION_RA_MORPH_HANDOVER.md
+docs/playbook/
+tools/ra_dev.py
 
 # === Local manuscript drafts, review notes, and LaTeX intermediates ===
 research/2026-9_ra-core-paper/DRAFT.md

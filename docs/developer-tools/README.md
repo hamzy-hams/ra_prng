@@ -1,5 +1,17 @@
 # Developer tools — ra_prng
 
+## Local status and verification CLI (`tools/ra_dev.py`, gitignored)
+
+`tools/ra_dev.py` is the fast Tier-2 entrypoint for checking repo state, frozen `ra_core v2` invariants, and local experiments without ad-hoc Python snippets:
+
+```bash
+python3 tools/ra_dev.py brief          # <1s: HEAD, ra_core.h SHA-256, MANIFEST.sha256, Nov 6 files
+python3 tools/ra_dev.py check --quick  # invariants, sizeof(ra_core_engine_t), C11 strict, ASan/UBSan
+python3 tools/ra_dev.py check --full   # plus `make ARCH_FLAGS=-mavx2 test`
+```
+
+Current research status, the closed Nov 6 `fmix32` decision, the 12-function `ra_core v2` map, and the open research queue live in `docs/RESEARCH_STATUS.md` (local, gitignored).
+
 ## Fairness shootout runner
 
 `experiments/2026-11-04_v2-prng-shootout-and-mc/run_fairness.py` rebuilds and runs the four benchmark binaries on one allowed CPU core, then checks every microbenchmark result against seven raw timing samples and every Monte Carlo timing row against five raw samples. It records the exact commands, compiler, CPU, hashes, and sampling summary in `data/fairness_manifest.json`. `render_fairness_results.py` regenerates `RESULTS.md` from JSON. No network service is used.
@@ -33,3 +45,19 @@ samples plus source hashes, GPU identity, and compile logs. The folder's
 embedded in the notebook. Host-only and differential checks can be run from
 that directory before Colab. This is an exploratory runner, not a published
 GPU result.
+
+## Interactive `ra_core v3` (`C6_L2_R9`) web visualizer
+
+`experiments/2026-12-22_v3-deep-resilience-and-vis/visualizer/` is a zero-build,
+zero-dependency static web visualizer (`index.html`, `style.css`, `ra_v3_core.js`,
+`app.js`) modeled after `sha256algorithm.com`. It traces `ra_core v3` (`C6_L2_R9`)
+bit-exactly across `N in {256, 32, 4, 1}` (`0. Seed Origin` -> `PATH A` Output ->
+`PATH B` `L2` Mutation & `C6` 256-bit Weyl + `Diff HUD` & `Fork HUD`).
+
+```bash
+cd experiments/2026-12-22_v3-deep-resilience-and-vis/visualizer
+python3 verify_bit_exact.py   # differential C vs NodeJS check (4,040 words, 0 mismatches)
+```
+
+Public static deployment (GitHub Pages / static host) is deferred until `promo/v3`
+passes the Tier 3 Promotion Gate; see `visualizer/README.md` for the pre-deploy checklist.
