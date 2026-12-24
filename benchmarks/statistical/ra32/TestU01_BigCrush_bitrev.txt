@@ -1,0 +1,13 @@
+
+========= Summary results of BigCrush =========
+
+ Version:          TestU01 1.2.3
+ Generator:        C6_L2_R9_N256_B256_bitrev_k12345678_a00000001
+ Number of statistics:  160
+ Total CPU time:   05:09:22.90
+
+ All tests were passed
+
+
+
+[DONE rc=0]
