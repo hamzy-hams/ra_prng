@@ -26,18 +26,19 @@
 #include "../experiments/2026-12-23_tenstorrent-sfpu-stream/sfpu_stream_bench.c"
 #undef main
 
-/* Eager reference matching VPS c_ffi/ra_vigna_ffi.c for RA64 */
+/* Eager reference for RA64 v0.9.1-rc closed-loop state transition */
 typedef struct {
     uint64_t s;
+    uint64_t cons;
     uint64_t step_l;
     uint64_t M[4];
     uint64_t L[4];
     uint64_t t;
 } ra64_eager_ref_t;
 
-static void ra64_eager_init_seed64(ra64_eager_ref_t *p, uint64_t seed) {
-    uint64_t h = ra64_nasam64(seed ^ 0xCAFEBABEULL);
-    p->s = h ^ 0x243F6A8885A308D3ULL;
+static void ra64_eager_init_from_h(ra64_eager_ref_t *p, uint64_t h) {
+    p->s = ra64_rotl64(h, 19) ^ 0x243F6A8885A308D3ULL;
+    p->cons = (h ^ 0x94D049BB133111EBULL) | 1ULL;
     p->step_l = (h ^ 0x9E3779B97F4A7C15ULL) | 1ULL;
     for (int i = 0; i < 4; ++i) {
         uint64_t hi = (i == 0) ? h : ra64_splitmix64(h + (uint64_t)i * 0x9E3779B97F4A7C15ULL);
@@ -47,29 +48,31 @@ static void ra64_eager_init_seed64(ra64_eager_ref_t *p, uint64_t seed) {
     p->t = 0;
 }
 
+static void ra64_eager_init_seed64(ra64_eager_ref_t *p, uint64_t seed) {
+    ra64_eager_init_from_h(p, ra64_nasam64(seed ^ 0xCAFEBABEULL));
+}
+
 static void ra64_eager_init_2d(ra64_eager_ref_t *p, uint64_t key, uint64_t addr) {
     uint64_t h = ra64_nasam64(key ^ ra64_rotl64(addr, 32) ^ (addr * 0xBF58476D1CE4E5B9ULL));
-    p->s = h ^ 0x243F6A8885A308D3ULL;
-    p->step_l = (h ^ 0x9E3779B97F4A7C15ULL) | 1ULL;
-    for (int i = 0; i < 4; ++i) {
-        uint64_t hi = (i == 0) ? h : ra64_splitmix64(h + (uint64_t)i * 0x9E3779B97F4A7C15ULL);
-        p->M[i] = hi;
-        p->L[i] = ra64_rotl64(hi, 29) + p->step_l;
-    }
-    p->t = 0;
+    ra64_eager_init_from_h(p, h);
 }
 
 static uint64_t ra64_eager_next_u64(ra64_eager_ref_t *p) {
     uint32_t i = (uint32_t)(p->t++ & 3ULL);
     uint64_t mv = p->M[i];
-    p->M[i] = ra64_rotl64(mv, 37) + p->L[i];
-    p->L[i] += p->step_l;
+    uint64_t lv = p->L[i];
     uint64_t a = mv ^ p->s;
-    uint64_t s_next = 0x94D049BB133111EBULL + a;
+    uint64_t s_next = p->cons + a;
     p->s = s_next;
     uint64_t b = s_next ^ mv;
     uint64_t u = a ^ (a >> 26);
     uint64_t c = ra64_rotl64(u, 21) ^ b;
+    p->M[i] = mv + ra64_rotl64(lv ^ s_next, 29);
+    p->L[i] = lv + p->step_l;
+    if (i == 3u) {
+        uint64_t bm = b ^ (b >> 26);
+        p->cons ^= ra64_rotl64(bm, 21) + s_next + p->L[0];
+    }
     return c ^ (c >> 31);
 }
 
@@ -263,7 +266,7 @@ static int emit_kat_files(void) {
     /* RA64 */
     fp = fopen("ra64/KAT.hex", "w");
     if (!fp) return 1;
-    fprintf(fp, "# RA64 (C6_L2_R9_64 v0.9.0-rc) Golden KAT — 64 x u64 per seed64\n");
+    fprintf(fp, "# RA64 (C6_L2_R9_64 v0.9.1-rc) Golden KAT — 64 x u64 per seed64\n");
     for (int s = 0; s < 2; ++s) {
         fprintf(fp, "# seed64=0x%" PRIx64 "\n", kat_seeds[s]);
         ra64_t st;

@@ -1,0 +1,36 @@
+System CSPRNG is available and was used
+Time stamp:   0x000000006b2d169c
+CPU ticks:    0x004beacee1246b96
+Machine ID:   0x6ee969d1bc86c0bb-0x13177d02471c24e7
+System timer: 0x00000000379e9e66
+Process ID:   0x00000000001e4b80
+Entropy pool (seed generator) initialized
+ChaCha20 initial state
+61707865 3320646E 79622D32 6B206574 
+5F97A9B6 8B5636B3 AAEBE94F 1D659415 
+33A5BD59 062D621F 09C223AD 7D495942 
+00000000 00000000 12345678 90ABCDEF 
+Output 0: 0xCC3D8EA41D0E7898
+Output 1: 0xA3D247F5783E7924
+Output 2: 0x92F5D7FF2A6FDE80
+Output 3: 0xD985EDC041EFBC37
+SmokeRand 0.53-gcc-linux64
+Generator name:    ra32
+Output size, bits: 64
+Total physical RAM: 7946 MiB
+Free physical RAM:  1763 MiB
+64-bit collision test with decimation
+  Dynamic values of the lowest bits will be used
+  Used seed:        _01_X5eptotWNrOq6+lPHWWUFTOlvVkGLWIfCcIjrX1JWUI=
+  Sample size:      2^29.00 values (2^32.00 bytes)
+  Shift:            9 bits
+  Raw sample size:  2^38.00 values (2^41.00 bytes)
+  lambda = 4
+--- Iter 1 of 10000:   Filling the array with values (the lowest bits are 0x0)
+
+  Sorting the array...  Time elapsed: 00:00:45
+  Searching collisions;  ncoll = 6
+  Result for lambda = 4 (2 TiB processed): ncoll = 6; p = 0.889326; 1-p = 0.110674
+  Time elapsed: 01:31:36
+--- Iter 2 of 10000:   Filling the array with values (the lowest bits are 0x5)
+
