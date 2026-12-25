@@ -1,6 +1,11 @@
-# Cross-Machine `LFENCE+RDTSCP` Cycle-Timing Stability (`v3` Family, `2026-12-24`)
+# Cross-Machine `LFENCE+RDTSCP` Cycle-Timing Stability (`v3` Family, `2026-12-24..25`)
 
-Measured with [`experiments/2026-12-24_family-workloads-and-cycles/bench_family_suite.c`](../../experiments/2026-12-24_family-workloads-and-cycles/bench_family_suite.c) (`gcc -std=gnu17 -O3 -march=native -Wall -Wextra -Werror`, 6 warm-up + 64 timed epochs pinned via `taskset -c 1`). Both **untrimmed `RawCV%`** (`sorted[0..63]`, exposing OS timer/preemption spikes) and **interquartile `IQRCV%`** (`sorted[16..47]`, intrinsic pipeline jitter) are reported. Cross-machine `KAT_CHECK: PASS` verified on both hosts.
+> **Benchmark Reading Guide & Compiler Profile Notes**
+> - **Word-width normalization:** `RA64`, `xoshiro256++`, `xoshiro256**`, `sfc64`, `wyrand`, `SplitMix64`, and `Squares64` report **`cyc/u64`** (`8 B`/word), whereas `RA32`, `PCG32`, `Philox4x32`, `RA-SFPU`, and `RA-RTL` report **`cyc/u32`** (`4 B`/word). Always compare equal widths or normalize via **`C/B` (cycles/byte)** and **`GiB/s`**. On 64-bit CPUs, `ra64_next_u32()` delivers `~1.20 cyc/u32` (`0.30 C/B`), while `RA32(v1.0-rc)` (`24 B`, `0-MUL`) targets native 32-bit domains (`WGSL`/shaders without `u64`, AVX2 `epi32`, 32-bit MCUs, and short-`K` 2D OTF).
+> - **`-O3` auto-vectorization/unroll artifact vs strict scalar:** Under `-O3 -march=native` (Sections 1–2.1), GCC auto-vectorizes or unrolls single-counter generators such as `SplitMix64` (`0.99 cyc/u64` here; `1.60 cyc/u64` with `INVALID` CV in isolated 1D runs), hiding its true single-stream scalar cost (**`3.46 cyc/u64`**). Always consult **Section 2.2 (`STRICT` scalar: `-fno-tree-vectorize -fno-unroll-loops`)** for apples-to-apples 1D scalar comparisons.
+> - **State width & statistical constraints:** Raw cycles must be read alongside state capacity. 64-bit-state generators (`wyrand`, `SplitMix64`) have zero hidden state bits (multi-stream birthday collision ceiling at $\sim 2^{32}$ draws; `SplitMix64` fails `SmokeRand coll64`), and `xoshiro256++/**` have $\mathbb{F}_2$-linear state transitions.
+
+Measured with [`experiments/2026-12-24_family-workloads-and-cycles/bench_family_suite.c`](../../experiments/2026-12-24_family-workloads-and-cycles/bench_family_suite.c) and [`experiments/2026-12-25_axiomatic-2d-ra32-ra64/bench_axiomatic_2d.c`](../../experiments/2026-12-25_axiomatic-2d-ra32-ra64/bench_axiomatic_2d.c) (`gcc -std=gnu17 -O3 -march=native -Wall -Wextra -Werror`, 6 warm-up + 64 timed epochs pinned via `taskset -c 1`). Both **untrimmed `RawCV%`** (`sorted[0..63]`, exposing OS timer/preemption spikes) and **interquartile `IQRCV%`** (`sorted[16..47]`, intrinsic pipeline jitter) are reported. Cross-machine `KAT_CHECK: PASS` verified on both hosts.
 
 ## 1. VPS 8-vCPU KVM (Idle vCPU 1, Steady Clock)
 
@@ -109,6 +114,21 @@ Raw logs:
 | `2D_K1024` | **`RA64(v1.0-rc)`** | u64 | 0.62 | **0.63** | 0.71 | **0.06%** | `EXCELLENT` | **0.08** | **35.53** |
 | `2D_K1024` | **`RA32(v1.0-rc)`** | u32 | 0.79 | **0.79** | 0.84 | **0.04%** | `EXCELLENT` | **0.20** | **14.16** |
 | `2D_K1024` | `RA32(AVX2x8)` | u32 | 0.86 | 0.86 | 0.91 | 0.04% | `EXCELLENT` | 0.21 | 12.95 |
+
+### 2.2 Strict Single-Instruction-Stream 1D Scalar Reference (`-O3 -march=native -fno-tree-vectorize -fno-unroll-loops`, Local i3-1115G4)
+
+Measured on the same pinned Tiger Lake core (`taskset -c 1`, 64 `LFENCE+RDTSCP` epochs, identical loop sink) to eliminate compiler auto-vectorization and loop-unroll artifacts on single-counter generators:
+
+| Generator | Unit | State | Core ISA Primitive | Med (`cyc/unit`) | C/B | GiB/s | Context & Structural Notes |
+| --- | :---: | ---: | --- | ---: | ---: | ---: | --- |
+| `wyrand` | u64 | `8 B` (`64b`) | `1x 128-bit mulx` | `2.10` | `0.26` | `10.38` | Fastest 1D scalar via `u64 x u64 -> u128`; **64-bit state ceiling** ($\sim 2^{32}$ multi-stream birthday limit; 1D-only) |
+| **`RA64(v1.0-rc)`** | **u64** | **`32 B` (`256b`)** | **`0-MUL` ARX** | **`2.41`** | **`0.30`** | **`9.25`** | **Fastest 256-bit-state & fastest `0-MUL` PRNG**; non-linear core + native 2D `(key, addr)` + $O(1)$ Weyl seek |
+| `sfc64` | u64 | `32 B` (`256b`) | `0-MUL` ARX | `2.60` | `0.33` | `8.45` | 1D-only chaotic generator (no 2D addressing or seek) |
+| `xoshiro256++` | u64 | `32 B` (`256b`) | `0-MUL` $\mathbb{F}_2$-linear | `3.04` | `0.38` | `7.34` | $\mathbb{F}_2$-linear core; 1D-only |
+| `xoshiro256**` | u64 | `32 B` (`256b`) | `2x imul64` | `3.17` | `0.40` | `7.01` | $\mathbb{F}_2$-linear core; 1D-only |
+| `SplitMix64` | u64 | `8 B` (`64b`) | `2x imul64` | `3.46` | `0.43` | `6.42` | True scalar cost (vs `0.99–1.60c` `-O3` auto-vec illusion); 64-bit bijective state fails `SmokeRand coll64` |
+| `PCG32` *(from §2)* | u32 | `16 B` (`64b+inc`) | `1x imul64` | `3.60` | `0.90` | `2.85` | 64-bit LCG state; producing `u64` via 2x calls takes `8.57 cyc/u64` `STRICT` |
+| **`RA32(v1.0-rc)`** *(from §2)* | **u32** | **`24 B` (`192b`)** | **`0-MUL` 32b ARX** | **`4.22`** | **`1.05`** | **`2.64`** | Native 32-bit specialist (`2D K=1` `2.21c`, `AVX2x8 Batch2KB` `0.85c` = `12.92 GiB/s`, `WGSL`/shaders, 32-bit MCUs) |
 
 ## 3. Scope Notes
 

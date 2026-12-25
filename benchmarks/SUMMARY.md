@@ -91,9 +91,21 @@ Disjoint two-sided residual $r = \min(p, 1-p)$ counts across all completed morph
 
 ## Speed, Workloads & Hardware Summaries (`2026-12-24..25`)
 
-- [`speed/cycle_stability_v3.md`](speed/cycle_stability_v3.md) — Cross-machine (`VPS 8-vCPU` + `Local i3-1115G4`) `LFENCE+RDTSCP` `RawCV%` / `IQRCV%` across 5 regimes + extended `K=8, 1024`: active `RA64(v1.0-rc)` hits `2.41` cyc/u64 (`9.26 GiB/s`) 1D, `2.55` at `K=1`, `1.54` at `K=4`, and `0.69 / 0.63` cyc/u64 (`32.22 / 35.53 GiB/s`) at `K=255 / 1024` (beating `xoshiro256++` across every regime); active `RA32(v1.0-rc)` hits `2.21` cyc/u32 (`5.04 GiB/s`) at `K=1`, `0.83 / 0.79` cyc/u32 (`13.49 / 14.16 GiB/s`) at `K=255 / 1024`, and `0.85` cyc/u32 (`12.92 GiB/s`) `Batch2KB` (`AVX2x8`); `RA-SFPU` hits `22.0–27.1 GiB/s` auto-vectorized at `Batch2KB`.
+### Executive Speed & Positioning Matrix (Local Tiger Lake `i3-1115G4`, `LFENCE+RDTSCP` 64-Epoch)
+
+Full cross-machine (`VPS 8-vCPU` + `Local i3-1115G4`) tables, compiler-profile notes, and `RawCV%`/`IQRCV%` stability data live in [`speed/cycle_stability_v3.md`](speed/cycle_stability_v3.md) (§§1–2.2).
+
+| Domain / Regime | Active RA Family Champion | Measured Speed | External Baseline Comparison (Fair Context) |
+| --- | --- | --- | --- |
+| **1D `STRICT` Scalar (`u64`, 256-bit state)** | **`RA64(v1.0-rc)`** (`32 B`, `0-MUL`) | **`2.41 cyc/u64`** (`0.30 C/B`, `9.25 GiB/s`) | Beats `sfc64` (`2.60c`), `xoshiro256++` (`3.04c`), `xoshiro256**` (`3.17c`), and `SplitMix64` (`3.46c` `STRICT`; `-O3` `0.99–1.60c` is auto-vec). Only `wyrand` (`2.10c`, `8 B` 64-bit state, `128-bit mulx`) is faster in 1D scalar |
+| **2D Addressable `K=1 -> K=1024` (`u64`)** | **`RA64(v1.0-rc)`** (`32 B`, `0-MUL` core) | **`2.55c` (`K=1`) -> `1.54c` (`K=4`) -> `0.69c` (`K=255`, `32.22 GiB/s`) -> `0.63c` (`K=1024`, `35.53 GiB/s`)** | Beats `xoshiro256++` (`3.65c / 2.15c / 1.01c`), `Squares64` (`4.36c / 3.76c / 4.08c`), and legacy `RA64-buf` (`3.51–8.44c`) across every regime |
+| **Native 32-bit 2D OTF & `AVX2` (`u32`)** | **`RA32(v1.0-rc)`** (`24 B`, `0-MUL` core) | **`2.21c` (`K=1`)**, `1.57c` (`K=4` AVX2), **`0.85c` (`Batch2KB` `AVX2x8` = `12.92 GiB/s`)** | `4.6x` faster than `Philox4x32-10` at `K=1` (`10.22c`); scalar 1D (`4.22c`) is slower than `PCG32` (`3.60c`) & `RA64` (`~1.20c/32b`) — use `RA32` for native 32-bit shaders/SIMD/MCUs |
+| **AI VPU (`Tenstorrent Tensix SFPU`)** | **`RA-SFPU v2`** (`0-MUL`, `0-ROT`, `3 LREG`) | **`12.00 cyc/row`** (`WH/BH/QSR`); **`22.0–27.1 GiB/s`** C auto-vec (`Batch2KB`) | `2.14x–2.51x` dropout tile speedup vs `TT_Wang2` (`35–37 cyc/row`); `QSR PR#70800` fails PractRand at `16 MB` |
+| **FPGA / ASIC (`0-DSP`, `0-BRAM`)** | **`RA-RTL`** (`ra32_steady` / `ra_rtl_spn_n1`) | **`272` / `824 LUT4` @ `121.1` / `124.4 MHz`** | `15.5x` smaller and `8.4x` faster than `Philox2x32-6 -nodsp` (`14,988 LUT4 @ 14.8 MHz`) |
+
+- [`speed/cycle_stability_v3.md`](speed/cycle_stability_v3.md) — Complete cross-machine `LFENCE+RDTSCP` stability tables (`-O3` + `STRICT` 1D scalar reference + extended `K=8, 1024`).
 - [`workloads/workloads_v3.md`](workloads/workloads_v3.md) — 4 mandatory Tier-3 workloads (Monte Carlo Photon Transport $P \in \{0.50..0.98\}$, Bounded-Burst $\pi$ + $32 \times 32$ 2D Ising $T_c$, Asian Option GBM, and `BIT-EXACT` `DFS == BFS == Work-Stealing` branching tree + Fisher-Yates shuffling) including active `RA64(v1.0-rc)` and `RA32(v1.0-rc)`.
-- [`hardware/hardware_synthesis_v3.md`](hardware/hardware_synthesis_v3.md) — FPGA/ASIC `Yosys 0.66` + `nextpnr-ecp5` (`RA-RTL` `0-DSP/0-BRAM`, `272–824 LUT4 @ 121–124 MHz`, `15.5x` smaller / `8.4x` faster than `Philox2x32-6 -nodsp`) and Tenstorrent Tensix SFPU (`RA_SFPU v2` `12.00 cyc/row` across WH/BH/Quasar, `2.14x–2.51x` tile speedup).
+- [`hardware/hardware_synthesis_v3.md`](hardware/hardware_synthesis_v3.md) — FPGA/ASIC `Yosys 0.66` + `nextpnr-ecp5` (`RA-RTL` `0-DSP/0-BRAM`) and Tenstorrent Tensix SFPU (`RA_SFPU v2`) physical hardware evidence.
 
 ## Legacy Archives Consolidated
 

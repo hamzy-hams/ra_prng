@@ -49,6 +49,7 @@ VPS_ACCESS.md
 # === Local agent/workspace artifacts & internal notes (NEVER leak to public origin) ===
 graphify-out/
 CLAUDE.md
+AGENTS.md
 .agents/
 RESULT.md
 docs/PITCH.md
