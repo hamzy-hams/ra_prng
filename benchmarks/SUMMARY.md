@@ -15,37 +15,74 @@ and legacy generations against KAT-verified external baselines.
 > temporarily until `promo/v3 -> main` (`#153`) to avoid breaking historical
 > references.
 
-## Cross-Family Statistical Matrix (2026-12-24 VPS Wave 1 + Wave 2 Live Snapshot)
+## Cross-Family Statistical Matrix (2026-12-24..25 VPS Wave 1 + Wave 2 Complete Archive)
 
 | Variant | FFI Speed (MiB/s) | PractRand | `gjrand --standard` (`normal` / `bitrev32`) | `NIST STS` (`100x1M`) | `modlin` (`F_p` / `F_2`) | `coll-birth` (`64x1` / `32x2`) |
 | --- | ---: | --- | --- | --- | --- | --- |
-| **`RA32`** (`C6_L2_R9_N256_B256`) | `1549.5` | `BigCrush` 3-mode archived | **PASS** (archived) | **PASS** (archived) | `corank=0, p=1` / `corank=2, p=0.1336` | `0 coll, p=0.5` / `893, p=0.1962` |
-| **`RA64`** (`C6_L2_R9_64` `v0.9.0-rc`) | `3848.1` | **`1 TiB x2` PASS** + **`12/12` 2D/downscaled `4 GiB` PASS** | `v0.9.0-rc` **FAIL (`slicerda`, `P=2.56e-16`)**; `v0.9.1-rc` **PASS** (`P=0.387` / `P=0.805`, full-suite rerun pending) | **PASS** (`normal` `p_T>=0.33`; `bitrev32` `0` starred) | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `887, p=0.2568` |
+| **`RA32` *(buffered baseline)*** (`legacy/ra32_v3_buffered`, `C6_L2_R9_N256_B256`) | `1549.5` | `BigCrush` 3-mode + `SmokeRand full` archived | **PASS** (archived) | **PASS** (archived) | `corank=0, p=1` / `corank=2, p=0.1336` | `0 coll, p=0.5` / `893, p=0.1962` |
+| **`RA64` *(buffered forensic)*** (`legacy/ra64_v3_buffered`, `C6_L2_R9_64`) | `3848.1` | `v0.9.0-rc` **`1 TiB x2` PASS** + **`12/12` 2D/downscaled `4 GiB` PASS** | `v0.9.0-rc` **FAIL (`slicerda`, `P=2.56e-16`)**; `v0.9.1-rc` **PASS** (`P=0.387` / `P=0.805`, archived; register-resident rebuild pending) | **PASS** (`normal` `p_T>=0.33`; `bitrev32` `0` starred) | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `887, p=0.2568` |
 | **`RA-SFPU v2`** (`RA_SFPU_v2_12c`) | `2256.0` | **`128 GiB x2` PASS** | **PASS** (`P=0.104` / `P=0.0384`) | **PASS** (`normal` 1 border `95/100, p_T=0.494`; `bitrev32` 1 border `59/64, p_T=0.276`) | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `840, p=0.8189` |
 | **`RA-RTL`** (`RA_RTL_SPN64_N1`) | `1235.1` | **`128 GiB x2` PASS** | **PASS** (`13/13`, `P=0.888` / `P=0.807`) | **PASS** (`normal` `188/188`, `0` starred; `bitrev32` 1 border `NonOverlappingTemplate 95/100, p_T=0.740`) | `corank=0, p=1` / `corank=1, p=0.7112` | `0 coll, p=0.5` / `841, p=0.8097` |
 
-### Blackman–Vigna HWD `1 TiB`, Exact 48-bit Poisson Collision & SmokeRand (VPS 2026-12-25)
+### Blackman–Vigna HWD `1 TiB`, Exact 48-bit Poisson Collision, SmokeRand & BigCrush (VPS 2026-12-25 — Complete)
 
-| Variant | HWD `1 TiB` final `p` (min category `p`) | Poisson coll. 16 seeds pooled (`λ=448.02`) | `SmokeRand brief` (`28` subtests) | `SmokeRand coll64dec` (`2 TiB`, `λ=4`) | `TestU01 BigCrush` (`normal` / `bitrev` / `lsb`, `160` stats each) |
-| --- | --- | --- | --- | --- | --- |
-| `RA32` | **PASS** `0.907` (`0.378`) | **PASS** `438`, `p=0.657` (`16/16` seeds PASS) | **PASS** `28/28` (`Quality 4.00`) | **PASS** `ncoll=6`, `p=0.889` (`1-p=0.111`) | **PASS** (`0` anomalies × 3 modes, archived) |
-| `RA64` `v0.9.0-rc` | **PASS** `0.393` (`0.0952`) | **PASS** `447`, `p=0.987` (`16/16` seeds PASS) | skipped (`#163`) | skipped (`#163`) | skipped (`#163`) |
-| `RA-SFPU v2` | **PASS** `0.512` (`0.134`) | **PASS** `416`, `p=0.134` (`16/16` seeds PASS) | **PASS** `28/28` (`Quality 4.00`) | **PASS** `ncoll=3`, `p=0.433` (`1-p=0.567`) | **PASS** (`All tests were passed` × 3 modes: `4h55m` / `5h01m` / `5h34m` CPU) |
-| `RA-RTL` | **PASS** `0.887` (`0.353`) | **PASS** `435`, `p=0.558` (`16/16` seeds PASS) | **PASS** `28/28` (`Quality 4.00`) | queued (`run_followup.sh` v3 after `PHASE2C`) | `normal` **PASS** (`159/160`, 1 mild suspect `CollisionOver t=21 p=0.9998`, `4h29m` CPU); `bitrev`/`lsb` finishing (`5h36m` wall elapsed) |
+| Variant | HWD `1 TiB` final `p` (min category `p`) | Poisson coll. 16 seeds pooled (`λ=448.02`) | `SmokeRand brief` (`28` subtests) | `SmokeRand full` (`65` subtests, `1–2 TiB`) | `SmokeRand coll64dec` (`2 TiB`, `λ=4`) | `TestU01 BigCrush` (`normal` / `bitrev` / `lsb`, `160` stats each) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `RA32` *(buffered baseline)* | **PASS** `0.907` (`0.378`) | **PASS** `438`, `p=0.657` (`16/16` seeds PASS) | **PASS** `28/28` (`Quality 4.00`) | **PASS** `65/65` (`Quality 4.00`, `3h39m`) | **PASS** `ncoll=6`, `p=0.889` (`1-p=0.111`) | **PASS** (`normal` `159/160` + 1 mild `CollisionOver t=3 p=0.9998`; `bitrev` `All passed`; `lsb` `159/160` + 1 mild `Permutation t=5 p=0.9994`) |
+| `RA64` `v0.9.0-rc` | **PASS** `0.393` (`0.0952`) | **PASS** `447`, `p=0.987` (`16/16` seeds PASS) | skipped (blocked by `slicerda`) | skipped (blocked by `slicerda`) | skipped (blocked by `slicerda`) | skipped (blocked by `slicerda`) |
+| `RA-SFPU v2` | **PASS** `0.512` (`0.134`) | **PASS** `416`, `p=0.134` (`16/16` seeds PASS) | **PASS** `28/28` (`Quality 4.00`) | **PASS** `65/65` (`Quality 4.00`, `4h01m`) | **PASS** `ncoll=3`, `p=0.433` (`1-p=0.567`) | **PASS** (`All tests were passed` × 3 modes: `4h55m` / `5h01m` / `5h34m` CPU) |
+| `RA-RTL` | **PASS** `0.887` (`0.353`) | **PASS** `435`, `p=0.558` (`16/16` seeds PASS) | **PASS** `28/28` (`Quality 4.00`) | **PASS** `65/65` (`Quality 4.00`, `3h24m`) | **PASS** `ncoll=5`, `p=0.785` (`1-p=0.215`, `1h07m`) | **PASS** (`normal` `159/160` + 1 mild `CollisionOver t=21 p=0.9998`; `bitrev` `All passed`; `lsb` `All passed`: `4h29m` / `4h48m` / `5h13m` CPU) |
 
-Raw: `statistical/<variant>/HWD_1TiB.txt`, [`statistical/poisson_boundary_16seeds.csv`](statistical/poisson_boundary_16seeds.csv), `statistical/<variant>/SmokeRand_brief.txt`, `statistical/<variant>/SmokeRand_coll64dec_2TiB.txt`, `statistical/<variant>/TestU01_BigCrush_*.txt`.
+Raw: `statistical/<variant>/HWD_1TiB.txt`, [`statistical/poisson_boundary_16seeds.csv`](statistical/poisson_boundary_16seeds.csv), `statistical/<variant>/SmokeRand_brief.txt`, `statistical/<variant>/SmokeRand_full.txt`, `statistical/<variant>/SmokeRand_coll64dec_2TiB.txt`, `statistical/<variant>/TestU01_BigCrush_*.txt`.
 
-### Pending on VPS (snapshot 2026-12-25 07:03 WIB)
+## Four-Organ Ablation & State-Footprint Progression
 
-- `TestU01 BigCrush` `RA-RTL`: `normal` **DONE & harvested** (`06:51 WIB`); `bitrev` & `lsb` finishing (`5h36m` wall elapsed, ETA <20 min).
-- `SmokeRand full` (`1–2 TiB`, `RA32`, `RA-SFPU v2`, `RA-RTL`) waiting in `PHASE2C` right after `RA-RTL BigCrush` finishes.
-- `SmokeRand coll64dec` `RA-RTL` (`2 TiB`, `λ=4`) queued automatically in `run_followup.sh` v3 after `PHASE2C` finishes (~5.1 GiB RAM free; initial run hit host OOM at `91.3%` Iter 1 while sharing 7.8 GiB swapless RAM with 3× `BigCrush` + `mysql` + PHP workers).
+### Structural Necessity of the Four Canonical Organs
+
+| Organ | Role | Ablation / Defect Evidence | Restoration / Surviving Floor |
+| --- | --- | --- | --- |
+| **1. Upstream 2D Coordinate Mixer** | Injects `(key, addr)` bijectively (`fmix32` / `Opsi_A3`) | Dropping `xs_in >> 13` (`R4`) triggers `FAIL @ 256 MiB` (`corr_bitplane`, `N=4`) | Full `Opsi_A3` + `xs_in >> 13` passes all 2D `corr_*` regimes |
+| **2. Odd-Increment Cycle-Weyl Anchor** | Guarantees lower-bound period across cycles (`C6` 256-bit split-carry) | Removing cross-cycle Weyl (`C4` Dead-`L`) causes 32-bit `cons` $\rho$-collision `FAIL @ 64 KiB–64 MiB` across `N=1..256` | `C6` restores exact period lower bound $P_{\min} \ge (N-1)\cdot 2^{256}$ words |
+| **3. Closed-Loop Nonlinear State Transition** | Couples running accumulator `s` back into state transition (`T`) | Dropping `s` (`R6`) fails `6/6` `corr_*` at `256 KiB–1 MiB`; open-loop polynomial `M[i]` without `s` feedback (`RA64 v0.9.0-rc`) fails `gjrand slicerda` (`P=2.56e-16`) | Closing `s_next` feedback (`RA64 v0.9.1-rc`) clears `12/12` `slicerda` + `pmcp`; `RA32`, `RA-SFPU v2`, and `RA-RTL` pass full Tier-3 VPS suite |
+| **4. Irreducible Output Scrambler** | Off-path whitening (`R9`, `31 AND/word`) | Dropping `rot32(u, 11)` (`R10`) or `xs_out >> 17` (`R11`) triggers epistatic `BCFN` collapse `FAIL @ 256 MiB` (`corr_bitplane`) | All 9 `R9` operations required; `30/30` zero-FAIL Tier-1+ and full Tier-3 VPS PASS |
+
+### Evolutionary State-Footprint Progression (`3,520 B` -> Register-Resident)
+
+| Generation / Morphology | Location | State Footprint | Array / Branch Profile | Tier-3 VPS Status |
+| --- | --- | ---: | --- | --- |
+| `RA-Core v2` (`W2_D2_xag_opt`) | `family/legacy/ra_core_v2/` (`src/ra_core/`) | `3,520 B` | Dual `M[256]` + `L[256]` swap-free lag-2 buffer | Production `main` baseline (frozen) |
+| `RA32` buffered (`C6_L2_R9`) | `family/legacy/ra32_v3_buffered/` | `2,176 B` (`N256_B256`) .. `128 B` (`N1`) | Single `M[N]` (`L[]` eliminated by `C6+L2+R9`), Stage-1/2 branch | **Full Tier-3 VPS PASS** (`BigCrush` 3/3, `SmokeRand full` 65/65, `coll64dec 2 TiB`, `HWD 1 TiB`, Vigna) |
+| `RA64` buffered (`v0.9.1-rc`) | `family/legacy/ra64_v3_buffered/` | `104 B` | `M[4]+L[4]` 4-slot closed-loop buffer | Forensic archive (`gjrand` 12/12 + Z3 `UNSAT`; superseded by register-resident rebuild) |
+| `RA-SFPU v2` (`12c` VPU) | `family/ra_sfpu/` | `3 × 32`-lane vector regs (`0 B` RAM) | `0` array, `0` branch, `0-mul`, `0-rot` | **Full Tier-3 VPS PASS** (`BigCrush` 3/3, `SmokeRand full` 65/65, `coll64dec 2 TiB`, `HWD 1 TiB`, Vigna) |
+| `RA-RTL` (`SPN64_N1` FPGA) | `family/ra_rtl/` | `192-bit` flip-flops (`0` BRAM) | `0` BRAM, `0` DSP, `144` AND gates (`MD=2`) | **Full Tier-3 VPS PASS** (`BigCrush` 3/3, `SmokeRand full` 65/65, `coll64dec 2 TiB`, `HWD 1 TiB`, Vigna) |
+| `RA32` / `RA64` *(register-resident)* | `family/ra32/`, `family/ra64/` | Target `16–32 B` scalar regs | `0` array `M[]`, `0` hot-loop branch, `0` GPU spill | Placeholders staged for register-resident rebuild |
+
+## Zapparoli-Style Decade Residual `p`-Value Distribution
+
+Disjoint two-sided residual $r = \min(p, 1-p)$ counts across all completed morphologies (`RA32` buffered baseline, `RA-SFPU v2`, `RA-RTL`), computed directly from the archived raw logs (`0` tail failures $< 10^{-4}$ across all `2,847` statistics):
+
+| Suite (`N` stats/variant) | Variant | $[10^{-1}, 0.5]$ | $[10^{-2}, 10^{-1})$ | $[10^{-3}, 10^{-2})$ | $[10^{-4}, 10^{-3})$ | $< 10^{-4}$ | Min residual $r$ (test) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **`TestU01 BigCrush`** (`3×160 = 480`*) | `RA32` | — | — | `478` ($\ge 10^{-3}$) | `2` | `0` | `2.00e-4` (`normal: CollisionOver t=3`, `p=0.9998`) |
+| | `RA-SFPU v2` | — | — | `480` ($\ge 10^{-3}$) | `0` | `0` | $\ge 10^{-3}$ (`0` reported anomalies across 3 modes) |
+| | `RA-RTL` | — | — | `479` ($\ge 10^{-3}$) | `1` | `0` | `2.00e-4` (`normal: CollisionOver t=21`, `p=0.9998`) |
+| **`SmokeRand full`** (`65`, `1–2 TiB`) | `RA32` | `49` | `16` | `0` | `0` | `0` | `1.00e-2` (`collover5_8d`, `p=0.01`) |
+| | `RA-SFPU v2` | `49` | `16` | `0` | `0` | `0` | `1.80e-2` (`hamming_ot_low8`, `p=0.018`) |
+| | `RA-RTL` | `48` | `16` | `1` | `0` | `0` | `5.00e-3` (`bspace32_2d`, `p=0.995`) |
+| **`SmokeRand brief`** (`28`) | `RA32` | `19` | `8` | `1` | `0` | `0` | `9.00e-3` (`byte_freq`, `p=0.991`) |
+| | `RA-SFPU v2` | `21` | `6` | `1` | `0` | `0` | `5.00e-3` (`bspace32_2d`, `p=0.995`) |
+| | `RA-RTL` | `18` | `8` | `2` | `0` | `0` | `3.00e-3` (`bspace32_2d`, `p=0.003`) |
+| **`NIST STS`** (`2×188 = 376` $p_T$) | `RA32` | `302` | `67` | `7` | `0` | `0` | `1.90e-3` (`normal: NonOverlappingTemplate`, `p=0.001895`) |
+| | `RA-SFPU v2` | `301` | `66` | `9` | `0` | `0` | `3.16e-3` (`normal: RandomExcursionsVariant`, `p=0.003161`) |
+| | `RA-RTL` | `306` | `64` | `5` | `1` | `0` | `5.49e-4` (`normal: RandomExcursions`, `p=0.000549`) |
+
+*\*TestU01 summary mode emits exact $p$-values only outside $[0.001, 0.9990]$ ($r < 10^{-3}$). Pooled across all three completed variants (`1,440` BigCrush statistics), `3` mild anomalies appear in $[10^{-4}, 10^{-3})$ vs `2.88` expected under uniform $U(0,1)$, and `0` fall below $10^{-4}$.*
 
 ## Active Tier-3 Defect Finding (`RA64 v0.9.0-rc` `gjrand slicerda`)
 
 - Under strict `1 FAIL = FAIL` policy (`docs/TESTING_SOP.md`), `RA64 v0.9.0-rc` is **blocked from promotion** despite passing `PractRand 1 TiB x2`, `12/12` 2D/downscaled `4 GiB` PractRand regimes, `vigna/modlin-rs`, `vigna/coll-birth-rs`, and `NIST STS`.
 - **`gjrand --standard` `slicerda`** caught a Grade 16 failure (`P = 2.56e-16`, slice bit `8`, lag `128 = 32 x 4`), reproducible on seeds `0`, `1`, `0xCAFEBABE`, and `0xCAFEBABF`.
-- **Root cause:** Open-loop second-order polynomial update across `N=4` slots sharing one constant `step_l` (`M[i] = rotl64(mv, 37) + L[i]; L[i] += step_l`) without nonlinear `s`/`c` feedback into `M[i]` (unlike `RA32`). Closing the feedback loop (`M[i] = mv + rotl64(L[i] ^ s_next, 29)` and `cons ^= rotl64(bm, 21) + s_next + L[0]` at `i == 3`) in [`family/ra64/ra64.h`](../family/ra64/ra64.h) (`v0.9.1-rc`) passes Z3 640-bit 4-step bijectivity (`UNSAT`), `gjrand slicerda` (`12/12` across 6 seeds × `{normal, bitrev32}`, `P = 0.086..0.484`), `gjrand pmcp --standard` (`12/12`, `0x1234` archived at `P = 0.387` / `P = 0.805`), and local `4 GiB` PractRand (`9/9`); full `1 TiB` / `BigCrush` / `SmokeRand` / Vigna suite rerun for `v0.9.1-rc` is queued.
+- **Root cause:** Open-loop second-order polynomial update across `N=4` slots sharing one constant `step_l` (`M[i] = rotl64(mv, 37) + L[i]; L[i] += step_l`) without nonlinear `s`/`c` feedback into `M[i]` (unlike `RA32`). Closing the feedback loop (`M[i] = mv + rotl64(L[i] ^ s_next, 29)` and `cons ^= rotl64(bm, 21) + s_next + L[0]` at `i == 3`) in [`family/legacy/ra64_v3_buffered/ra64.h`](../family/legacy/ra64_v3_buffered/ra64.h) (`v0.9.1-rc`, archived buffered 4-slot baseline) passes Z3 640-bit 4-step bijectivity (`UNSAT`), `gjrand slicerda` (`12/12` across 6 seeds × `{normal, bitrev32}`, `P = 0.086..0.484`), `gjrand pmcp --standard` (`12/12`, `0x1234` archived at `P = 0.387` / `P = 0.805`), and local `4 GiB` PractRand (`9/9`); full VPS suite execution is deferred to the upcoming register-resident `family/ra64/` candidate.
 
 ## Speed, Workloads & Hardware Summaries (`2026-12-24`)
 

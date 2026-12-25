@@ -2,8 +2,8 @@
  *
  * Cross-reference bit-exact parity harness & KAT emitter for family/ standalone headers.
  * Verifies 4,096 consecutive outputs (0 mismatches) across multiple seeds against:
- *   1. RA32 (N=256, N=4, N=1, eval_k1, singleblock) vs ra_engine_v3_instances.h
- *   2. RA64 (lazy OTF seed64 & 2D + eval_2d_k1) vs eager FFI reference
+ *   1. Legacy buffered RA32 (legacy/ra32_v3_buffered: N=256, N=4, N=1, eval_k1, singleblock) vs ra_engine_v3_instances.h
+ *   2. Legacy buffered RA64 (legacy/ra64_v3_buffered: lazy OTF seed64 & 2D + eval_2d_k1) vs eager FFI reference
  *   3. RA-SFPU v2 vs sfpu_stream_bench.c VM (Wormhole B0 & Quasar gapped TILEID)
  *   4. RA-RTL (RA_RTL_SPN64_N1) vs Verilog-verified kat_ra_rtl_spn_n1.hex
  */
@@ -15,8 +15,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "ra32/ra32.h"
-#include "ra64/ra64.h"
+#include "legacy/ra32_v3_buffered/ra32.h"
+#include "legacy/ra64_v3_buffered/ra64.h"
 #include "ra_sfpu/ra_sfpu.h"
 #include "ra_rtl/ra_rtl.h"
 
@@ -251,8 +251,8 @@ static int emit_kat_files(void) {
     const uint64_t kat_seeds[2] = {0ULL, 0x1234ULL};
     FILE *fp;
 
-    /* RA32 */
-    fp = fopen("ra32/KAT.hex", "w");
+    /* RA32 (legacy buffered v3 baseline) */
+    fp = fopen("legacy/ra32_v3_buffered/KAT.hex", "w");
     if (!fp) return 1;
     fprintf(fp, "# RA32 (C6_L2_R9 N=256 v0.9.0-rc) Golden KAT — 64 x u32 per seed64\n");
     for (int s = 0; s < 2; ++s) {
@@ -263,8 +263,8 @@ static int emit_kat_files(void) {
     }
     fclose(fp);
 
-    /* RA64 */
-    fp = fopen("ra64/KAT.hex", "w");
+    /* RA64 (legacy buffered v3 baseline) */
+    fp = fopen("legacy/ra64_v3_buffered/KAT.hex", "w");
     if (!fp) return 1;
     fprintf(fp, "# RA64 (C6_L2_R9_64 v0.9.1-rc) Golden KAT — 64 x u64 per seed64\n");
     for (int s = 0; s < 2; ++s) {

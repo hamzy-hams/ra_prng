@@ -1,0 +1,891 @@
+System CSPRNG is available and was used
+Time stamp:   0x000000006b2deda8
+CPU ticks:    0x004c4eb44c432cbc
+Machine ID:   0x6ee969d1bc86c0bb-0x13177d02471c24e7
+System timer: 0x0000000032ed6692
+Process ID:   0x00000000001f5b6f
+Entropy pool (seed generator) initialized
+ChaCha20 initial state
+61707865 3320646E 79622D32 6B206574 
+84EB45F7 2C5E4B63 45227224 F2440AC4 
+5BD15184 7D997AC6 B07EF774 D7863D7E 
+00000000 00000000 12345678 90ABCDEF 
+Output 0: 0xE64B97AE6B55ABE5
+Output 1: 0xEF2516A627575547
+Output 2: 0x90FEA90A2D64E0F5
+Output 3: 0xD8122324B1476743
+SmokeRand 0.53-gcc-linux64
+Generator name:    ra_rtl
+Output size, bits: 64
+Total physical RAM: 7946 MiB
+Free physical RAM:  6055 MiB
+===== Starting 'full' battery =====
+----- Test 1 of 65 (monobit_freq)
+Monobit frequency test
+  Number of bits: 17179869184 (2^34.00)
+  sum = 65579; x = 0.500328; p = 0.308422
+
+----- Test 2 of 65 (byte_freq)
+Byte frequency test
+  nblocks = 4096; block_len = 32768
+  K = 0.514396, p = 0.953983
+
+----- Test 3 of 65 (word16_freq)
+16-bit words frequency test
+  nblocks = 4096; block_len = 524288
+  K = 0.704238, p = 0.704169
+
+----- Test 4 of 65 (bspace64_1d)
+Birthday spacings test
+  ndims = 1; nbits_per_dim = 64; get_lower = 1; all_pairs = 0
+  nsamples = 250; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 990; p = 0.616235; 1-p = 0.383765
+    DIEHARD/eqcmp corr.L: p = 0.616229; 1-p = 0.383771
+  x(KL2002/npairs) = 990; p = 0.616229; 1-p = 0.383771
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0514985   0.00141988      3.89688     7     0.791575
+      eqcmp_corr    0.0514983   0.00141988      3.89688     7     0.791576
+          npairs    0.0514983   0.00141988      3.89688     7     0.791576
+  x(DIEHARD) and lambda will be used
+  x = 990; p = 0.616235; 1-p = 0.383765
+
+----- Test 5 of 65 (bspace32_1d)
+Birthday spacings test
+  ndims = 1; nbits_per_dim = 32; get_lower = 1; all_pairs = 0
+  nsamples = 8192; len = 4096, lambda = 4, lambda_corr = 3.99707
+  x(DIEHARD/eqcmp) = 32826; p = 0.372971; 1-p = 0.627029
+    DIEHARD/eqcmp corr.L: p = 0.32397; 1-p = 0.67603
+  x(KL2002/npairs) = 32854; p = 0.27053; 1-p = 0.72947
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0090385  3.77219e-05      11.2025    11     0.426457
+      eqcmp_corr    0.0090637  3.74379e-05      11.3571    11     0.413847
+          npairs   0.00928789  3.74379e-05      10.4615    12     0.575538
+  x(DIEHARD) and lambda will be used
+  x = 32826; p = 0.372971; 1-p = 0.627029
+
+----- Test 6 of 65 (bspace32_1d_high)
+Birthday spacings test
+  ndims = 1; nbits_per_dim = 32; get_lower = 0; all_pairs = 0
+  nsamples = 8192; len = 4096, lambda = 4, lambda_corr = 3.99707
+  x(DIEHARD/eqcmp) = 32690; p = 0.665448; 1-p = 0.334552
+    DIEHARD/eqcmp corr.L: p = 0.615941; 1-p = 0.384059
+  x(KL2002/npairs) = 32726; p = 0.538168; 1-p = 0.461832
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp   0.00797853   0.00010866      3.53513    11     0.981602
+      eqcmp_corr   0.00773865  0.000107929      3.46487    11     0.983049
+          npairs   0.00745544  0.000107929      3.97445    11     0.970658
+  x(DIEHARD) and lambda will be used
+  x = 32690; p = 0.665448; 1-p = 0.334552
+
+----- Test 7 of 65 (bspace32_2d)
+Birthday spacings test
+  ndims = 2; nbits_per_dim = 32; get_lower = 1; all_pairs = 0
+  nsamples = 250; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 918; p = 0.995448; 1-p = 0.00455158
+    DIEHARD/eqcmp corr.L: p = 0.995448; 1-p = 0.00455176
+  x(KL2002/npairs) = 918; p = 0.995448; 1-p = 0.00455176
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0671629   0.00406611      9.17664     6     0.163885
+      eqcmp_corr    0.0671625    0.0040661      9.17657     6     0.163889
+          npairs    0.0671625    0.0040661      9.17657     6     0.163889
+  x(DIEHARD) and lambda will be used
+  x = 918; p = 0.995448; 1-p = 0.00455158
+
+----- Test 8 of 65 (bspace32_2d_high)
+Birthday spacings test
+  ndims = 2; nbits_per_dim = 32; get_lower = 0; all_pairs = 0
+  nsamples = 250; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 989; p = 0.628292; 1-p = 0.371708
+    DIEHARD/eqcmp corr.L: p = 0.628287; 1-p = 0.371713
+  x(KL2002/npairs) = 989; p = 0.628287; 1-p = 0.371713
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0424178   0.00141988      1.73313     7     0.973126
+      eqcmp_corr    0.0424177   0.00141988      1.73312     7     0.973127
+          npairs    0.0424177   0.00141988      1.73312     7     0.973127
+  x(DIEHARD) and lambda will be used
+  x = 989; p = 0.628292; 1-p = 0.371708
+
+----- Test 9 of 65 (bspace21_3d)
+Birthday spacings test
+  ndims = 3; nbits_per_dim = 21; get_lower = 1; all_pairs = 0
+  nsamples = 200; len = 5284491, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 842; p = 0.0673997; 1-p = 0.9326
+    DIEHARD/eqcmp corr.L: p = 0.0673976; 1-p = 0.932602
+  x(KL2002/npairs) = 842; p = 0.0673976; 1-p = 0.932602
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0582762  0.000457613      3.23431     7     0.862514
+      eqcmp_corr    0.0582766   0.00045761      3.23436     7     0.862509
+          npairs    0.0582766   0.00045761      3.23436     7     0.862509
+  x(DIEHARD) and lambda will be used
+  x = 842; p = 0.0673997; 1-p = 0.9326
+
+----- Test 10 of 65 (bspace21_3d_high)
+Birthday spacings test
+  ndims = 3; nbits_per_dim = 21; get_lower = 0; all_pairs = 0
+  nsamples = 200; len = 5284491, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 780; p = 0.753746; 1-p = 0.246254
+    DIEHARD/eqcmp corr.L: p = 0.753741; 1-p = 0.246259
+  x(KL2002/npairs) = 780; p = 0.753741; 1-p = 0.246259
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0708815   0.00406611      4.30082     6     0.636039
+      eqcmp_corr    0.0708815   0.00406609      4.30081     6      0.63604
+          npairs    0.0708815   0.00406609      4.30081     6      0.63604
+  x(DIEHARD) and lambda will be used
+  x = 780; p = 0.753746; 1-p = 0.246254
+
+----- Test 11 of 65 (bspace16_4d)
+Birthday spacings test
+  ndims = 4; nbits_per_dim = 16; get_lower = 1; all_pairs = 0
+  nsamples = 200; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 757; p = 0.934511; 1-p = 0.0654891
+    DIEHARD/eqcmp corr.L: p = 0.934509; 1-p = 0.0654907
+  x(KL2002/npairs) = 757; p = 0.934509; 1-p = 0.0654907
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0761744  0.000457614      6.47933     6     0.371688
+      eqcmp_corr    0.0761741  0.000457612      6.47929     6     0.371691
+          npairs    0.0761741  0.000457612      6.47929     6     0.371691
+  x(DIEHARD) and lambda will be used
+  x = 757; p = 0.934511; 1-p = 0.0654891
+
+----- Test 12 of 65 (bspace16_4d_high)
+Birthday spacings test
+  ndims = 4; nbits_per_dim = 16; get_lower = 0; all_pairs = 0
+  nsamples = 200; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 770; p = 0.851654; 1-p = 0.148346
+    DIEHARD/eqcmp corr.L: p = 0.851651; 1-p = 0.148349
+  x(KL2002/npairs) = 770; p = 0.851651; 1-p = 0.148349
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0681606     0.016305      3.24178     6     0.777946
+      eqcmp_corr    0.0681606    0.0163049      3.24179     6     0.777945
+          npairs    0.0681606    0.0163049      3.24179     6     0.777945
+  x(DIEHARD) and lambda will be used
+  x = 770; p = 0.851654; 1-p = 0.148346
+
+----- Test 13 of 65 (bspace8_8d)
+Birthday spacings test
+  ndims = 8; nbits_per_dim = 8; get_lower = 1; all_pairs = 0
+  nsamples = 200; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 773; p = 0.825422; 1-p = 0.174578
+    DIEHARD/eqcmp corr.L: p = 0.825419; 1-p = 0.174581
+  x(KL2002/npairs) = 773; p = 0.825419; 1-p = 0.174581
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0933905   0.00141988      8.05567     7     0.327711
+      eqcmp_corr    0.0933905   0.00141988      8.05565     7     0.327712
+          npairs    0.0933905   0.00141988      8.05565     7     0.327712
+  x(DIEHARD) and lambda will be used
+  x = 773; p = 0.825422; 1-p = 0.174578
+
+----- Test 14 of 65 (bspace8_8d_high)
+Birthday spacings test
+  ndims = 8; nbits_per_dim = 8; get_lower = 0; all_pairs = 0
+  nsamples = 200; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 787; p = 0.669011; 1-p = 0.330989
+    DIEHARD/eqcmp corr.L: p = 0.669006; 1-p = 0.330994
+  x(KL2002/npairs) = 787; p = 0.669006; 1-p = 0.330994
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp      0.10088   0.00141988      7.77195     6     0.255291
+      eqcmp_corr      0.10088   0.00141988      7.77194     6     0.255292
+          npairs      0.10088   0.00141988      7.77194     6     0.255292
+  x(DIEHARD) and lambda will be used
+  x = 787; p = 0.669011; 1-p = 0.330989
+
+----- Test 15 of 65 (bspace4_8d_dec)
+Birthday spacings test with decimation
+  ndims = 8; nbits_per_dim = 4; step = 262144
+  nsamples = 1; len = 4096, lambda = 4
+  Lower bits:                    x =      3; p = 0.56653
+  Higher bits (reversed):        x =      4; p = 0.371163
+  Higher bits (no reverse):      x =      7; p = 0.0511336
+  Final result:                  x =      7; p = 0.145691
+
+----- Test 16 of 65 (bspace4_16d)
+Birthday spacings test
+  ndims = 16; nbits_per_dim = 4; get_lower = 1; all_pairs = 0
+  nsamples = 200; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 836; p = 0.0991002; 1-p = 0.9009
+    DIEHARD/eqcmp corr.L: p = 0.0990979; 1-p = 0.900902
+  x(KL2002/npairs) = 836; p = 0.0990979; 1-p = 0.900902
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0626483  0.000136858      3.41723     7     0.843913
+      eqcmp_corr    0.0626484  0.000136857      3.41726     7      0.84391
+          npairs    0.0626484  0.000136857      3.41726     7      0.84391
+  x(DIEHARD) and lambda will be used
+  x = 836; p = 0.0991002; 1-p = 0.9009
+
+----- Test 17 of 65 (bspace4_16d_high)
+Birthday spacings test
+  ndims = 16; nbits_per_dim = 4; get_lower = 0; all_pairs = 0
+  nsamples = 200; len = 6658042, lambda = 4, lambda_corr = 4
+  x(DIEHARD/eqcmp) = 822; p = 0.212527; 1-p = 0.787473
+    DIEHARD/eqcmp corr.L: p = 0.212524; 1-p = 0.787476
+  x(KL2002/npairs) = 822; p = 0.212524; 1-p = 0.787476
+  Extended statistics for asymptotic behaviour verification
+                    tvd_total     tvd_tail      chi2emp    df       chi2_p
+           eqcmp    0.0735696   0.00141988      6.40518     7     0.493313
+      eqcmp_corr    0.0735697   0.00141988       6.4052     7      0.49331
+          npairs    0.0735697   0.00141988       6.4052     7      0.49331
+  x(DIEHARD) and lambda will be used
+  x = 822; p = 0.212527; 1-p = 0.787473
+
+----- Test 18 of 65 (bspace64_1d_c256)
+Birthday spacings test
+  ndims = 1; nbits_per_dim = 64; get_lower = 1; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3009; p = 0.87044; 1-p = 0.12956
+    DIEHARD/eqcmp corr.L: p = 0.870439; 1-p = 0.129561
+  x(KL2002/npairs) = 3009; p = 0.870439; 1-p = 0.129561
+  x(DIEHARD) and lambda will be used
+  x = 3009; p = 0.87044; 1-p = 0.12956
+
+----- Test 19 of 65 (bspace32_2d_c256)
+Birthday spacings test
+  ndims = 2; nbits_per_dim = 32; get_lower = 1; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3167; p = 0.0429704; 1-p = 0.95703
+    DIEHARD/eqcmp corr.L: p = 0.0429698; 1-p = 0.95703
+  x(KL2002/npairs) = 3167; p = 0.0429698; 1-p = 0.95703
+  x(DIEHARD) and lambda will be used
+  x = 3167; p = 0.0429704; 1-p = 0.95703
+
+----- Test 20 of 65 (bspace32_2d_c256_high)
+Birthday spacings test
+  ndims = 2; nbits_per_dim = 32; get_lower = 0; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3106; p = 0.266215; 1-p = 0.733785
+    DIEHARD/eqcmp corr.L: p = 0.266213; 1-p = 0.733787
+  x(KL2002/npairs) = 3106; p = 0.266213; 1-p = 0.733787
+  x(DIEHARD) and lambda will be used
+  x = 3106; p = 0.266215; 1-p = 0.733785
+
+----- Test 21 of 65 (bspace21_3d_c256)
+Birthday spacings test
+  ndims = 3; nbits_per_dim = 21; get_lower = 1; all_pairs = 0
+  nsamples = 12; len = 21137967, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3025; p = 0.799005; 1-p = 0.200995
+    DIEHARD/eqcmp corr.L: p = 0.799003; 1-p = 0.200997
+  x(KL2002/npairs) = 3025; p = 0.799003; 1-p = 0.200997
+  x(DIEHARD) and lambda will be used
+  x = 3025; p = 0.799005; 1-p = 0.200995
+
+----- Test 22 of 65 (bspace21_3d_c256_high)
+Birthday spacings test
+  ndims = 3; nbits_per_dim = 21; get_lower = 0; all_pairs = 0
+  nsamples = 12; len = 21137967, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3086; p = 0.39573; 1-p = 0.60427
+    DIEHARD/eqcmp corr.L: p = 0.395727; 1-p = 0.604273
+  x(KL2002/npairs) = 3086; p = 0.395727; 1-p = 0.604273
+  x(DIEHARD) and lambda will be used
+  x = 3086; p = 0.39573; 1-p = 0.60427
+
+----- Test 23 of 65 (bspace16_4d_c256)
+Birthday spacings test
+  ndims = 4; nbits_per_dim = 16; get_lower = 1; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3048; p = 0.663313; 1-p = 0.336687
+    DIEHARD/eqcmp corr.L: p = 0.66331; 1-p = 0.33669
+  x(KL2002/npairs) = 3048; p = 0.66331; 1-p = 0.33669
+  x(DIEHARD) and lambda will be used
+  x = 3048; p = 0.663313; 1-p = 0.336687
+
+----- Test 24 of 65 (bspace16_4d_c256_high)
+Birthday spacings test
+  ndims = 4; nbits_per_dim = 16; get_lower = 0; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3045; p = 0.68289; 1-p = 0.31711
+    DIEHARD/eqcmp corr.L: p = 0.682887; 1-p = 0.317113
+  x(KL2002/npairs) = 3045; p = 0.682887; 1-p = 0.317113
+  x(DIEHARD) and lambda will be used
+  x = 3045; p = 0.68289; 1-p = 0.31711
+
+----- Test 25 of 65 (bspace8_8d_c256)
+Birthday spacings test
+  ndims = 8; nbits_per_dim = 8; get_lower = 1; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3099; p = 0.309091; 1-p = 0.690909
+    DIEHARD/eqcmp corr.L: p = 0.309089; 1-p = 0.690911
+  x(KL2002/npairs) = 3099; p = 0.309089; 1-p = 0.690911
+  x(DIEHARD) and lambda will be used
+  x = 3099; p = 0.309091; 1-p = 0.690909
+
+----- Test 26 of 65 (bspace8_8d_c256_high)
+Birthday spacings test
+  ndims = 8; nbits_per_dim = 8; get_lower = 0; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3078; p = 0.452146; 1-p = 0.547854
+    DIEHARD/eqcmp corr.L: p = 0.452144; 1-p = 0.547856
+  x(KL2002/npairs) = 3078; p = 0.452144; 1-p = 0.547856
+  x(DIEHARD) and lambda will be used
+  x = 3078; p = 0.452146; 1-p = 0.547854
+
+----- Test 27 of 65 (bspace4_16d_c256)
+Birthday spacings test
+  ndims = 16; nbits_per_dim = 4; get_lower = 1; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3111; p = 0.237567; 1-p = 0.762433
+    DIEHARD/eqcmp corr.L: p = 0.237565; 1-p = 0.762435
+  x(KL2002/npairs) = 3111; p = 0.237565; 1-p = 0.762435
+  x(DIEHARD) and lambda will be used
+  x = 3111; p = 0.237567; 1-p = 0.762433
+
+----- Test 28 of 65 (bspace4_16d_c256_high)
+Birthday spacings test
+  ndims = 16; nbits_per_dim = 4; get_lower = 0; all_pairs = 0
+  nsamples = 12; len = 26632170, lambda = 256, lambda_corr = 256
+  x(DIEHARD/eqcmp) = 3048; p = 0.663313; 1-p = 0.336687
+    DIEHARD/eqcmp corr.L: p = 0.66331; 1-p = 0.33669
+  x(KL2002/npairs) = 3048; p = 0.66331; 1-p = 0.33669
+  x(DIEHARD) and lambda will be used
+  x = 3048; p = 0.663313; 1-p = 0.336687
+
+----- Test 29 of 65 (collover20_2d)
+CollisionOver test
+  ndims = 2; nbits_per_dim = 20; n = 50000000, get_lower = 1
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011685092  1099461628913.9
+      1         49997708       49997725.3
+      2             1145           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 57266; p = 0.0378115
+
+----- Test 30 of 65 (collover20_2d_high)
+CollisionOver test
+  ndims = 2; nbits_per_dim = 20; n = 50000000, get_lower = 0
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011684637  1099461628913.9
+      1         49997726       49997725.3
+      2             1136           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 56807; p = 0.558175
+
+----- Test 31 of 65 (collover13_3d)
+CollisionOver test
+  ndims = 3; nbits_per_dim = 13; n = 50000000, get_lower = 1
+  nsamples = 50; len = 50000000, mu = 2273.67 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0     547255927918   549705816163.7
+      1         49995439       49995450.7
+      2             2279           2273.5
+      3                0              0.1
+ -----------------------------------------
+  lambda = 9.09495e-05, mu = 2273.67 * 50
+  x = 113972; p = 0.195553
+
+----- Test 32 of 65 (collover13_3d_high)
+CollisionOver test
+  ndims = 3; nbits_per_dim = 13; n = 50000000, get_lower = 0
+  nsamples = 50; len = 50000000, mu = 2273.67 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0     547255927080   549705816163.7
+      1         49995473       49995450.7
+      2             2262           2273.5
+      3                0              0.1
+ -----------------------------------------
+  lambda = 9.09495e-05, mu = 2273.67 * 50
+  x = 113136; p = 0.947683
+
+----- Test 33 of 65 (collover8_5d)
+CollisionOver test
+  ndims = 5; nbits_per_dim = 8; n = 50000000, get_lower = 1
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011684900  1099461628916.9
+      1         49997716       49997722.3
+      2             1141           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 57072; p = 0.167386
+
+----- Test 34 of 65 (collover8_5d_high)
+CollisionOver test
+  ndims = 5; nbits_per_dim = 8; n = 50000000, get_lower = 0
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011684776  1099461628916.9
+      1         49997721       49997722.3
+      2             1139           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 56950; p = 0.32515
+
+----- Test 35 of 65 (collover5_8d)
+CollisionOver test
+  ndims = 8; nbits_per_dim = 5; n = 50000000, get_lower = 1
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011684723  1099461628919.9
+      1         49997723       49997719.3
+      2             1137           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 56895; p = 0.411849
+
+----- Test 36 of 65 (collover5_8d_high)
+CollisionOver test
+  ndims = 8; nbits_per_dim = 5; n = 50000000, get_lower = 0
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011685078  1099461628919.9
+      1         49997708       49997719.3
+      2             1144           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 57248; p = 0.0444336
+
+----- Test 37 of 65 (collover3_13d)
+CollisionOver test
+  ndims = 13; nbits_per_dim = 3; n = 50000000, get_lower = 1
+  nsamples = 50; len = 50000000, mu = 2273.67 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0     547255926936   549705816173.7
+      1         49995479       49995440.7
+      2             2259           2273.5
+      3                0              0.1
+ -----------------------------------------
+  lambda = 9.09494e-05, mu = 2273.67 * 50
+  x = 112992; p = 0.979843
+
+----- Test 38 of 65 (collover3_13d_high)
+CollisionOver test
+  ndims = 13; nbits_per_dim = 3; n = 50000000, get_lower = 0
+  nsamples = 50; len = 50000000, mu = 2273.67 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0     547255927233   549705816173.7
+      1         49995467       49995440.7
+      2             2265           2273.5
+      3                0              0.1
+ -----------------------------------------
+  lambda = 9.09494e-05, mu = 2273.67 * 50
+  x = 113291; p = 0.877445
+
+----- Test 39 of 65 (collover2_20d)
+CollisionOver test
+  ndims = 20; nbits_per_dim = 2; n = 50000000, get_lower = 1
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011684674  1099461628931.9
+      1         49997725       49997707.3
+      2             1136           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 56846; p = 0.493047
+
+----- Test 40 of 65 (collover2_20d_high)
+CollisionOver test
+  ndims = 20; nbits_per_dim = 2; n = 50000000, get_lower = 0
+  nsamples = 50; len = 50000000, mu = 1136.85 * 50
+  Frequencies table (average per sample)
+ -----------------------------------------
+   Freq               Oi               Ei
+      0    1097011684774  1099461628931.9
+      1         49997721       49997707.3
+      2             1138           1136.8
+      3                0              0.0
+ -----------------------------------------
+  lambda = 4.54747e-05, mu = 1136.85 * 50
+  x = 56942; p = 0.337256
+
+----- Test 41 of 65 (gap_inv8)
+Gap test
+  alpha = 0.0; beta = 0.125; shl = 3;
+  ngaps = 4000000000 (2^31.90 or 10^9.60); nbins = 132
+  max_gap_len = 243
+  Values processed: 32000185263 (2^34.9)
+  High: 
+    sum:    zabs = 0.621711; p = 0.534132; chi2 = 120.56
+    maxbin: zabs = 0.692281; p = 0.488761; ind = 41; zabs_raw = 2.80256
+  Low:  
+    sum:    zabs = 1.01368; p = 0.310735; chi2 = 147.38
+    maxbin: zabs = 1.51789; p = 0.129041; ind = 28; zabs_raw = 3.27782
+  Total:
+    zabs = 1.51789; p = 0.424572
+
+----- Test 42 of 65 (gap_inv512)
+Gap test
+  alpha = 0.0; beta = 0.00195312; shl = 9;
+  ngaps = 50000000 (2^25.58 or 10^7.70); nbins = 4698
+  max_gap_len = 14475
+  Values processed: 25602452675 (2^34.6)
+  High: 
+    sum:    zabs = 1.96741; p = 0.0491358; chi2 = 4508.23
+    maxbin: zabs = 0.233565; p = 0.815323; ind = 4511; zabs_raw = 3.56817
+  Low:  
+    sum:    zabs = 0.788737; p = 0.430265; chi2 = 4773.19
+    maxbin: zabs = 0.87296; p = 0.382685; ind = 4540; zabs_raw = 3.88419
+  Total:
+    zabs = 1.96741; p = 0.182526
+
+----- Test 43 of 65 (gap_inv1024)
+Gap test
+  alpha = 0.0; beta = 0.000976562; shl = 10;
+  ngaps = 100000000 (2^26.58 or 10^8.00); nbins = 9402
+  max_gap_len = 28256
+  Values processed: 102397460748 (2^36.6)
+  High: 
+    sum:    zabs = 0.644332; p = 0.51936; chi2 = 9488.96
+    maxbin: zabs = 1.32723; p = 0.184434; ind = 8728; zabs_raw = 4.24681
+  Low:  
+    sum:    zabs = 0.948512; p = 0.342869; chi2 = 9270.88
+    maxbin: zabs = 0.677511; p = 0.498082; ind = 2953; zabs_raw = 3.96527
+  Total:
+    zabs = 1.32723; p = 0.557578
+
+----- Test 44 of 65 (gap16_count0)
+gap16_count0 test
+  p = 1.52588e-05; ngaps = 1000000000 (2^29.90 or 10^9.00); nbins = 178594
+  z from chi2emp: 0.578033; p = 0.281621
+  Frequency analysis for [value ... value] gaps with '0' inside:
+    z_max = -5.28809; p = 1; alpha = 6.17989e-08; index = 167539
+    ngaps_total = 1178; ngaps_with0 = 1034
+    p_total = 1.18376e-06; p_with0 = 0.922421
+  Frequency analysis for all [value ... value] gaps:
+    z_max = 4.84828; p = 6.22677e-07; alpha = 0.999999; index = 125449
+  Frequency analysis for [0 ... value] gaps with 'value' inside:
+    z_max = 5.22474; p = 8.71996e-08; alpha = 1; index = 169007
+    ngaps_total = 1278; ngaps_with0 = 1223
+    p_total = 1.20469e-06; p_with0 = 0.921049
+  Note: remember about Bonferroni correction!
+
+  x = 1.85384; p = 0.0318812
+
+----- Test 45 of 65 (hamming_distr)
+Hamming weights distribution test (histogram)
+  Sample size, values:     8589934592 (2^33.00 or 10^9.93)
+  Blocks analysis results (all bits)
+        bits |        z          p |    z_xor      p_xor
+          64 |   -0.093      0.537 |    0.434      0.332
+         128 |    0.387      0.349 |    1.207      0.114
+         256 |   -0.948      0.828 |   -0.112      0.544
+         512 |    0.760      0.224 |    0.126       0.45
+        1024 |   -0.666      0.747 |   -0.108      0.543
+        2048 |    1.579     0.0571 |   -0.786      0.784
+        4096 |   -0.504      0.693 |    0.496       0.31
+        8192 |   -0.835      0.798 |   -0.537      0.704
+       16384 |    0.516      0.303 |   -0.048      0.519
+       32768 |    0.449      0.327 |   -0.687      0.754
+  All bits: z =   1.579, p = 0.912
+  Blocks analysis results (the lowest bits only)
+        bits |        z          p |    z_xor      p_xor
+          64 |   -0.506      0.694 |   -0.155      0.561
+         128 |   -1.493      0.932 |    0.348      0.364
+         256 |    0.432      0.333 |   -1.196      0.884
+         512 |   -0.899      0.816 |   -1.253      0.895
+        1024 |   -0.307      0.621 |   -0.684      0.753
+        2048 |   -1.140      0.873 |    1.366     0.0859
+        4096 |   -0.231      0.591 |    0.051       0.48
+        8192 |    0.763      0.223 |   -0.172      0.568
+       16384 |    1.328     0.0921 |   -1.863      0.969
+       32768 |    1.292     0.0981 |   -0.229      0.591
+  The lowest bits: z =   1.863, p = 0.724
+  Final: z =   1.863, p = 0.924
+----- Test 46 of 65 (hamming_ot)
+Hamming weights based tests (overlapping tuples)
+  Sample size, bytes:     8589934592 (2^33.00 or 10^9.93)
+  Tuples to be generated: 8589934592 (2^33.00 or 10^9.93)
+  Mode: process PRNG output as a stream of bytes
+  Used probabilities for codes:
+    p(0) = 0.03906250
+    p(1) = 0.32812500
+    p(2) = 0.49218750
+    p(3) = 0.14062500
+   Number of tuples types: 262144
+   Number of bins after reduction: 196888
+  zemp = -1.83618, p = 0.966834
+
+----- Test 47 of 65 (hamming_ot_low1)
+Hamming weights based tests (overlapping tuples)
+  Sample size, bytes:     8589934592 (2^33.00 or 10^9.93)
+  Tuples to be generated: 134217728 (2^27.00 or 10^8.13)
+  Mode: byte stream made of lower bits (bit 0) of PRNG values
+  Used probabilities for codes:
+    p(0) = 0.03906250
+    p(1) = 0.32812500
+    p(2) = 0.49218750
+    p(3) = 0.14062500
+   Number of tuples types: 262144
+   Number of bins after reduction: 67321
+  zemp = -0.45086, p = 0.673955
+
+----- Test 48 of 65 (hamming_ot_low8)
+Hamming weights based tests (overlapping tuples)
+  Sample size, bytes:     8589934592 (2^33.00 or 10^9.93)
+  Tuples to be generated: 1073741824 (2^30.00 or 10^9.03)
+  Mode: byte stream made of 8 lower bits (bit 7..0) of PRNG values
+  Used probabilities for codes:
+    p(0) = 0.03906250
+    p(1) = 0.32812500
+    p(2) = 0.49218750
+    p(3) = 0.14062500
+   Number of tuples types: 262144
+   Number of bins after reduction: 132819
+  zemp = 1.29333, p = 0.0979483
+
+----- Test 49 of 65 (hamming_ot_values)
+Hamming weights based tests (overlapping tuples)
+  Sample size, bytes:     8589934592 (2^33.00 or 10^9.93)
+  Tuples to be generated: 1073741824 (2^30.00 or 10^9.03)
+  Mode: process 64-bit words of PRNG output directly
+  Used probabilities for codes:
+    p(0) = 0.19086640
+    p(1) = 0.25946023
+    p(2) = 0.35884211
+    p(3) = 0.19083127
+   Number of tuples types: 262144
+   Number of bins after reduction: 244736
+  zemp = 0.180188, p = 0.428502
+
+----- Test 50 of 65 (hamming_ot_u128)
+Hamming weights based test (overlapping tuples), long version
+  Sample size, values:     8589934592 (2^33.00 or 10^9.93)
+  Word size, bits:         128
+  Used probabilities for codes:
+    p(0) = 0.21321975
+    p(1) = 0.32197330
+    p(2) = 0.25158721
+    p(3) = 0.21321975
+   Number of tuples types: 262144
+   Number of bins after reduction: 243012
+  zemp = -0.27096, p = 0.606789
+
+----- Test 51 of 65 (hamming_ot_u256)
+Hamming weights based test (overlapping tuples), long version
+  Sample size, values:     8589934592 (2^33.00 or 10^9.93)
+  Word size, bits:         256
+  Used probabilities for codes:
+    p(0) = 0.24592142
+    p(1) = 0.22916902
+    p(2) = 0.27898813
+    p(3) = 0.24592142
+   Number of tuples types: 262144
+   Number of bins after reduction: 179718
+  zemp = -1.55313, p = 0.939805
+
+----- Test 52 of 65 (hamming_ot_u512)
+Hamming weights based test (overlapping tuples), long version
+  Sample size, values:     8589934592 (2^33.00 or 10^9.93)
+  Word size, bits:         512
+  Used probabilities for codes:
+    p(0) = 0.22625190
+    p(1) = 0.25612578
+    p(2) = 0.29137041
+    p(3) = 0.22625190
+   Number of tuples types: 262144
+   Number of bins after reduction: 188120
+  zemp = 0.914586, p = 0.180204
+
+----- Test 53 of 65 (linearcomp_high)
+Linear complexity test
+  nbits: 1000000; bitpos: 63
+  L = 500001; T = 1; p = 0.666667
+
+----- Test 54 of 65 (linearcomp_mid)
+Linear complexity test
+  nbits: 1000000; bitpos: 31
+  L = 500000; T = 0; p = 0.666667
+
+----- Test 55 of 65 (linearcomp_low)
+Linear complexity test
+  nbits: 1000000; bitpos: 0
+  L = 500000; T = 0; p = 0.666667
+
+----- Test 56 of 65 (matrixrank_4096)
+Matrix rank test
+  n = 4096. Number of matrices: 64; max_nbits: 64
+   rank         Oi         Ei
+   4094         12      8.218
+   4095         40      36.97
+   4096         12      18.48
+  Minimal observed rank: 4094
+  x = 4.26397; p = 0.118602; 1-p = 0.881398
+
+----- Test 57 of 65 (matrixrank_4096_low8)
+Matrix rank test
+  n = 4096. Number of matrices: 64; max_nbits: 8
+   rank         Oi         Ei
+   4094         14      8.218
+   4095         35      36.97
+   4096         15      18.48
+  Minimal observed rank: 4093
+  x = 4.82986; p = 0.0893734; 1-p = 0.910627
+
+----- Test 58 of 65 (matrixrank_8192)
+Matrix rank test
+  n = 8192. Number of matrices: 64; max_nbits: 64
+   rank         Oi         Ei
+   8190          9      8.218
+   8191         39      36.97
+   8192         16      18.48
+  Minimal observed rank: 8190
+  x = 0.519981; p = 0.771059; 1-p = 0.228941
+
+----- Test 59 of 65 (matrixrank_8192_low8)
+Matrix rank test
+  n = 8192. Number of matrices: 64; max_nbits: 8
+   rank         Oi         Ei
+   8190          7      8.218
+   8191         41      36.97
+   8192         16      18.48
+  Minimal observed rank: 8190
+  x = 0.954155; p = 0.620595; 1-p = 0.379405
+
+----- Test 60 of 65 (maxoft_4d)
+MaxOfT test
+  t = 4; ntuples = 50000000; nbins = 100000; norm = 5.42101e-20
+  x = 99861.9; p = 0.619933
+
+----- Test 61 of 65 (maxoft_8d)
+MaxOfT test
+  t = 8; ntuples = 50000000; nbins = 100000; norm = 5.42101e-20
+  x = 99709.3; p = 0.741155
+
+----- Test 62 of 65 (maxoft_16d)
+MaxOfT test
+  t = 16; ntuples = 50000000; nbins = 100000; norm = 5.42101e-20
+  x = 99911.8; p = 0.576709
+
+----- Test 63 of 65 (maxoft_32d)
+MaxOfT test
+  t = 32; ntuples = 50000000; nbins = 100000; norm = 5.42101e-20
+  x = 100252; p = 0.285272
+
+----- Test 64 of 65 (mod3)
+mod3 test
+  Sample size: 1073741824 (2^30.00) values
+  z = 0.122375; p = 0.451301
+
+----- Test 65 of 65 (sumcollector)
+SumCollector test
+  Number of values: 20000000000 (2^34.2193)
+  Number of sums: 1016941589 (2^29.9216)
+  x = 16.2704; p = 0.972338; df = 29
+
+
+==================== Seeds logger report ====================
+Number of seeds: 1
+    Thread          Seed(HEX)            Seed(DEC)
+         0 0x7BBB724B5403A053 08915845555167666259
+==================== 'full' battery report ====================
+Generator name:    ra_rtl
+Output size, bits: 64
+SmokeRand version: 0.53-gcc-linux64
+Used seed:         _01_hOtF9yxeS2NFInIk8kQKxFvRUYR9mXrGsH73dNeGPX4=
+
+    # Test name                      xemp              p Interpretation  Thr#
+-------------------------------------------------------------------------------
+    1 monobit_freq               0.500328          0.308 Ok                 0
+    2 byte_freq                  0.514396          0.954 Ok                 0
+    3 word16_freq                0.704238          0.704 Ok                 0
+    4 bspace64_1d                     990          0.616 Ok                 0
+    5 bspace32_1d                   32826          0.373 Ok                 0
+    6 bspace32_1d_high              32690          0.665 Ok                 0
+    7 bspace32_2d                     918          0.995 Ok                 0
+    8 bspace32_2d_high                989          0.628 Ok                 0
+    9 bspace21_3d                     842          0.067 Ok                 0
+   10 bspace21_3d_high                780          0.754 Ok                 0
+   11 bspace16_4d                     757          0.935 Ok                 0
+   12 bspace16_4d_high                770          0.852 Ok                 0
+   13 bspace8_8d                      773          0.825 Ok                 0
+   14 bspace8_8d_high                 787          0.669 Ok                 0
+   15 bspace4_8d_dec                    7          0.146 Ok                 0
+   16 bspace4_16d                     836          0.099 Ok                 0
+   17 bspace4_16d_high                822          0.213 Ok                 0
+   18 bspace64_1d_c256               3009          0.870 Ok                 0
+   19 bspace32_2d_c256               3167          0.043 Ok                 0
+   20 bspace32_2d_c256_high          3106          0.266 Ok                 0
+   21 bspace21_3d_c256               3025          0.799 Ok                 0
+   22 bspace21_3d_c256_high          3086          0.396 Ok                 0
+   23 bspace16_4d_c256               3048          0.663 Ok                 0
+   24 bspace16_4d_c256_high          3045          0.683 Ok                 0
+   25 bspace8_8d_c256                3099          0.309 Ok                 0
+   26 bspace8_8d_c256_high           3078          0.452 Ok                 0
+   27 bspace4_16d_c256               3111          0.238 Ok                 0
+   28 bspace4_16d_c256_high          3048          0.663 Ok                 0
+   29 collover20_2d                 57266          0.038 Ok                 0
+   30 collover20_2d_high            56807          0.558 Ok                 0
+   31 collover13_3d                113972          0.196 Ok                 0
+   32 collover13_3d_high           113136          0.948 Ok                 0
+   33 collover8_5d                  57072          0.167 Ok                 0
+   34 collover8_5d_high             56950          0.325 Ok                 0
+   35 collover5_8d                  56895          0.412 Ok                 0
+   36 collover5_8d_high             57248          0.044 Ok                 0
+   37 collover3_13d                112992          0.980 Ok                 0
+   38 collover3_13d_high           113291          0.877 Ok                 0
+   39 collover2_20d                 56846          0.493 Ok                 0
+   40 collover2_20d_high            56942          0.337 Ok                 0
+   41 gap_inv8                    1.51789          0.425 Ok                 0
+   42 gap_inv512                  1.96741          0.183 Ok                 0
+   43 gap_inv1024                 1.32723          0.558 Ok                 0
+   44 gap16_count0                1.85384          0.032 Ok                 0
+   45 hamming_distr               1.86345          0.924 Ok                 0
+   46 hamming_ot                 -1.83618          0.967 Ok                 0
+   47 hamming_ot_low1            -0.45086          0.674 Ok                 0
+   48 hamming_ot_low8             1.29333          0.098 Ok                 0
+   49 hamming_ot_values          0.180188          0.429 Ok                 0
+   50 hamming_ot_u128            -0.27096          0.607 Ok                 0
+   51 hamming_ot_u256            -1.55313          0.940 Ok                 0
+   52 hamming_ot_u512            0.914586          0.180 Ok                 0
+   53 linearcomp_high              500001          0.667 Ok                 0
+   54 linearcomp_mid               500000          0.667 Ok                 0
+   55 linearcomp_low               500000          0.667 Ok                 0
+   56 matrixrank_4096             4.26397          0.119 Ok                 0
+   57 matrixrank_4096_low8        4.82986          0.089 Ok                 0
+   58 matrixrank_8192            0.519981          0.771 Ok                 0
+   59 matrixrank_8192_low8       0.954155          0.621 Ok                 0
+   60 maxoft_4d                   99861.9          0.620 Ok                 0
+   61 maxoft_8d                   99709.3          0.741 Ok                 0
+   62 maxoft_16d                  99911.8          0.577 Ok                 0
+   63 maxoft_32d                   100252          0.285 Ok                 0
+   64 mod3                       0.122375          0.451 Ok                 0
+   65 sumcollector                16.2704          0.972 Ok                 0
+-------------------------------------------------------------------------------
+Passed:        65
+Suspicious:    0
+Failed:        0
+Quality (0-4): 4.00 (good)
+Elapsed time:  03:23:42
+Used seed:     _01_hOtF9yxeS2NFInIk8kQKxFvRUYR9mXrGsH73dNeGPX4=
+

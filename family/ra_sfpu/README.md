@@ -23,5 +23,7 @@ ra_sfpu_row_step(&rng, row); /* 32 parallel lane outputs */
 - **`PractRand` `128 GiB` (`2^37` B):** Seed `0x1234` **PASS (`0` anomalies / 355 tests)**; Seed `0xCAFEBABE` **PASS (`0` anomalies / 355 tests)**.
 - **`gjrand --standard`:** Normal **PASS (`P = 0.104`)**; `bitrev32` **PASS (`P = 0.0384`)**.
 - **`NIST STS` (`100x1M` bits):** Normal **PASS** (1 border `95/100`, `p_T = 0.494`); `bitrev32` **PASS** (1 border `59/64`, `p_T = 0.276`).
+- **`TestU01 BigCrush` (3 modes):** **3/3 PASS (`All tests were passed`, `160/160` each for `normal`, `bitrev`, `lsb`)**.
+- **`SmokeRand` + `HWD 1 TiB`:** `brief` **PASS (`28/28`, `Quality 4.00`)**; `full` **PASS (`65/65`, `Quality 4.00`)**; `coll64dec 2 TiB` **PASS (`ncoll=3`, `p=0.433`)**; `HWD 1 TiB` **PASS (`p=0.512`, min cat `0.134`)**.
 - **`vigna/modlin-rs`:** Rank `F_p` (`corank=0`, `p=1`), Linear-Complexity `F_p` (`5000`, `p=1`), Rank `F_2` (`corank=1`, `p=0.7112`).
 - **`vigna/coll-birth-rs`:** 1D collision `64x1` (`0` collisions, `p=0.5`), 2D birthday-spacings `32x2` (`840` collisions, `p=0.8189`).
