@@ -15,6 +15,45 @@ cross-family benchmarks live centrally under
 | [`ra_sfpu/`](ra_sfpu/README.md) | `RA_SFPU_v2_12c` | [`ra_sfpu.h`](ra_sfpu/ra_sfpu.h) · [`KAT.hex`](ra_sfpu/KAT.hex) | AI VPU / NPU (`0-mul`, `0-rot`, 3-register 12-cycle SFPU) | Active `v0.9.0-rc` (`BigCrush` 3/3 + `SmokeRand full` 65/65 + `coll64dec 2 TiB` + `HWD 1 TiB` + `gjrand` + `NIST STS` + Vigna PASS) |
 | [`ra_rtl/`](ra_rtl/README.md) | `RA_RTL_SPN64_N1` | [`ra_rtl.h`](ra_rtl/ra_rtl.h) · [`KAT.hex`](ra_rtl/KAT.hex) | FPGA / ASIC (`0-DSP`, `0-BRAM`, 144-AND XAG) | Active `v0.9.0-rc` (`BigCrush` 3/3 + `SmokeRand full` 65/65 + `coll64dec 2 TiB` + `PractRand 128 GiB x2` + `HWD 1 TiB` + `gjrand` + `NIST STS` + Vigna + Verilog KAT PASS) |
 
+## Family Taxonomy & Repository Layout Rules
+
+To prevent header proliferation as new hardware targets and ISA backends are
+added, `family/` enforces a strict two-layer rule anchored by each member's
+Golden KAT contract (`KAT.hex`):
+
+1. **Execution Backends (identical `KAT.hex`) stay inside the parent member:**
+   - Any SIMD, GPU, shader, or ISA port that executes the exact same
+     mathematical `(I, T, O)` specification and reproduces the parent
+     `KAT.hex` bit-for-bit **must not** create a new top-level `family/`
+     directory.
+   - Inline C intrinsics (`#ifdef __AVX2__`, `__AVX512F__`, `__ARM_NEON`,
+     `__riscv_vector`) live inside `family/<member>/<member>.h`.
+   - Non-C language ports live under `family/<member>/backends/` (e.g.
+     `ra32/backends/ra32.wgsl` for WebGPU, `ra32/backends/ra32.cuh` for
+     CUDA/HIP, `ra32/backends/ra32_triton.py` for Triton, or bit-exact RTL
+     files) and are verified against the parent `KAT.hex`.
+2. **Morphological Siblings (distinct `KAT.hex`) get explicit directories:**
+   - A new top-level `family/<variant>/` directory is created **only** when
+     target silicon constraints or dedicated hardware primitives require a
+     distinct mathematical `(I, T, O)` specification with its own frozen
+     `KAT.hex` and `*_self_test()`.
+   - **Never** hide a non-bit-exact formula behind `#ifdef` under an existing
+     member name.
+3. **Standard Naming Convention:**
+   - **Universal `0-MUL`-core defaults:** `ra32/`, `ra64/` (default choices
+     across scalar CPUs, wide SIMD, and WebGPU/GPU backends).
+   - **Distinct silicon morphologies:** `ra_<morphology>/` — `ra_sfpu/`
+     (0-mul/0-rot AI VPU), `ra_rtl/` (0-DSP/0-BRAM FPGA/ASIC), `ra_mcu/`
+     (narrow or bit-reversal embedded MCUs).
+   - **Dedicated-ALU specialists:** `ra<W>_<primitive>/` — created only after
+     passing full validation and demonstrating a measurable hardware win over
+     the universal default on its target (e.g. `ra64_mul128/` for scalar
+     128-bit widening-multiply CPUs, `ra32_simt/` if using GPU-specific
+     `LOP3`, or `ra128_aes/` for dedicated AES hardware).
+4. **Staging Discipline:** Experimental candidates remain outside `family/`
+   until they pass the full statistical, workload, and cross-platform KAT gates
+   in [`../docs/TESTING_SOP.md`](../docs/TESTING_SOP.md).
+
 ## Cross-Reference Parity Harness
 
 Run [`test_family_kat.c`](test_family_kat.c) to verify `0` mismatches across
