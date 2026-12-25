@@ -45,37 +45,73 @@ Raw log: [`raw_cycles_vps.txt`](../../experiments/2026-12-24_family-workloads-an
 
 ## 2. Local Intel Core i3-1115G4 (Tiger Lake, `taskset -c 1`)
 
-Raw log: [`raw_cycles_local.txt`](../../experiments/2026-12-24_family-workloads-and-cycles/raw_cycles_local.txt) (active desktop environment `load ~2.5` causes high `RawCV%` outliers; `Med` and `IQRCV%` agree closely with VPS).
+Raw logs:
+- Archived baselines & buffered `v0.9`: [`raw_cycles_local.txt`](../../experiments/2026-12-24_family-workloads-and-cycles/raw_cycles_local.txt) (desktop `load ~2.5` causes high `RawCV%` outliers; `Med` and `IQRCV%` agree closely with VPS).
+- Active register-resident `RA64(v1.0-rc)` & `RA32(v1.0-rc)`: [`raw_output.txt`](../../experiments/2026-12-25_axiomatic-2d-ra32-ra64/raw_output.txt) (measured on the same host with identical `6` warmup + `64` timed `LFENCE+RDTSCP` epochs; archived baselines were not re-measured).
 
 | Regime | Generator | Unit | Min | Med | Max | RawCV% | IQRCV% | Rating (IQR) | C/B | GiB/s |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| `R1_1D_Stream` | `RA64` | u64 | 5.75 | 5.79 | 15.33 | 20.14% | 1.84% | `GOOD` | 0.72 | 3.60 |
-| `R1_1D_Stream` | `RA32-N256` | u32 | 9.54 | 9.81 | 21.86 | 23.30% | 0.67% | `EXCELLENT` | 2.45 | 1.06 |
+| `R1_1D_Stream` | **`RA64(v1.0-rc)`** | u64 | 2.40 | **2.41** | 2.45 | 0.43% | **0.02%** | `EXCELLENT` | **0.30** | **9.26** |
+| `R1_1D_Stream` | **`RA32(v1.0-rc)`** | u32 | 4.21 | **4.22** | 4.58 | 1.08% | **0.00%** | `EXCELLENT` | **1.05** | **2.64** |
+| `R1_1D_Stream` | `RA64-buf(v0.9)` | u64 | 5.75 | 5.79 | 15.33 | 20.14% | 1.84% | `GOOD` | 0.72 | 3.60 |
+| `R1_1D_Stream` | `RA32-N256(buf)` | u32 | 9.54 | 9.81 | 21.86 | 23.30% | 0.67% | `EXCELLENT` | 2.45 | 1.06 |
 | `R1_1D_Stream` | `RA-SFPU(C)` | u32 | 2.48 | 2.48 | 11.10 | 40.74% | 0.34% | `EXCELLENT` | 0.62 | 4.22 |
 | `R1_1D_Stream` | `RA-RTL(C)` | u32 | 9.02 | 10.87 | 24.27 | 24.95% | 7.94% | `POOR` | 2.72 | 1.01 |
 | `R1_1D_Stream` | `xoshiro256++` | u64 | 3.03 | 3.04 | 14.97 | 45.29% | 1.09% | `GOOD` | 0.38 | 6.79 |
 | `R1_1D_Stream` | `SplitMix64` | u64 | 0.98 | 0.99 | 1.13 | 2.64% | 0.05% | `EXCELLENT` | 0.12 | 22.46 |
-| `R2_2D_K1` | **`RA64(OTF)`** | u64 | 2.31 | **2.31** | 2.77 | 3.49% | **1.40%** | `GOOD` | **0.29** | **9.45** |
-| `R2_2D_K1` | **`RA32(OTF)`** | u32 | 3.04 | **3.08** | 57.40 | 171.75% | **1.66%** | `GOOD` | **0.77** | 2.82 |
+| `R1_1D_Stream` | `PCG32` | u32 | 3.59 | 3.60 | 19.29 | 50.07% | 0.41% | `EXCELLENT` | 0.90 | 2.85 |
+| `R1_1D_Stream` | `Philox4x32` | u32 | 8.08 | 8.23 | 21.07 | 27.77% | 1.93% | `GOOD` | 2.06 | 1.21 |
+| `R1_1D_Stream` | `Squares64` | u64 | 3.99 | 4.19 | 5.07 | 7.59% | 3.11% | `FAIR` | 0.52 | 5.17 |
+| `R2_2D_K1` | **`RA64(v1.0-rc)`** | u64 | 2.55 | **2.55** | 4.44 | 11.74% | **0.01%** | `EXCELLENT` | **0.32** | **8.41** |
+| `R2_2D_K1` | **`RA32(v1.0-rc)`** | u32 | 2.21 | **2.21** | 2.23 | 0.27% | **0.00%** | `EXCELLENT` | **0.55** | **5.04** |
+| `R2_2D_K1` | `RA32(AVX2x8)` | u32 | 2.81 | 2.81 | 2.96 | 0.80% | 0.01% | `EXCELLENT` | 0.70 | 3.96 |
+| `R2_2D_K1` | `RA64-buf(v0.9 OTF)` | u64 | 2.31 | 2.31 | 2.77 | 3.49% | 1.40% | `GOOD` | 0.29 | 9.45 |
+| `R2_2D_K1` | `RA32-buf(OTF)` | u32 | 3.04 | 3.08 | 57.40 | 171.75% | 1.66% | `GOOD` | 0.77 | 2.82 |
 | `R2_2D_K1` | `xoshiro256++` | u64 | 3.51 | 3.65 | 3.95 | 3.38% | 2.06% | `GOOD` | 0.46 | 6.13 |
+| `R2_2D_K1` | `SplitMix64` | u64 | 1.69 | 1.70 | 2.12 | 5.83% | 4.03% | `FAIR` | 0.21 | 12.59 |
+| `R2_2D_K1` | `PCG32` | u32 | 1.36 | 1.37 | 1.66 | 4.03% | 1.50% | `GOOD` | 0.34 | 7.98 |
 | `R2_2D_K1` | `Philox4x32` | u32 | 10.10 | 10.22 | 63.26 | 58.03% | 3.25% | `FAIR` | 2.56 | 0.98 |
 | `R2_2D_K1` | `Squares64` | u64 | 4.16 | 4.36 | 4.66 | 2.18% | 0.90% | `EXCELLENT` | 0.54 | 5.13 |
-| `R3_2D_K4` | **`RA64(lazy)`** | u64 | 3.01 | **3.17** | 18.10 | 54.04% | 4.19% | `FAIR` | **0.40** | **6.39** |
-| `R3_2D_K4` | **`RA32-N256`** | u32 | 1.56 | **1.56** | 2.04 | 4.07% | **0.04%** | `EXCELLENT` | **0.39** | **7.08** |
+| `R3_2D_K4` | **`RA64(v1.0-rc)`** | u64 | 1.53 | **1.54** | 1.59 | 0.53% | **0.06%** | `EXCELLENT` | **0.19** | **14.51** |
+| `R3_2D_K4` | **`RA32(v1.0-rc)`** | u32 | 1.67 | **1.67** | 1.76 | 0.69% | **0.01%** | `EXCELLENT` | **0.42** | **6.65** |
+| `R3_2D_K4` | **`RA32(AVX2x8)`** | u32 | 1.57 | **1.57** | 1.63 | 0.72% | **0.02%** | `EXCELLENT` | **0.39** | **7.10** |
+| `R3_2D_K4` | `RA64-buf(v0.9 lazy)` | u64 | 3.01 | 3.17 | 18.10 | 54.04% | 4.19% | `FAIR` | 0.40 | 6.39 |
+| `R3_2D_K4` | `RA32-N256(buf)` | u32 | 1.56 | 1.56 | 2.04 | 4.07% | 0.04% | `EXCELLENT` | 0.39 | 7.08 |
 | `R3_2D_K4` | `xoshiro256++` | u64 | 2.15 | 2.15 | 2.29 | 1.19% | 0.03% | `EXCELLENT` | 0.27 | 10.34 |
+| `R3_2D_K4` | `PCG32` | u32 | 1.41 | 1.42 | 18.33 | 120.68% | 3.99% | `FAIR` | 0.35 | 6.38 |
 | `R3_2D_K4` | `Philox4x32` | u32 | 9.77 | 10.15 | 28.36 | 21.93% | 1.78% | `GOOD` | 2.54 | 1.06 |
-| `R4_2D_K255` | `RA64` | u64 | 4.59 | 4.61 | 5.02 | 2.23% | 0.83% | `EXCELLENT` | 0.58 | 4.78 |
-| `R4_2D_K255` | `RA32-N256` | u32 | 4.39 | 4.56 | 6.33 | 12.51% | 7.82% | `POOR` | 1.14 | 2.28 |
+| `R3_2D_K4` | `Squares64` | u64 | 3.43 | 3.76 | 29.88 | 75.55% | 4.80% | `FAIR` | 0.47 | 5.16 |
+| `R4_2D_K255` | **`RA64(v1.0-rc)`** | u64 | 0.69 | **0.69** | 0.73 | 0.80% | **0.09%** | `EXCELLENT` | **0.09** | **32.22** |
+| `R4_2D_K255` | **`RA32(v1.0-rc)`** | u32 | 0.82 | **0.83** | 0.87 | 0.67% | **0.05%** | `EXCELLENT` | **0.21** | **13.49** |
+| `R4_2D_K255` | `RA32(AVX2x8)` | u32 | 0.87 | 0.87 | 0.91 | 0.65% | 0.04% | `EXCELLENT` | 0.22 | 12.84 |
+| `R4_2D_K255` | `RA64-buf(v0.9)` | u64 | 4.59 | 4.61 | 5.02 | 2.23% | 0.83% | `EXCELLENT` | 0.58 | 4.78 |
+| `R4_2D_K255` | `RA32-N256(buf)` | u32 | 4.39 | 4.56 | 6.33 | 12.51% | 7.82% | `POOR` | 1.14 | 2.28 |
 | `R4_2D_K255` | `xoshiro256++` | u64 | 1.00 | 1.01 | 2.45 | 17.74% | 0.52% | `EXCELLENT` | 0.13 | 20.97 |
-| `R5_Batch2KB` | `RA64` | u64 | 4.47 | 4.48 | 26.38 | 55.70% | 0.84% | `EXCELLENT` | 0.56 | 4.54 |
-| `R5_Batch2KB` | `RA32-N256` | u32 | 6.38 | 6.42 | 16.85 | 21.66% | 0.40% | `EXCELLENT` | 1.61 | 1.67 |
+| `R4_2D_K255` | `Philox4x32` | u32 | 8.75 | 8.77 | 27.19 | 25.12% | 0.61% | `EXCELLENT` | 2.19 | 1.22 |
+| `R4_2D_K255` | `Squares64` | u64 | 3.98 | 4.08 | 24.36 | 57.17% | 0.53% | `EXCELLENT` | 0.51 | 5.03 |
+| `R5_Batch2KB` | **`RA64(v1.0-rc)`** | u64 | 2.36 | **2.37** | 2.42 | 0.44% | **0.03%** | `EXCELLENT` | **0.30** | **9.39** |
+| `R5_Batch2KB` | **`RA32(v1.0-rc)`** | u32 | 4.04 | **4.04** | 4.38 | 1.25% | **0.22%** | `EXCELLENT` | **1.01** | **2.75** |
+| `R5_Batch2KB` | **`RA32(AVX2x8)`** | u32 | 0.85 | **0.85** | 1.23 | 6.13% | **0.19%** | `EXCELLENT` | **0.21** | **12.92** |
+| `R5_Batch2KB` | `RA64-buf(v0.9)` | u64 | 4.47 | 4.48 | 26.38 | 55.70% | 0.84% | `EXCELLENT` | 0.56 | 4.54 |
+| `R5_Batch2KB` | `RA32-N256(buf)` | u32 | 6.38 | 6.42 | 16.85 | 21.66% | 0.40% | `EXCELLENT` | 1.61 | 1.67 |
 | `R5_Batch2KB` | **`RA-SFPU(C)`** | u32 | 0.41 | **0.41** | 0.53 | 4.30% | **0.06%** | `EXCELLENT` | **0.10** | **27.13** |
 | `R5_Batch2KB` | `xoshiro256++` | u64 | 2.84 | 2.85 | 3.06 | 1.67% | 0.10% | `EXCELLENT` | 0.36 | 7.77 |
 | `R5_Batch2KB` | `Philox4x32` | u32 | 8.40 | 8.46 | 20.76 | 24.35% | 0.87% | `EXCELLENT` | 2.12 | 1.22 |
 | `R5_Batch2KB` | `Squares64` | u64 | 4.02 | 4.02 | 4.67 | 2.61% | 0.94% | `EXCELLENT` | 0.50 | 5.46 |
 
+### 2.1 Champion-vs-Challenger Extended `K` (`K=8`, `K=1024`, Local i3-1115G4)
+
+| Regime | Generator | Unit | Min | Med | Max | IQRCV% | Rating (IQR) | C/B | GiB/s |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| `2D_K8` | **`RA64(v1.0-rc)`** | u64 | 1.18 | **1.18** | 1.23 | **0.02%** | `EXCELLENT` | **0.15** | **18.83** |
+| `2D_K8` | **`RA32(v1.0-rc)`** | u32 | 1.37 | **1.37** | 1.48 | **0.04%** | `EXCELLENT` | **0.34** | **8.11** |
+| `2D_K8` | **`RA32(AVX2x8)`** | u32 | 1.22 | **1.22** | 1.29 | **0.01%** | `EXCELLENT` | **0.31** | **9.11** |
+| `2D_K1024` | **`RA64(v1.0-rc)`** | u64 | 0.62 | **0.63** | 0.71 | **0.06%** | `EXCELLENT` | **0.08** | **35.53** |
+| `2D_K1024` | **`RA32(v1.0-rc)`** | u32 | 0.79 | **0.79** | 0.84 | **0.04%** | `EXCELLENT` | **0.20** | **14.16** |
+| `2D_K1024` | `RA32(AVX2x8)` | u32 | 0.86 | 0.86 | 0.91 | 0.04% | `EXCELLENT` | 0.21 | 12.95 |
+
 ## 3. Scope Notes
 
-- Standalone C99 headers in `family/` are portable scalar references (`RA32` AVX2 `x8` throughput `~17.8 GiB/s` is measured separately in `experiments/2026-12-22_stage-b-k-pareto/`).
-- In `R5_Batch2KB`, GCC `-O3 -march=native` auto-vectorizes `ra_sfpu_row_step`'s 32-lane loop directly to `22.0–27.1 GiB/s` with zero intrinsics.
-- In `R4_2D_K255`, GCC auto-vectorizes independent `xoshiro256++` trajectories across the outer loop (`0.65–1.01` cyc/u64).
+- Because `RA64(v1.0-rc)` (`32 B`, `0-MUL` core) and `RA32(v1.0-rc)` (`24 B`, `0-MUL` core) have `0` array `M[]` and `0` hot-loop branches, GCC `-O3 -march=native` auto-vectorizes independent `2D` trajectories (`R3_2D_K4`, `2D_K8`, `R4_2D_K255`, `2D_K1024`) identically to `xoshiro256++`, pushing `RA64(v1.0-rc)` to `0.69 cyc/u64` (`32.22 GiB/s`) at `K=255` and `0.63 cyc/u64` (`35.53 GiB/s`) at `K=1024`.
+- In `R5_Batch2KB`, `RA32(AVX2x8)` (`ra32_x8_next_u32`, `0-MUL`) delivers `0.85 cyc/u32` (`12.92 GiB/s`), while GCC auto-vectorizes `ra_sfpu_row_step`'s 32-lane loop directly to `22.0–27.1 GiB/s`.
+- Direct Champion-vs-Challenger comparison against closed-loop `RA64-buf(v0.9.1-rc)` (`legacy/ra64_v3_buffered`) shows `RA64(v1.0-rc)` faster at every regime (`1D`: `2.41` vs `6.34`, `K=1`: `2.55` vs `3.51`, `K=4`: `1.54` vs `3.56`, `K=8`: `1.18` vs `8.44`, `K=255`: `0.69` vs `7.19`, `K=1024`: `0.63` vs `7.43` cyc/u64).

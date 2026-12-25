@@ -1,0 +1,156 @@
+=== BUILD modlin-rs --features ra32 (fresh link against /home/albasith/ra_fullsuite_2026-12-25_axiomatic/c_ffi) ===
+     Removed 32 files, 10.5MiB total
+   Compiling modlin v0.2.1 (/home/albasith/tools/vigna/modlin-rs)
+warning: function `ra64_ffi_init` is never used
+   --> src/prng.rs:908:8
+    |
+908 |     fn ra64_ffi_init(st: *mut core::ffi::c_void, seed: u64);
+    |        ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `ra64_ffi_next_u64` is never used
+   --> src/prng.rs:909:8
+    |
+909 |     fn ra64_ffi_next_u64(st: *mut core::ffi::c_void) -> u64;
+    |        ^^^^^^^^^^^^^^^^^
+
+warning: function `ra_sfpu_ffi_init` is never used
+   --> src/prng.rs:910:8
+    |
+910 |     fn ra_sfpu_ffi_init(st: *mut core::ffi::c_void, seed: u64);
+    |        ^^^^^^^^^^^^^^^^
+
+warning: function `ra_sfpu_ffi_next_u64` is never used
+   --> src/prng.rs:911:8
+    |
+911 |     fn ra_sfpu_ffi_next_u64(st: *mut core::ffi::c_void) -> u64;
+    |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ra_rtl_ffi_init` is never used
+   --> src/prng.rs:912:8
+    |
+912 |     fn ra_rtl_ffi_init(st: *mut core::ffi::c_void, seed: u64);
+    |        ^^^^^^^^^^^^^^^
+
+warning: function `ra_rtl_ffi_next_u64` is never used
+   --> src/prng.rs:913:8
+    |
+913 |     fn ra_rtl_ffi_next_u64(st: *mut core::ffi::c_void) -> u64;
+    |        ^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct
+   --> src/prng.rs:918:1
+    |
+918 | pub struct Prng { st: [u64; 320] }
+    | ^^^^^^^^^^^^^^^
+    |
+note: the lint level is defined here
+   --> src/lib.rs:8:9
+    |
+  8 | #![warn(missing_docs)]
+    |         ^^^^^^^^^^^^
+
+warning: missing documentation for an associated constant
+   --> src/prng.rs:921:5
+    |
+921 |     pub const NAME: &str = "RA32_C6_L2_R9_N256_B256";
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for an associated function
+   --> src/prng.rs:922:5
+    |
+922 |     pub fn try_new(seed: u64) -> Result<Self, SeedError> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+   --> src/prng.rs:928:5
+    |
+928 |     pub fn next_u64(&mut self) -> u64 {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `modlin` (lib) generated 10 warnings
+    Finished `release` profile [optimized] target(s) in 39.47s
+=== RUN modlin-rs ra32 ===
+--- Rank F_p (p=2^61-1, R=500) ---
+Generator: RA32_C6_L2_R9_N256_B256
+Seed: 0x0000000000000001
+Running a modular rank test using 1.907 MiB of RAM: 1 500×500 matrix over the field of size 2305843009213693951
+2026-12-25 11:30:17.630 21ms INFO [ThreadId(1)] modlin - Generating matrix entries...
+2026-12-25 11:30:17.637 28ms INFO [ThreadId(1)] modlin - Completed.
+2026-12-25 11:30:17.640 32ms INFO [ThreadId(1)] modlin - Elapsed: 6ms [250,000 outputs, 38314581.41 outputs/s, 26.10 ns/output]; res/vir/avail/free/total mem 8.86MB/10.65MB/6.35GB/5.30GB/8.33GB
+2026-12-25 11:30:17.641 32ms INFO [ThreadId(1)] modlin - Matrix 1/1: ranking (blocked Gaussian elimination over Fₚ)...
+2026-12-25 11:30:17.710 102ms INFO [ThreadId(1)] modlin - Completed.
+2026-12-25 11:30:17.714 105ms INFO [ThreadId(1)] modlin - Elapsed: 69ms [500 columns, 7184.60 columns/s, 139.19 μs/column]; res/vir/avail/free/total mem 9.45MB/564.62MB/6.35GB/5.30GB/8.33GB
+Matrix 1/1	corank=0	p=1
+--- Linear-Complexity F_p (p=2^61-1, L=10000) ---
+Generator: RA32_C6_L2_R9_N256_B256
+Seed: 0x0000000000000001
+Running a modular linear-complexity test using 3.782 MiB of RAM: 1 sequence of length 10000 over the field of size 2305843009213693951
+2026-12-25 11:30:17.750 30ms INFO [ThreadId(1)] modlin - Sequence 1/1: half-GCD over Fₚ...
+2026-12-25 11:30:17.861 141ms INFO [ThreadId(1)] modlin - Completed.
+2026-12-25 11:30:17.865 144ms INFO [ThreadId(1)] modlin - Elapsed: 110ms [10,000 steps, 90312.15 steps/s, 11.07 μs/step]; res/vir/avail/free/total mem 11.84MB/564.02MB/6.36GB/5.30GB/8.33GB
+Sequence 1/1	linear complexity=5000	p=1
+--- Rank F_2 (p=2, R=1000) ---
+Generator: RA32_C6_L2_R9_N256_B256
+Seed: 0x0000000000000001
+Running a modular rank test using 7.629 MiB of RAM: 1 1000×1000 matrix over the field of size 2
+2026-12-25 11:30:17.896 25ms INFO [ThreadId(1)] modlin - Generating matrix entries...
+2026-12-25 11:30:17.919 48ms INFO [ThreadId(1)] modlin - Completed.
+2026-12-25 11:30:17.922 51ms INFO [ThreadId(1)] modlin - Elapsed: 22ms [1,000,000 outputs, 43838422.10 outputs/s, 22.81 ns/output]; res/vir/avail/free/total mem 14.71MB/16.65MB/6.36GB/5.31GB/8.33GB
+2026-12-25 11:30:17.922 51ms INFO [ThreadId(1)] modlin - Matrix 1/1: ranking (blocked Gaussian elimination over Fₚ)...
+2026-12-25 11:30:18.186 315ms INFO [ThreadId(1)] modlin - Completed.
+2026-12-25 11:30:18.189 318ms INFO [ThreadId(1)] modlin - Elapsed: 263ms [1,000 columns, 3794.46 columns/s, 263.54 μs/column]; res/vir/avail/free/total mem 15.09MB/570.43MB/6.36GB/5.31GB/8.33GB
+Matrix 1/1	corank=2	p=0.13363571474019273
+=== BUILD coll-birth-rs --features ra32 (fresh link against /home/albasith/ra_fullsuite_2026-12-25_axiomatic/c_ffi) ===
+     Removed 32 files, 10.3MiB total
+   Compiling coll-birth v0.3.6 (/home/albasith/tools/vigna/coll-birth-rs)
+    Finished `release` profile [optimized] target(s) in 1m 16s
+=== RUN coll-birth-rs ra32 ===
+--- collision 64x1 m=10M b=2 ---
+Generator: RA32_C6_L2_R9_N256_B256
+Transparent huge pages: [always] madvise never
+Seed: 0x0000000000000000
+Running a 1-dimensional collision test sequentially on the upper 64 bits of the full 64-bit output (40000000 points, 64-bit cells, 10000000 memory locations, 0.076 GiB RAM (+2.15%), tradeoff on 2 top bits over 4 passes)
+u: 64 t: 1 cells: 18446744073709551616 expected collisions: 0.00004336808581518666
+Pass 1/4: gen...[0.638s] sort...[0.055s] count...[0.004s], 9997554 points, 0 collisions, p=0.5; combined: 9997554 points, 0 collisions, p=0.5
+Pass 2/4: gen...[0.612s] sort...[0.054s] count...[0.003s], 10000657 points, 0 collisions, p=0.5; combined: 19998211 points, 0 collisions, p=0.5
+Pass 3/4: gen...[0.616s] sort...[0.071s] count...[0.003s], 9999538 points, 0 collisions, p=0.5; combined: 29997749 points, 0 collisions, p=0.5
+Pass 4/4: gen...[0.586s] sort...[0.082s] count...[0.003s], 10002251 points, 0 collisions, p=0.5; combined: 40000000 points, 0 collisions, p=0.5
+0	p=0.5
+Test completed in 2.73 seconds
+0	p=0.5
+--- birthday-spacings 32x2 m=10M b=2 ---
+Generator: RA32_C6_L2_R9_N256_B256
+Transparent huge pages: [always] madvise never
+Seed: 0x0000000000000000
+Running a 2-dimensional birthday-spacings test sequentially on the upper 32 bits of the full 64-bit output (40000000 points, 64-bit cells, 10000000 memory locations, 0.152 GiB RAM (+2.15%), tradeoff on 2 top bits over 4 value intervals x 4 spacing classes)
+u: 32 t: 2 cells: 18446744073709551616 expected collisions: 867.3617379884035
+Rep 1/1: 4 value intervals x 4 spacing classes
+  Class 1/4, interval 1/4: gen...[1.137s] sort...[0.055s] filter...[0.063s], 10001908 points
+  Class 1/4, interval 2/4: gen...[1.079s] sort...[0.059s] filter...[0.068s], 10000395 points
+  Class 1/4, interval 3/4: gen...[1.111s] sort...[0.121s] filter...[0.088s], 9999808 points
+  Class 1/4, interval 4/4: gen...[1.153s] sort...[0.081s] filter...[0.070s], 9997889 points
+  Class 1/4, spacings: sort...[0.071s] count...[0.003s]
+  Class 1/4 done: [5.159s], 9998388 spacings, 215 collisions, p=0.5317962575589021; combined: 215 collisions, p=0.5317962575589021
+  Class 2/4, interval 1/4: gen...[1.133s] sort...[0.063s] filter...[0.076s], 10001908 points
+  Class 2/4, interval 2/4: gen...[1.166s] sort...[0.058s] filter...[0.060s], 10000395 points
+  Class 2/4, interval 3/4: gen...[0.972s] sort...[0.131s] filter...[0.059s], 9999808 points
+  Class 2/4, interval 4/4: gen...[0.855s] sort...[0.135s] filter...[0.059s], 9997889 points
+  Class 2/4, spacings: sort...[0.062s] count...[0.004s]
+  Class 2/4 done: [4.834s], 9999710 spacings, 206 collisions, p=0.7569392799149671; combined: 421 collisions, p=0.7189222276151104
+  Class 3/4, interval 1/4: gen...[0.920s] sort...[0.047s] filter...[0.080s], 10001908 points
+  Class 3/4, interval 2/4: gen...[1.121s] sort...[0.052s] filter...[0.064s], 10000395 points
+  Class 3/4, interval 3/4: gen...[1.072s] sort...[0.069s] filter...[0.063s], 9999808 points
+  Class 3/4, interval 4/4: gen...[1.014s] sort...[0.060s] filter...[0.060s], 9997889 points
+  Class 3/4, spacings: sort...[0.062s] count...[0.004s]
+  Class 3/4 done: [4.687s], 10003636 spacings, 219 collisions, p=0.45071038704894667; combined: 640 collisions, p=0.6507599462967768
+  Class 4/4, interval 1/4: gen...[0.930s] sort...[0.050s] filter...[0.075s], 10001908 points
+  Class 4/4, interval 2/4: gen...[1.119s] sort...[0.050s] filter...[0.076s], 10000395 points
+  Class 4/4, interval 3/4: gen...[1.010s] sort...[0.078s] filter...[0.061s], 9999808 points
+  Class 4/4, interval 4/4: gen...[1.118s] sort...[0.085s] filter...[0.060s], 9997889 points
+  Class 4/4, spacings: sort...[0.065s] count...[0.003s]
+  Class 4/4 done: [4.780s], 9998266 spacings, 213 collisions, p=0.5855370308114445; combined: 853 collisions, p=0.6794846287586915
+[19.461s] 853	p=0.6794846287586915
+Test completed in 19.46 seconds
+853	p=0.6794846287586915

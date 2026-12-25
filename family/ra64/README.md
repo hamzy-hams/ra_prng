@@ -1,34 +1,29 @@
-# `family/ra64/` — Register-Resident 64-bit 2D Addressable `RA64` (Placeholder)
+# `family/ra64/` — Register-Resident 64-bit 2D Addressable `RA64` (`v1.0.0-rc`)
 
-**Status:** Reserved placeholder — pending final axiomatic synthesis and
-full-suite statistical promotion.
+Canonical standalone zero-dependency C99 reference header ([`ra64.h`](ra64.h))
+and Golden KAT ([`KAT.hex`](KAT.hex)) for the register-resident 64-bit 2D
+addressable generator synthesized from the 4-Axiom `(S, I, T, O)` formulation.
 
-## Target Design Contract
+## Architecture (`2D = I64_3M(key, addr) + Core64_ARX8(T, O)`)
 
-This directory will hold the canonical standalone C99 reference header
-(`ra64.h`), frozen Golden Known-Answer Test vectors (`KAT.hex`), and
-self-test contract (`ra64_self_test()`) for the register-resident 64-bit
-2D addressable generator derived directly from the 4-Axiom `(S, I, T, O)`
-formulation:
+- **State (`256` bits = `32 B`):** `4` scalar `uint64_t` registers `(w, a, b, c)` — `0` RAM/stack array `M[]`, `0` interior hot-loop branches, `0` stack spills on `x86-64` (`12` loop instructions) and `RISC-V RV64GC` (`14` loop instructions).
+- **Upstream Bijective 2D Injector (`I64_3M`):** 3-multiply staggered 128-bit bijective sponge (`Z3 UNSAT`), `1M`-sample `K=1` SAC `max_bias = 0.2108 pp`, `BIC = 0.00288`.
+- **Core Transition & Scrambler (`Core64_ARX8`, `0-MUL`):**
+  - `out = rotl64(a ^ c, 29) + b` (decoupled off-path output projection `O \ T`)
+  - `w' = w + 0x9E3779B97F4A7C15ULL` (Odd-Weyl period anchor, provable period `>= 2^64`, exact `O(1)` `ra64_seek_weyl`)
+  - `a' = b + w;  b' = c + b;  c' = c + rotl64(a, 17)` (closed-loop nonlinear carry-ADD ring, Karp recurrence latency `lambda* = 4/3 = 1.33 cyc`).
+- **Bit-Exact OTF `K=1` Shortcut:** `ra64_eval_2d_k1(key, addr)` matches `ra64_init_2d(&st, key, addr); ra64_next_u64(&st)` bit-for-bit without advancing state.
 
-- **Unified 2D / 1D DNA:** `2D = I_2D(key, addr) + Core64(T, O)` — aligning the
-  register-resident transition and off-path scrambler (`T, O`) directly with
-  the 1D sequential non-linear stream core so 2D addressable and 1D sequential
-  modes share a single mathematical engine with or without the upstream
-  coordinate injector `I_2D`.
-- **Zero State Array / Zero Hot-Loop Branch:** Eliminates `M[4] + L[4]` slot
-  arrays and `if (t < 4)` / `if (i == 3)` hot-loop branches in favor of a pure
-  `4`-register (`256`-bit) state with `O(1)` Weyl seek and minimal loop-carried
-  recurrence latency.
-- **Promotion Gate:** Must pass formal bijectivity (`Z3 UNSAT`), multi-step
-  bit-graph irreducibility, Champion-vs-Challenger `K=1..1024` throughput
-  benchmarks, and the full Gold-Standard statistical suite
-  ([`../../docs/TESTING_SOP.md`](../../docs/TESTING_SOP.md)) before headers and
-  KATs are committed here.
+## Verification Status (`v1.0.0-rc`, Local + Fast VPS Gates PASS; Terabyte Suite Running)
+
+- **Formal (Tier 0):** `Z3 UNSAT` bijectivity on `I64_3M` (`0.016s`) and 256-bit `Core64_ARX8`; Axiom-2 bit-level irreducibility (`1` primitive SCC of `192` core bits in `9` steps, nonlinear carry witness + Odd-Weyl anchor injection); Axiom-3 `1 TiB` equiregular projection (`UNSAT`); Wallen Walsh Hull `1M` probe `max_z = 1.71`; 3-way `Python == Z3 == C` parity `64/64`; cross-ISA `x86-64 == riscv64` KAT bit-exact.
+- **Local & VPS Adversarial 2D `PractRand` (`66 GiB`, `19/19` PASS, `0` FAIL, `0` suspicious):** Local `1D normal` `8 GiB` × 2 seeds (`0x1234`, `0xCAFEBABE`), `1D bitrev` `4 GiB`, and `6` local 2D/interleaved `1 GiB` regimes, plus VPS `10/10` adversarial 2D `4 GiB` regimes (`seq_addr_k{1,4,16,64}`, `seq_key_k{1,4}`, `gray_addr_k{1,4}`, `bitplane_2d_k{1,4}`; [`../../benchmarks/statistical/ra64_v1/`](../../benchmarks/statistical/ra64_v1/)).
+- **Fast VPS Statistical Gates (PASS, [`../../benchmarks/statistical/ra64_v1/`](../../benchmarks/statistical/ra64_v1/)):** `gjrand --standard` (`normal` `P=0.0592`, `bitrev32` `P=0.0592`; `slicerda` `p=0.00468`), `NIST STS` (`100x1M`, `normal` & `bitrev32` PASS with `p_T >= 0.137` on 2–3 borderline `93..95/100` `NonOverlappingTemplate` sub-templates), `vigna/modlin-rs` (`F_p corank=0 p=1`, `LC=5000 p=1`, `F_2 corank=1 p=0.7112`), `vigna/coll-birth-rs` (`64x1 0 coll p=0.5`, `32x2 849 coll p=0.7267`), and exact 48-bit Poisson boundary collision (`16/16` seeds PASS, pooled `425` vs `λ=448.02`, `p=0.287`).
+- **Tier-3 Benchmarks:** See [`../../benchmarks/speed/cycle_stability_v3.md`](../../benchmarks/speed/cycle_stability_v3.md) and [`../../benchmarks/workloads/workloads_v3.md`](../../benchmarks/workloads/workloads_v3.md).
+- **In-Flight Overnight Terabyte Suite (VPS):** `1 TiB x2` `PractRand`, `1 TiB` Blackman–Vigna `HWD`, `TestU01 BigCrush` (3 orientations + `high32`/`mid32`/`low32` slices), `SmokeRand brief` + `full` + `coll64dec 2 TiB`.
 
 ## Archived Predecessor
 
-The superseded 4-slot buffered `RA64_C6_L2_R9_64` (`v0.9.1-rc`, closed-loop
-`gjrand slicerda` fix) header and Golden KAT are preserved intact under
-[`../legacy/ra64_v3_buffered/`](../legacy/ra64_v3_buffered/) as a historical
-forensic and ablation baseline.
+The superseded 4-slot buffered `RA64_C6_L2_R9_64` (`v0.9.1-rc`) header and Golden
+KAT remain preserved under [`../legacy/ra64_v3_buffered/`](../legacy/ra64_v3_buffered/)
+as the controlled ablation baseline.

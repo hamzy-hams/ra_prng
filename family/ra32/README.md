@@ -1,31 +1,30 @@
-# `family/ra32/` — Register-Resident 32-bit 2D Addressable `RA32` (Placeholder)
+# `family/ra32/` — Register-Resident 32-bit 2D Addressable `RA32` (`v1.0.0-rc`)
 
-**Status:** Reserved placeholder — pending final axiomatic synthesis and
-full-suite statistical promotion.
+Canonical standalone zero-dependency C99 reference header ([`ra32.h`](ra32.h))
+and Golden KAT ([`KAT.hex`](KAT.hex)) for the register-resident 32-bit 2D
+addressable generator synthesized from the 4-Axiom `(S, I, T, O)` formulation.
 
-## Target Design Contract
+## Architecture (`2D = I32_PAR4M(key, addr) + Core32_ARX_TURBO(T, O)`)
 
-This directory will hold the canonical standalone C99 reference header
-(`ra32.h`), frozen Golden Known-Answer Test vectors (`KAT.hex`), and
-self-test contract (`ra32_self_test()`) for the register-resident 32-bit
-2D addressable generator derived directly from the 4-Axiom `(S, I, T, O)`
-formulation:
+- **State (`192` bits = `24 B`):** 64-bit Odd-Weyl counter `w` (`(w0, w1)`) + `4` × `uint32_t` nonlinear carry ring `(a, b, c, d)` — `0` RAM/stack array `M[]`, `0` hot-loop branches, `0` stack spills on `x86-64` and `RISC-V RV64GC`.
+- **Upstream Bijective 2D Injector (`I32_PAR4M`):** 2-round parallel 32-bit bijective sponge (`4` multiplies, multiply depth `2`, `Z3 UNSAT`), `1M`-sample `K=1` SAC `max_bias = 0.2598 pp`, `BIC = 0.00244`.
+- **Core Transition & Scrambler (`Core32_ARX_TURBO`, `0-MUL`):**
+  - `u = rotl32(a ^ c, 13) + b;  q = rotl32(u, 17) + d;  out = q ^ (q >> 15)` (decoupled off-path `0-MUL` ARX scrambler)
+  - `w' = w + 0x7F4A7C159E3779B9ULL` (64-bit Odd-Weyl anchor, provable period `>= 2^64`, exact `O(1)` `ra32_seek_weyl`)
+  - `a' = b + w0;  b' = c + rotl32(w1, 13);  c' = d + b;  d' = d + rotl32(a, 7)` (closed-loop nonlinear carry-ADD ring, `0-MUL`, `AVX2 x8` bit-exact helpers `ra32_x8_*` included when `-mavx2` is active).
+- **Bit-Exact OTF `K=1` Shortcut:** `ra32_eval_k1(key, addr)` matches `ra32_init(&st, key, addr); ra32_next_u32(&st)` bit-for-bit.
 
-- **Unified Decomposition:** `2D = I_2D(key, addr) + Core32(T, O)` — separating
-  bijective 2D coordinate mixing (`I_2D`) from a scalar register-resident
-  transition core (`T`) and decoupled off-path output projection (`O \ T`).
-- **Zero State Array / Zero Hot-Loop Branch:** `0` RAM/stack array `M[N]`,
-  `0` `Stage-1 / Stage-2` transition branches, exact `O(1)` Weyl counter seek,
-  and `|S| >= 192–256` bits resident purely in scalar/SIMD/GPU registers.
-- **Promotion Gate:** Must pass formal bijectivity (`Z3 UNSAT`), multi-step
-  bit-graph irreducibility, Champion-vs-Challenger `K=1..1024` throughput
-  benchmarks, and the full Gold-Standard statistical suite
-  ([`../../docs/TESTING_SOP.md`](../../docs/TESTING_SOP.md)) before headers and
-  KATs are committed here.
+## Verification Status (`v1.0.0-rc`, Local + Fast VPS Gates PASS; Terabyte Suite Running)
+
+- **Formal (Tier 0):** `Z3 UNSAT` bijectivity on `I32_PAR4M` (`0.014s`) and 192-bit `Core32_ARX_TURBO`; Axiom-2 bit-level irreducibility (`1` primitive SCC of `128` core bits in `12` steps); Axiom-3 `1 TiB` equiregular projection (`UNSAT`); Wallen Walsh Hull `1M` probe `max_z = 1.86`; Bit-XAG `MC = 282`, `MD = 64`, `XC = 1338`; 3-way parity `64/64`; cross-ISA `x86-64 == riscv64 == AVX2 x8` KAT bit-exact.
+- **Local & VPS Adversarial 2D `PractRand` (`66 GiB`, `19/19` PASS, `0` FAIL, `0` suspicious):** Local `1D normal` `8 GiB` × 2 seeds (`0x1234`, `0xCAFEBABE`), `1D bitrev` `4 GiB`, and `6` local 2D/interleaved `1 GiB` regimes, plus VPS `10/10` adversarial 2D `4 GiB` regimes (`seq_addr_k{1,4,16,64}`, `seq_key_k{1,4}`, `gray_addr_k{1,4}`, `bitplane_2d_k{1,4}`; [`../../benchmarks/statistical/ra32_v1/`](../../benchmarks/statistical/ra32_v1/)).
+- **Fast VPS Statistical Gates (PASS, [`../../benchmarks/statistical/ra32_v1/`](../../benchmarks/statistical/ra32_v1/)):** `gjrand --standard` (`normal` `13/13 P=0.805`, `bitrev32` `12/13 P=0.558`), `NIST STS` (`100x1M`, `0` starred lines across `normal` & `bitrev32`), `vigna/modlin-rs` (`F_p corank=0 p=1`, `LC=5000 p=1`, `F_2 corank=2 p=0.1336`), `vigna/coll-birth-rs` (`64x1 0 coll p=0.5`, `32x2 853 coll p=0.6795`), and exact 48-bit Poisson boundary collision (`16/16` seeds PASS, pooled `426` vs `λ=448.02`, `p=0.309`).
+- **Tier-3 Benchmarks:** See [`../../benchmarks/speed/cycle_stability_v3.md`](../../benchmarks/speed/cycle_stability_v3.md) and [`../../benchmarks/workloads/workloads_v3.md`](../../benchmarks/workloads/workloads_v3.md).
+- **In-Flight Overnight Terabyte Suite (VPS):** `1 TiB x2` `PractRand`, `1 TiB` Blackman–Vigna `HWD`, `TestU01 BigCrush` (3 orientations), `SmokeRand brief` + `full` + `coll64dec 2 TiB`.
 
 ## Archived Predecessor
 
 The superseded block-buffered `RA32_C6_L2_R9` (`M[256]` / `N in {256, 32, 4, 1}`,
-`v0.9.0-rc`) header, Golden KAT, and full-suite evidence are preserved intact
-under [`../legacy/ra32_v3_buffered/`](../legacy/ra32_v3_buffered/) as the
-controlled block-buffered ablation baseline.
+`v0.9.0-rc`) header, Golden KAT, and full-suite evidence remain preserved under
+[`../legacy/ra32_v3_buffered/`](../legacy/ra32_v3_buffered/) as the controlled
+block-buffered ablation baseline.
