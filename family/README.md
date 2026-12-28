@@ -13,11 +13,11 @@ followed by target API/hardware suffix only when specialized).
 
 | Directory | Canonical Name | Output / State | Standalone Header & KAT | Target Hardware Role | Status |
 | --- | --- | --- | --- | --- | --- |
-| [`ra64/`](ra64/README.md) | **`RA64`** | `1×64b` (`32 B`) | [`ra64.h`](ra64/ra64.h) · [`KAT.hex`](ra64/KAT.hex) | **64-bit CPUs & Multi-Core Servers** (scalar, `AVX2` SIMD, OpenMP; `0-MUL` step loop) | Active `v1.0.0-rc` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite PASS) |
-| [`ra32/`](ra32/README.md) | **`RA32`** | `1×32b` (`24 B`) | [`ra32.h`](ra32/ra32.h) · [`KAT.hex`](ra32/KAT.hex) | **32-bit Scalar / Single-Sample CPUs** (`u32` scalar, `AVX2 x8`; `0-MUL` step loop) | Active `v1.0.0-rc` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite PASS) |
-| [`ra4x32/`](ra4x32/README.md) | **`RA4x32`** | `4×32b` (`24 B`) | [`ra4x32.h`](ra4x32/ra4x32.h) · [`KAT.hex`](ra4x32/KAT.hex) · [`backends/`](ra4x32/backends/ra4x32.wgsl) | **Universal GPU, WebGPU (`WGSL`), & CPU-SIMD** (`100% 0-MUL & 0-u64`; bit-exact `CPU == CUDA == WebGPU`) | Active `v1.0.0-rc` (Z3 `UNSAT`, `CPU==CUDA==WGSL` bit-exact; Terabyte Suite running) |
-| [`ra32x32_vec/`](ra32x32_vec/README.md) | **`RA32x32-vec`** | `32×32b` (`12 B/lane`) | [`ra32x32_vec.h`](ra32x32_vec/ra32x32_vec.h) · [`KAT.hex`](ra32x32_vec/KAT.hex) | **Rotate-Free AI Vector Units & GPU Bursts** (`100% 0-MUL & 0-ROT`, 3 vector regs, 12 cyc/32 lanes) | Active `v0.9.0-rc` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite PASS) |
-| [`ra32_rtl/`](ra32_rtl/README.md) | **`RA32-rtl`** | `1×32b/clk` | [`ra32_rtl.h`](ra32_rtl/ra32_rtl.h) · [`KAT.hex`](ra32_rtl/KAT.hex) | **FPGA & ASIC Dedicated Logic** (`100% 0-MUL`, `0-DSP`, `0-BRAM`, 824 LUT4 @ 124 MHz) | Active `v0.9.0-rc` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite + Verilog KAT PASS) |
+| [`ra64/`](ra64/README.md) | **`RA64`** | `1×64b` (`32 B`) | [`ra64.h`](ra64/ra64.h) · [`KAT.hex`](ra64/KAT.hex) | **64-bit CPUs & Multi-Core Servers** (scalar, `AVX2` SIMD, OpenMP; `0-MUL` step loop) | Active `v1.0.0` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite PASS) |
+| [`ra32/`](ra32/README.md) | **`RA32`** | `1×32b` (`24 B`) | [`ra32.h`](ra32/ra32.h) · [`KAT.hex`](ra32/KAT.hex) | **32-bit Scalar / Single-Sample CPUs** (`u32` scalar, `AVX2 x8`; `0-MUL` step loop) | Active `v1.0.0` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite PASS) |
+| [`ra4x32/`](ra4x32/README.md) | **`RA4x32`** | `4×32b` (`24 B`) | [`ra4x32.h`](ra4x32/ra4x32.h) · [`KAT.hex`](ra4x32/KAT.hex) · [`backends/`](ra4x32/backends/ra4x32.wgsl) | **Universal GPU, WebGPU (`WGSL`), & CPU-SIMD** (`100% 0-MUL & 0-u64`; bit-exact `CPU == CUDA == WebGPU`) | Active `v1.0.0` (Z3 `UNSAT`, `CPU==CUDA==WGSL` bit-exact, Full Tier-3 Terabyte Suite PASS) |
+| [`ra32x32_vec/`](ra32x32_vec/README.md) | **`RA32x32-vec`** | `32×32b` (`12 B/lane`) | [`ra32x32_vec.h`](ra32x32_vec/ra32x32_vec.h) · [`KAT.hex`](ra32x32_vec/KAT.hex) | **Rotate-Free AI Vector Units & GPU Bursts** (`100% 0-MUL & 0-ROT`, 3 vector regs, 12 cyc/32 lanes) | Active `v1.0.0` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite PASS) |
+| [`ra32_rtl/`](ra32_rtl/README.md) | **`RA32-rtl`** | `1×32b/clk` | [`ra32_rtl.h`](ra32_rtl/ra32_rtl.h) · [`KAT.hex`](ra32_rtl/KAT.hex) | **FPGA & ASIC Dedicated Logic** (`100% 0-MUL`, `0-DSP`, `0-BRAM`, 824 LUT4 @ 124 MHz) | Active `v1.0.0` (Z3 `UNSAT`, Full Tier-3 Terabyte Suite + Verilog KAT PASS) |
 
 ## Family Taxonomy & Repository Layout Rules
 

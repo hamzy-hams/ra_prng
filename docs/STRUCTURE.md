@@ -26,16 +26,17 @@ tests, manuscripts, and the `ra_core v2` validation and benchmark archive.
 ├── tests/                                ra_prng2 Python unit tests & C/Python equivalence tests
 ├── tools/battery/                        shared avalanche and PractRand test-gate helpers
 ├── family/                               parameterized family standalone C99 headers & Golden KATs
-│   ├── ra32/                             RA32 v1.0.0-rc register-resident 32-bit 2D (ra32.h, KAT.hex, README.md)
-│   ├── ra64/                             RA64 v1.0.0-rc register-resident 64-bit 2D (ra64.h, KAT.hex, README.md)
-│   ├── ra_sfpu/                          RA_SFPU_v2_12c (ra_sfpu.h, KAT.hex, README.md)
-│   ├── ra_rtl/                           RA_RTL_SPN64_N1 (ra_rtl.h, KAT.hex, README.md)
+│   ├── ra64/                             RA64 v1.0.0 register-resident 64-bit 2D (ra64.h, KAT.hex, README.md)
+│   ├── ra32/                             RA32 v1.0.0 register-resident 32-bit 2D (ra32.h, KAT.hex, README.md)
+│   ├── ra4x32/                           RA4x32 v1.0.0 portable 4x32b 0-MUL/0-u64 2D (ra4x32.h, KAT.hex, backends/)
+│   ├── ra32x32_vec/                      RA32x32-vec v1.0.0 32-lane 0-MUL/0-ROT 2D (ra32x32_vec.h, KAT.hex, README.md)
+│   ├── ra32_rtl/                         RA32-rtl v1.0.0 0-DSP/0-BRAM FPGA/ASIC 2D (ra32_rtl.h, KAT.hex, README.md)
 │   ├── legacy/                           archived generations (ra_prng2, ra_prng3, ra_core_v2, ra32_v3_buffered, ra64_v3_buffered)
 │   └── test_family_kat.c                 4,096-word cross-reference parity & KAT verification harness
 ├── benchmarks/
 │   ├── SUMMARY.md                        unified cross-family benchmark hub
 │   ├── statistical/                      PractRand, TestU01 BigCrush, NIST STS, gjrand, modlin, coll-birth
-│   │   ├── ra32_v1/, ra64_v1/            register-resident v1.0.0-rc RA32 & RA64 statistical archives
+│   │   ├── ra32_v1/, ra64_v1/            register-resident v1.0.0 RA32 & RA64 statistical archives
 │   │   ├── ra32/, ra64/, ra_sfpu/, ra_rtl/   v3 buffered-baseline, SFPU, and RTL statistical archives
 │   │   └── legacy/                       consolidated ra_prng2, ra_prng3, and ra_core v2 archives
 │   ├── speed/                            cross-machine LFENCE+RDTSCP CV% cycle-stability tables

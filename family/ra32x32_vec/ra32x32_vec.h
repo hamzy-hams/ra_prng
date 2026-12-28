@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA32x32-vec (v0.9.0-rc) — 32-Lane Rotate-Free & Multiply-Free Vector 2D PRNG
+ * RA32x32-vec (v1.0.0) — 32-Lane Rotate-Free & Multiply-Free Vector 2D PRNG
  * 0-multiply, 0-rotate 32-lane vector generator (3 vector registers, 12 cycles/32-word row on AI VPUs; also GPU/SIMD bursts).
  * Bit-identical across C99, AVX2, CUDA GPUs, and Tenstorrent AI VPU generations (Wormhole, Blackhole, Quasar).
  */
@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-#define RA32X32_VEC_VERSION_STR "0.9.0-rc"
+#define RA32X32_VEC_VERSION_STR "1.0.0"
 #define RA32X32_VEC_LANES 32u
 
 typedef struct {

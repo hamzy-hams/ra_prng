@@ -1,4 +1,4 @@
-# RA32x32-vec (v0.9.0-rc, 32-lane 0-MUL 0-ROT vector core) Golden KAT
+# RA32x32-vec (v1.0.0, 32-lane 0-MUL 0-ROT vector core) Golden KAT
 # seed64=0x0
 19b28b63
 5291cddf

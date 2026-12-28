@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA4x32 (v1.0.0-rc) — Portable 4x32-bit 2D Random-Access PRNG
+ * RA4x32 (v1.0.0) — Portable 4x32-bit 2D Random-Access PRNG
  * Standalone Zero-Dependency C99 Reference Header.
  *
  * Target: Universal Cross-Platform GPU (CUDA/ROCm), WebGPU (WGSL), & CPU SIMD (100% 0-MUL, 0-u64).
@@ -17,7 +17,7 @@
 extern "C" {
 #endif
 
-#define RA4X32_VERSION_STR "1.0.0-rc"
+#define RA4X32_VERSION_STR "1.0.0"
 #define RA4X32_WEYL_S0     0x9E3779B9u
 #define RA4X32_WEYL_S1     0x7F4A7C15u
 

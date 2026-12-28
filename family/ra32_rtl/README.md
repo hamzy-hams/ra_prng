@@ -1,6 +1,6 @@
 # RA32-rtl (`RA32-rtl`)
 
-- **Version:** `0.9.0-rc` (pre-release on `exp/v3-fundamental`)
+- **Version:** `1.0.0`
 - **Morphology:** `0-DSP`, `0-BRAM` FPGA/ASIC XAG core (`144` AND gates, `MD=2`, `210–213` LUT4 on ECP5; `1235.1 MiB/s` C reference harness)
 - **Standalone C99 Header:** [`ra32_rtl.h`](ra32_rtl.h) (`ra32_rtl_t`, `ra32_rtl_init`, `ra32_rtl_init_seed64`, `ra32_rtl_next_u32`/`u64`, `ra32_rtl_self_test()`)
 - **Golden KAT Vectors:** [`KAT.hex`](KAT.hex) (64 x `u32` for `seed64 = 0` and `0x1234`, parity-checked against Verilog simulation `kat_ra32_rtl_spn_n1.hex`)

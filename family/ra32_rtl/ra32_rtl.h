@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA32-rtl (v0.9.0-rc) — Zero-DSP, Zero-BRAM FPGA/ASIC 2D Random-Access PRNG
+ * RA32-rtl (v1.0.0) — Zero-DSP, Zero-BRAM FPGA/ASIC 2D Random-Access PRNG
  * 0-DSP, 0-BRAM FPGA/ASIC core: 5-round SPN coordinate initializer + 64-bit odd-Weyl + 31-AND datapath.
  */
 
@@ -13,7 +13,7 @@
 extern "C" {
 #endif
 
-#define RA32_RTL_VERSION_STR "0.9.0-rc"
+#define RA32_RTL_VERSION_STR "1.0.0"
 
 static inline uint32_t ra32_rtl_rot32(uint32_t n, uint32_t s) {
     uint32_t r = s & 31u;

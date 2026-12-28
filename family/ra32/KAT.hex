@@ -1,4 +1,4 @@
-# RA32 (I32_PAR4M + Core32_ARX_TURBO v1.0.0-rc) Golden KAT — 64 x u32 per seed64
+# RA32 (v1.0.0, register-resident 32-bit 2D core) Golden KAT — 64 x u32 per seed64
 # seed64=0x0
 14c0699e
 6e0ceb7d

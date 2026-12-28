@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// RA4x32 (v1.0.0-rc) — Bit-Exact WebGPU WGSL Execution Backend
+// RA4x32 (v1.0.0) — Bit-Exact WebGPU WGSL Execution Backend
 // Pure 32-bit portable shader: 0-u64 (no SHADER_INT64), 0-MUL, 24 B state -> vec4<u32>/step.
-// Reproduces family/ra_simt/KAT.hex bit-for-bit.
+// Reproduces family/ra4x32/KAT.hex bit-for-bit.
 
 struct Ra4x32State {
     w0: u32,

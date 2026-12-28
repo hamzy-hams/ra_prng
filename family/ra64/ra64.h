@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA64 (v1.0.0-rc) — Register-Resident 64-bit 2D Addressable PRNG
+ * RA64 (v1.0.0) — Register-Resident 64-bit 2D Addressable PRNG
  * Two-Stage Register-Resident Architecture: seed_2d(key, addr) + 0-MUL next()
  *
  * Properties:
@@ -21,7 +21,7 @@
 extern "C" {
 #endif
 
-#define RA64_VERSION_STRING "1.0.0-rc"
+#define RA64_VERSION_STRING "1.0.0"
 #define RA64_WEYL_STEP      UINT64_C(0x9E3779B97F4A7C15)
 
 typedef struct {
@@ -35,7 +35,7 @@ static inline uint64_t ra64_rotl64(uint64_t x, int r) {
     return (x << r) | (x >> (64 - r));
 }
 
-/* Bijective 128-bit 2D coordinate injector I64_3M: (key, addr) -> (u, v) */
+/* Bijective 128-bit 2D coordinate injector: (key, addr) -> (u, v) */
 static inline void ra64_inject_2d_uv(uint64_t key, uint64_t addr,
                                      uint64_t *u_out, uint64_t *v_out) {
     uint64_t u = key + UINT64_C(0x9E3779B97F4A7C15);

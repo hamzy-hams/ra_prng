@@ -1,7 +1,7 @@
 # Cross-Machine `LFENCE+RDTSCP` Cycle-Timing Stability (`v3` Family, `2026-12-24..25`)
 
 > **Benchmark Reading Guide & Compiler Profile Notes**
-> - **Word-width normalization:** `RA64`, `xoshiro256++`, `xoshiro256**`, `sfc64`, `wyrand`, `SplitMix64`, and `Squares64` report **`cyc/u64`** (`8 B`/word), whereas `RA32`, `PCG32`, `Philox4x32`, `RA32x32-vec`, and `RA32-rtl` report **`cyc/u32`** (`4 B`/word). Always compare equal widths or normalize via **`C/B` (cycles/byte)** and **`GiB/s`**. On 64-bit CPUs, `ra64_next_u32()` delivers `~1.20 cyc/u32` (`0.30 C/B`), while `RA32(v1.0-rc)` (`24 B`, `0-MUL`) targets native 32-bit domains (`WGSL`/shaders without `u64`, AVX2 `epi32`, 32-bit MCUs, and short-`K` 2D OTF).
+> - **Word-width normalization:** `RA64`, `xoshiro256++`, `xoshiro256**`, `sfc64`, `wyrand`, `SplitMix64`, and `Squares64` report **`cyc/u64`** (`8 B`/word), whereas `RA32`, `PCG32`, `Philox4x32`, `RA32x32-vec`, and `RA32-rtl` report **`cyc/u32`** (`4 B`/word). Always compare equal widths or normalize via **`C/B` (cycles/byte)** and **`GiB/s`**. On 64-bit CPUs, `ra64_next_u32()` delivers `~1.20 cyc/u32` (`0.30 C/B`), while `RA32(v1.0)` (`24 B`, `0-MUL`) targets native 32-bit domains (`WGSL`/shaders without `u64`, AVX2 `epi32`, 32-bit MCUs, and short-`K` 2D OTF).
 > - **`-O3` auto-vectorization/unroll artifact vs strict scalar:** Under `-O3 -march=native` (Sections 1–2.1), GCC auto-vectorizes or unrolls single-counter generators such as `SplitMix64` (`0.99 cyc/u64` here; `1.60 cyc/u64` with `INVALID` CV in isolated 1D runs), hiding its true single-stream scalar cost (**`3.46 cyc/u64`**). Always consult **Section 2.2 (`STRICT` scalar: `-fno-tree-vectorize -fno-unroll-loops`)** for apples-to-apples 1D scalar comparisons.
 > - **State width & statistical constraints:** Raw cycles must be read alongside state capacity. 64-bit-state generators (`wyrand`, `SplitMix64`) have zero hidden state bits (multi-stream birthday collision ceiling at $\sim 2^{32}$ draws; `SplitMix64` fails `SmokeRand coll64`), and `xoshiro256++/**` have $\mathbb{F}_2$-linear state transitions.
 
@@ -52,12 +52,12 @@ Raw log: [`raw_cycles_vps.txt`](../../experiments/2026-12-24_family-workloads-an
 
 Raw logs:
 - Archived baselines & buffered `v0.9`: [`raw_cycles_local.txt`](../../experiments/2026-12-24_family-workloads-and-cycles/raw_cycles_local.txt) (desktop `load ~2.5` causes high `RawCV%` outliers; `Med` and `IQRCV%` agree closely with VPS).
-- Active register-resident `RA64(v1.0-rc)` & `RA32(v1.0-rc)`: [`raw_output.txt`](../../experiments/2026-12-25_axiomatic-2d-ra32-ra64/raw_output.txt) (measured on the same host with identical `6` warmup + `64` timed `LFENCE+RDTSCP` epochs; archived baselines were not re-measured).
+- Active register-resident `RA64(v1.0)` & `RA32(v1.0)`: [`raw_output.txt`](../../experiments/2026-12-25_axiomatic-2d-ra32-ra64/raw_output.txt) (measured on the same host with identical `6` warmup + `64` timed `LFENCE+RDTSCP` epochs; archived baselines were not re-measured).
 
 | Regime | Generator | Unit | Min | Med | Max | RawCV% | IQRCV% | Rating (IQR) | C/B | GiB/s |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| `R1_1D_Stream` | **`RA64(v1.0-rc)`** | u64 | 2.40 | **2.41** | 2.45 | 0.43% | **0.02%** | `EXCELLENT` | **0.30** | **9.26** |
-| `R1_1D_Stream` | **`RA32(v1.0-rc)`** | u32 | 4.21 | **4.22** | 4.58 | 1.08% | **0.00%** | `EXCELLENT` | **1.05** | **2.64** |
+| `R1_1D_Stream` | **`RA64(v1.0)`** | u64 | 2.40 | **2.41** | 2.45 | 0.43% | **0.02%** | `EXCELLENT` | **0.30** | **9.26** |
+| `R1_1D_Stream` | **`RA32(v1.0)`** | u32 | 4.21 | **4.22** | 4.58 | 1.08% | **0.00%** | `EXCELLENT` | **1.05** | **2.64** |
 | `R1_1D_Stream` | `RA64-buf(v0.9)` | u64 | 5.75 | 5.79 | 15.33 | 20.14% | 1.84% | `GOOD` | 0.72 | 3.60 |
 | `R1_1D_Stream` | `RA32-N256(buf)` | u32 | 9.54 | 9.81 | 21.86 | 23.30% | 0.67% | `EXCELLENT` | 2.45 | 1.06 |
 | `R1_1D_Stream` | `RA32x32-vec(C)` | u32 | 2.48 | 2.48 | 11.10 | 40.74% | 0.34% | `EXCELLENT` | 0.62 | 4.22 |
@@ -67,8 +67,8 @@ Raw logs:
 | `R1_1D_Stream` | `PCG32` | u32 | 3.59 | 3.60 | 19.29 | 50.07% | 0.41% | `EXCELLENT` | 0.90 | 2.85 |
 | `R1_1D_Stream` | `Philox4x32` | u32 | 8.08 | 8.23 | 21.07 | 27.77% | 1.93% | `GOOD` | 2.06 | 1.21 |
 | `R1_1D_Stream` | `Squares64` | u64 | 3.99 | 4.19 | 5.07 | 7.59% | 3.11% | `FAIR` | 0.52 | 5.17 |
-| `R2_2D_K1` | **`RA64(v1.0-rc)`** | u64 | 2.55 | **2.55** | 4.44 | 11.74% | **0.01%** | `EXCELLENT` | **0.32** | **8.41** |
-| `R2_2D_K1` | **`RA32(v1.0-rc)`** | u32 | 2.21 | **2.21** | 2.23 | 0.27% | **0.00%** | `EXCELLENT` | **0.55** | **5.04** |
+| `R2_2D_K1` | **`RA64(v1.0)`** | u64 | 2.55 | **2.55** | 4.44 | 11.74% | **0.01%** | `EXCELLENT` | **0.32** | **8.41** |
+| `R2_2D_K1` | **`RA32(v1.0)`** | u32 | 2.21 | **2.21** | 2.23 | 0.27% | **0.00%** | `EXCELLENT` | **0.55** | **5.04** |
 | `R2_2D_K1` | `RA32(AVX2x8)` | u32 | 2.81 | 2.81 | 2.96 | 0.80% | 0.01% | `EXCELLENT` | 0.70 | 3.96 |
 | `R2_2D_K1` | `RA64-buf(v0.9 OTF)` | u64 | 2.31 | 2.31 | 2.77 | 3.49% | 1.40% | `GOOD` | 0.29 | 9.45 |
 | `R2_2D_K1` | `RA32-buf(OTF)` | u32 | 3.04 | 3.08 | 57.40 | 171.75% | 1.66% | `GOOD` | 0.77 | 2.82 |
@@ -77,8 +77,8 @@ Raw logs:
 | `R2_2D_K1` | `PCG32` | u32 | 1.36 | 1.37 | 1.66 | 4.03% | 1.50% | `GOOD` | 0.34 | 7.98 |
 | `R2_2D_K1` | `Philox4x32` | u32 | 10.10 | 10.22 | 63.26 | 58.03% | 3.25% | `FAIR` | 2.56 | 0.98 |
 | `R2_2D_K1` | `Squares64` | u64 | 4.16 | 4.36 | 4.66 | 2.18% | 0.90% | `EXCELLENT` | 0.54 | 5.13 |
-| `R3_2D_K4` | **`RA64(v1.0-rc)`** | u64 | 1.53 | **1.54** | 1.59 | 0.53% | **0.06%** | `EXCELLENT` | **0.19** | **14.51** |
-| `R3_2D_K4` | **`RA32(v1.0-rc)`** | u32 | 1.67 | **1.67** | 1.76 | 0.69% | **0.01%** | `EXCELLENT` | **0.42** | **6.65** |
+| `R3_2D_K4` | **`RA64(v1.0)`** | u64 | 1.53 | **1.54** | 1.59 | 0.53% | **0.06%** | `EXCELLENT` | **0.19** | **14.51** |
+| `R3_2D_K4` | **`RA32(v1.0)`** | u32 | 1.67 | **1.67** | 1.76 | 0.69% | **0.01%** | `EXCELLENT` | **0.42** | **6.65** |
 | `R3_2D_K4` | **`RA32(AVX2x8)`** | u32 | 1.57 | **1.57** | 1.63 | 0.72% | **0.02%** | `EXCELLENT` | **0.39** | **7.10** |
 | `R3_2D_K4` | `RA64-buf(v0.9 lazy)` | u64 | 3.01 | 3.17 | 18.10 | 54.04% | 4.19% | `FAIR` | 0.40 | 6.39 |
 | `R3_2D_K4` | `RA32-N256(buf)` | u32 | 1.56 | 1.56 | 2.04 | 4.07% | 0.04% | `EXCELLENT` | 0.39 | 7.08 |
@@ -86,16 +86,16 @@ Raw logs:
 | `R3_2D_K4` | `PCG32` | u32 | 1.41 | 1.42 | 18.33 | 120.68% | 3.99% | `FAIR` | 0.35 | 6.38 |
 | `R3_2D_K4` | `Philox4x32` | u32 | 9.77 | 10.15 | 28.36 | 21.93% | 1.78% | `GOOD` | 2.54 | 1.06 |
 | `R3_2D_K4` | `Squares64` | u64 | 3.43 | 3.76 | 29.88 | 75.55% | 4.80% | `FAIR` | 0.47 | 5.16 |
-| `R4_2D_K255` | **`RA64(v1.0-rc)`** | u64 | 0.69 | **0.69** | 0.73 | 0.80% | **0.09%** | `EXCELLENT` | **0.09** | **32.22** |
-| `R4_2D_K255` | **`RA32(v1.0-rc)`** | u32 | 0.82 | **0.83** | 0.87 | 0.67% | **0.05%** | `EXCELLENT` | **0.21** | **13.49** |
+| `R4_2D_K255` | **`RA64(v1.0)`** | u64 | 0.69 | **0.69** | 0.73 | 0.80% | **0.09%** | `EXCELLENT` | **0.09** | **32.22** |
+| `R4_2D_K255` | **`RA32(v1.0)`** | u32 | 0.82 | **0.83** | 0.87 | 0.67% | **0.05%** | `EXCELLENT` | **0.21** | **13.49** |
 | `R4_2D_K255` | `RA32(AVX2x8)` | u32 | 0.87 | 0.87 | 0.91 | 0.65% | 0.04% | `EXCELLENT` | 0.22 | 12.84 |
 | `R4_2D_K255` | `RA64-buf(v0.9)` | u64 | 4.59 | 4.61 | 5.02 | 2.23% | 0.83% | `EXCELLENT` | 0.58 | 4.78 |
 | `R4_2D_K255` | `RA32-N256(buf)` | u32 | 4.39 | 4.56 | 6.33 | 12.51% | 7.82% | `POOR` | 1.14 | 2.28 |
 | `R4_2D_K255` | `xoshiro256++` | u64 | 1.00 | 1.01 | 2.45 | 17.74% | 0.52% | `EXCELLENT` | 0.13 | 20.97 |
 | `R4_2D_K255` | `Philox4x32` | u32 | 8.75 | 8.77 | 27.19 | 25.12% | 0.61% | `EXCELLENT` | 2.19 | 1.22 |
 | `R4_2D_K255` | `Squares64` | u64 | 3.98 | 4.08 | 24.36 | 57.17% | 0.53% | `EXCELLENT` | 0.51 | 5.03 |
-| `R5_Batch2KB` | **`RA64(v1.0-rc)`** | u64 | 2.36 | **2.37** | 2.42 | 0.44% | **0.03%** | `EXCELLENT` | **0.30** | **9.39** |
-| `R5_Batch2KB` | **`RA32(v1.0-rc)`** | u32 | 4.04 | **4.04** | 4.38 | 1.25% | **0.22%** | `EXCELLENT` | **1.01** | **2.75** |
+| `R5_Batch2KB` | **`RA64(v1.0)`** | u64 | 2.36 | **2.37** | 2.42 | 0.44% | **0.03%** | `EXCELLENT` | **0.30** | **9.39** |
+| `R5_Batch2KB` | **`RA32(v1.0)`** | u32 | 4.04 | **4.04** | 4.38 | 1.25% | **0.22%** | `EXCELLENT` | **1.01** | **2.75** |
 | `R5_Batch2KB` | **`RA32(AVX2x8)`** | u32 | 0.85 | **0.85** | 1.23 | 6.13% | **0.19%** | `EXCELLENT` | **0.21** | **12.92** |
 | `R5_Batch2KB` | `RA64-buf(v0.9)` | u64 | 4.47 | 4.48 | 26.38 | 55.70% | 0.84% | `EXCELLENT` | 0.56 | 4.54 |
 | `R5_Batch2KB` | `RA32-N256(buf)` | u32 | 6.38 | 6.42 | 16.85 | 21.66% | 0.40% | `EXCELLENT` | 1.61 | 1.67 |
@@ -108,11 +108,11 @@ Raw logs:
 
 | Regime | Generator | Unit | Min | Med | Max | IQRCV% | Rating (IQR) | C/B | GiB/s |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| `2D_K8` | **`RA64(v1.0-rc)`** | u64 | 1.18 | **1.18** | 1.23 | **0.02%** | `EXCELLENT` | **0.15** | **18.83** |
-| `2D_K8` | **`RA32(v1.0-rc)`** | u32 | 1.37 | **1.37** | 1.48 | **0.04%** | `EXCELLENT` | **0.34** | **8.11** |
+| `2D_K8` | **`RA64(v1.0)`** | u64 | 1.18 | **1.18** | 1.23 | **0.02%** | `EXCELLENT` | **0.15** | **18.83** |
+| `2D_K8` | **`RA32(v1.0)`** | u32 | 1.37 | **1.37** | 1.48 | **0.04%** | `EXCELLENT` | **0.34** | **8.11** |
 | `2D_K8` | **`RA32(AVX2x8)`** | u32 | 1.22 | **1.22** | 1.29 | **0.01%** | `EXCELLENT` | **0.31** | **9.11** |
-| `2D_K1024` | **`RA64(v1.0-rc)`** | u64 | 0.62 | **0.63** | 0.71 | **0.06%** | `EXCELLENT` | **0.08** | **35.53** |
-| `2D_K1024` | **`RA32(v1.0-rc)`** | u32 | 0.79 | **0.79** | 0.84 | **0.04%** | `EXCELLENT` | **0.20** | **14.16** |
+| `2D_K1024` | **`RA64(v1.0)`** | u64 | 0.62 | **0.63** | 0.71 | **0.06%** | `EXCELLENT` | **0.08** | **35.53** |
+| `2D_K1024` | **`RA32(v1.0)`** | u32 | 0.79 | **0.79** | 0.84 | **0.04%** | `EXCELLENT` | **0.20** | **14.16** |
 | `2D_K1024` | `RA32(AVX2x8)` | u32 | 0.86 | 0.86 | 0.91 | 0.04% | `EXCELLENT` | 0.21 | 12.95 |
 
 ### 2.2 Strict Single-Instruction-Stream 1D Scalar Reference (`-O3 -march=native -fno-tree-vectorize -fno-unroll-loops`, Local i3-1115G4)
@@ -122,13 +122,13 @@ Measured on the same pinned Tiger Lake core (`taskset -c 1`, 64 `LFENCE+RDTSCP` 
 | Generator | Unit | State | Core ISA Primitive | Med (`cyc/unit`) | C/B | GiB/s | Context & Structural Notes |
 | --- | :---: | ---: | --- | ---: | ---: | ---: | --- |
 | `wyrand` | u64 | `8 B` (`64b`) | `1x 128-bit mulx` | `2.10` | `0.26` | `10.38` | Fastest 1D scalar via `u64 x u64 -> u128`; **64-bit state ceiling** ($\sim 2^{32}$ multi-stream birthday limit; 1D-only) |
-| **`RA64(v1.0-rc)`** | **u64** | **`32 B` (`256b`)** | **`0-MUL` ARX** | **`2.41`** | **`0.30`** | **`9.25`** | **Fastest 256-bit-state & fastest `0-MUL` PRNG**; non-linear core + native 2D `(key, addr)` + $O(1)$ Weyl seek |
+| **`RA64(v1.0)`** | **u64** | **`32 B` (`256b`)** | **`0-MUL` ARX** | **`2.41`** | **`0.30`** | **`9.25`** | **Fastest 256-bit-state & fastest `0-MUL` PRNG**; non-linear core + native 2D `(key, addr)` + $O(1)$ Weyl seek |
 | `sfc64` | u64 | `32 B` (`256b`) | `0-MUL` ARX | `2.60` | `0.33` | `8.45` | 1D-only chaotic generator (no 2D addressing or seek) |
 | `xoshiro256++` | u64 | `32 B` (`256b`) | `0-MUL` $\mathbb{F}_2$-linear | `3.04` | `0.38` | `7.34` | $\mathbb{F}_2$-linear core; 1D-only |
 | `xoshiro256**` | u64 | `32 B` (`256b`) | `2x imul64` | `3.17` | `0.40` | `7.01` | $\mathbb{F}_2$-linear core; 1D-only |
 | `SplitMix64` | u64 | `8 B` (`64b`) | `2x imul64` | `3.46` | `0.43` | `6.42` | True scalar cost (vs `0.99–1.60c` `-O3` auto-vec illusion); 64-bit bijective state fails `SmokeRand coll64` |
 | `PCG32` *(from §2)* | u32 | `16 B` (`64b+inc`) | `1x imul64` | `3.60` | `0.90` | `2.85` | 64-bit LCG state; producing `u64` via 2x calls takes `8.57 cyc/u64` `STRICT` |
-| **`RA32(v1.0-rc)`** *(from §2)* | **u32** | **`24 B` (`192b`)** | **`0-MUL` 32b ARX** | **`4.22`** | **`1.05`** | **`2.64`** | Native 32-bit specialist (`2D K=1` `2.21c`, `AVX2x8 Batch2KB` `0.85c` = `12.92 GiB/s`, `WGSL`/shaders, 32-bit MCUs) |
+| **`RA32(v1.0)`** *(from §2)* | **u32** | **`24 B` (`192b`)** | **`0-MUL` 32b ARX** | **`4.22`** | **`1.05`** | **`2.64`** | Native 32-bit specialist (`2D K=1` `2.21c`, `AVX2x8 Batch2KB` `0.85c` = `12.92 GiB/s`, `WGSL`/shaders, 32-bit MCUs) |
 
 ## 3. Multi-Core CPU Parallel Scaling & SMT Contention (OpenMP `1T` / `2T_phys` / `4T_smt`, Local `i3-1115G4` `2C/4T`)
 
@@ -138,11 +138,11 @@ Measured on `Intel Core i3-1115G4` (`2` physical cores, `4` hardware threads; SM
 
 | Generator | Unit | `M1_STRICT_1D` (Scalar SMT) | `M2_O3_2D_K256` (In-Register 2D) | `M2b_O3_2D_K1` (Stateless OTF) | `M3_O3_DRAM_Write` (`64 MiB` > L3) |
 | :--- | :---: | ---: | ---: | ---: | ---: |
-| **`RA64(v1.0-rc)`** (`32 B`, `0-MUL`) | u64 | 9.47 / 14.38* / **21.49** (`2.27x`) | 32.25 / 64.41 / **77.58** (`2.41x`) | 8.23 / 15.91 / **15.11*** (`1.84x`) | 9.49 / 12.29 / **10.00** (`1.05x`) |
+| **`RA64(v1.0)`** (`32 B`, `0-MUL`) | u64 | 9.47 / 14.38* / **21.49** (`2.27x`) | 32.25 / 64.41 / **77.58** (`2.41x`) | 8.23 / 15.91 / **15.11*** (`1.84x`) | 9.49 / 12.29 / **10.00** (`1.05x`) |
 | `xoshiro256++` (`32 B`, $\mathbb{F}_2$-lin) | u64 | 7.13 / 14.66 / **17.60** (`2.47x`) | 27.00 / 54.44 / **66.51** (`2.46x`) | 4.89 / 11.86 / **11.48** (`2.35x`) | 7.10 / 12.40 / **9.96** (`1.40x`) |
 | `wyrand` (`8 B`, 64-bit state, `mulx`) | u64 | 9.06 / 18.31 / **22.02** (`2.43x`) | 4.37* / 17.75 / **21.86** (`5.00x`) | — | 8.02 / 12.30 / **10.03** (`1.25x`) |
 | `Squares64` (`16 B`, 5x `imul64`) | u64 | 4.02 / 9.22 / **9.61** (`2.39x`) | 4.21 / 11.09 / **12.18** (`2.90x`) | 3.44 / 9.79 / **11.16** (`3.25x`) | 4.23 / 10.99 / **10.72** (`2.54x`) |
-| **`RA32(v1.0-rc)`** (`24 B`, `0-MUL`) | u32 | 2.61 / 5.28 / **5.66** (`2.17x`) | 16.46 / 33.80 / **37.51** (`2.28x`) | 4.85 / 11.52 / **12.62** (`2.60x`) | 2.50 / 5.09 / **5.37** (`2.15x`) |
+| **`RA32(v1.0)`** (`24 B`, `0-MUL`) | u32 | 2.61 / 5.28 / **5.66** (`2.17x`) | 16.46 / 33.80 / **37.51** (`2.28x`) | 4.85 / 11.52 / **12.62** (`2.60x`) | 2.50 / 5.09 / **5.37** (`2.15x`) |
 | **`RA32(AVX2x8)`** (`0-MUL` 8-lane) | u32 | — | 12.16 / 25.65 / **26.39** (`2.17x`) | 3.89 / 8.05 / **9.61** (`2.47x`) | 8.60 / 12.07 / **14.70** (`1.71x`) |
 | `RA32x32-vec(C)` (`32`-lane `0-MUL/0-ROT`) | u32 | — | 24.38 / 50.03 / **55.42** (`2.27x`) | — | 6.66 / 12.09 / **9.84** (`1.48x`) |
 | `Philox4x32-7` (SC11 7-round CBRNG) | u32 | 2.21 / 4.72 / **5.07** (`2.29x`) | 6.02 / 11.25 / **9.21*** (`1.53x`) | 1.40 / 3.53 / **4.34** (`3.11x`) | 5.10 / 11.63 / **9.93** (`1.95x`) |
@@ -154,8 +154,8 @@ Measured on `Intel Core i3-1115G4` (`2` physical cores, `4` hardware threads; SM
 
 | Generator | `M4A` Dynamic Trees (`1T / 2T / 4T` ms) | `1T == 2T == 4T` Checksum | `M4B` Asian GBM 200k (`1T / 2T / 4T` ms) | Price & Per-Path Parity |
 | :--- | ---: | :---: | ---: | :---: |
-| **`RA64(v1.0-rc)`** | 9.75 / 4.90 / **3.35** (`2.91x`) | `0x72e4e3bc0f37e7f5` (`BIT-EXACT`) | 79.66 / 33.53 / **25.92** (`3.07x`) | `6.03942` (`BIT-EXACT`) |
-| **`RA32(v1.0-rc)`** | 18.88 / 8.96 / **6.91** (`2.73x`) | `0x5a7966e57600e00a` (`BIT-EXACT`) | 89.31 / 38.38 / **30.08** (`2.97x`) | `6.05220` (`BIT-EXACT`) |
+| **`RA64(v1.0)`** | 9.75 / 4.90 / **3.35** (`2.91x`) | `0x72e4e3bc0f37e7f5` (`BIT-EXACT`) | 79.66 / 33.53 / **25.92** (`3.07x`) | `6.03942` (`BIT-EXACT`) |
+| **`RA32(v1.0)`** | 18.88 / 8.96 / **6.91** (`2.73x`) | `0x5a7966e57600e00a` (`BIT-EXACT`) | 89.31 / 38.38 / **30.08** (`2.97x`) | `6.05220` (`BIT-EXACT`) |
 | `xoshiro256++` | 16.95 / 8.25 / **5.85** (`2.90x`) | `0x43b0e5c1b53e1d9d` (`BIT-EXACT`) | 83.44 / 36.02 / **31.78** (`2.63x`) | `6.04363` (`BIT-EXACT`) |
 | `Squares64` | 15.95 / 7.55 / **5.01** (`3.19x`) | `0xa6e46b7c7f768542` (`BIT-EXACT`) | 100.53 / 49.81 / **36.45** (`2.76x`) | `6.08577` (`BIT-EXACT`) |
 | `Philox4x32-7` | 21.02 / 11.64 / **7.29** (`2.88x`) | `0x440a517a071dec11` (`BIT-EXACT`) | 111.73 / 55.74 / **38.76** (`2.88x`) | `6.04544` (`BIT-EXACT`) |
@@ -171,7 +171,7 @@ Measured on Google Colab `NVIDIA Tesla T4` (`sm_75`, Turing, `40` SMs, `14.563 G
 | :--- | :--- | :---: | ---: | ---: | ---: | ---: |
 | **`RA32x32-vec`** | 12 B/lane (`0-MUL/0-ROT`, 2D) | `32/35` | 6.55 (`241.6`) | **1,945.40** (`1,811.8`) | **1,800.23** (`1,676.6`) | 229.39 (`99.8%`) |
 | **`RA64_v1rc`** | 32 B (`0-MUL` 64b ARX, 2D) | `60/30` | 4.28 (`368.2`) | **1,837.07** (`1,710.9`) | **1,743.02** (`1,623.3`) | 227.56 (`99.0%`) |
-| **`RA4x32` (`v1.0.0-rc` frozen, Stage-2C)** | 24 B (`4x32b`, 100% `0-MUL/0-u64`, 2D) | `0` spills | **4.48** (`351.9`) | 1,503.05 (`1,399.8`) | 1,392.61 (`1,297.0`) | 230.25 (`101.0%`) |
+| **`RA4x32` (`v1.0.0` frozen, Stage-2C)** | 24 B (`4x32b`, 100% `0-MUL/0-u64`, 2D) | `0` spills | **4.48** (`351.9`) | 1,503.05 (`1,399.8`) | 1,392.61 (`1,297.0`) | 230.25 (`101.0%`) |
 | `RA4x32_V2` *(Turing `SHF` ablation)* | 24 B (`4x32b`, `SHL+ADD` step, 2D) | `0` spills | 5.01 (`311.5`) | 1,368.99 (`1,275.0`) | 1,289.03 (`1,200.5`) | 229.55 (`100.7%`) |
 | **`RA32_v1rc`** | 24 B (`0-MUL` 32b ARX, 2D) | `36/35` | 6.30 (`250.4`) | 977.44 (`910.3`) | 969.56 (`903.0`) | 226.91 (`98.7%`) |
 | `Philox4x32_7` | 24 B (SC11 7R CBRNG, 2D) | `54/48` | 4.90 (`322.4`) | 1,702.82 (`1,585.9`) | 1,675.53 (`1,560.5`) | 228.43 (`99.4%`) |
@@ -190,7 +190,7 @@ Measured on Google Colab `NVIDIA Tesla T4` (`sm_75`, Turing, `40` SMs, `14.563 G
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **`RA32x32-vec`** | 55.17 (`220.7`) | 42.84 (`685.5`) | **31.67** (`1,013.5`) | **3,908.4** (`0.268`) | — |
 | **`RA64_v1rc`** | **55.97** (`223.9`) | 34.79 (`556.7`) | 27.00 (`863.9`) | 3,303.2 (`0.317`) | 108.3 (`2.421`) |
-| **`RA4x32` (`v1.0.0-rc` frozen, Stage-2C)** | 37.29 (`149.2`) | 30.17 (`482.8`) | 21.53 (`689.0`) | **4,412.0** (`0.238`) | **112.1** (`2.339`) |
+| **`RA4x32` (`v1.0.0` frozen, Stage-2C)** | 37.29 (`149.2`) | 30.17 (`482.8`) | 21.53 (`689.0`) | **4,412.0** (`0.238`) | **112.1** (`2.339`) |
 | `RA4x32_V2` *(Turing `SHF` ablation)* | 40.65 (`162.6`) | 38.95 (`623.2`) | 27.48 (`879.5`) | 4,196.7 (`0.250`) | 111.9 (`2.342`) |
 | **`RA32_v1rc`** | 55.18 (`220.7`) | 35.02 (`560.4`) | 23.05 (`737.6`) | 3,615.2 (`0.290`) | 105.0 (`2.497`) |
 | `Philox4x32_7` | 54.21 (`216.8`) | **54.08** (`865.3`) | **44.22** (`1,415.1`) | 4,091.4 (`0.256`) | 110.3 (`2.376`) |
@@ -202,7 +202,7 @@ Measured on Google Colab `NVIDIA Tesla T4` (`sm_75`, Turing, `40` SMs, `14.563 G
 
 ## 5. Scope Notes
 
-- Because `RA64(v1.0-rc)` (`32 B`, `0-MUL` core) and `RA32(v1.0-rc)` (`24 B`, `0-MUL` core) have `0` array `M[]` and `0` hot-loop branches, GCC `-O3 -march=native` auto-vectorizes independent `2D` trajectories (`R3_2D_K4`, `2D_K8`, `R4_2D_K255`, `2D_K1024`) identically to `xoshiro256++`, pushing `RA64(v1.0-rc)` to `0.69 cyc/u64` (`32.22 GiB/s`) at `K=255` and `0.63 cyc/u64` (`35.53 GiB/s`) at `K=1024`.
+- Because `RA64(v1.0)` (`32 B`, `0-MUL` core) and `RA32(v1.0)` (`24 B`, `0-MUL` core) have `0` array `M[]` and `0` hot-loop branches, GCC `-O3 -march=native` auto-vectorizes independent `2D` trajectories (`R3_2D_K4`, `2D_K8`, `R4_2D_K255`, `2D_K1024`) identically to `xoshiro256++`, pushing `RA64(v1.0)` to `0.69 cyc/u64` (`32.22 GiB/s`) at `K=255` and `0.63 cyc/u64` (`35.53 GiB/s`) at `K=1024`.
 - In `R5_Batch2KB`, `RA32(AVX2x8)` (`ra32_x8_next_u32`, `0-MUL`) delivers `0.85 cyc/u32` (`12.92 GiB/s`), while GCC auto-vectorizes `ra_sfpu_row_step`'s 32-lane loop directly to `22.0–27.1 GiB/s`.
-- Direct Champion-vs-Challenger comparison against closed-loop `RA64-buf(v0.9.1-rc)` (`legacy/ra64_v3_buffered`) shows `RA64(v1.0-rc)` faster at every regime (`1D`: `2.41` vs `6.34`, `K=1`: `2.55` vs `3.51`, `K=4`: `1.54` vs `3.56`, `K=8`: `1.18` vs `8.44`, `K=255`: `0.69` vs `7.19`, `K=1024`: `0.63` vs `7.43` cyc/u64).
+- Direct Champion-vs-Challenger comparison against closed-loop `RA64-buf(v0.9.1-rc)` (`legacy/ra64_v3_buffered`) shows `RA64(v1.0)` faster at every regime (`1D`: `2.41` vs `6.34`, `K=1`: `2.55` vs `3.51`, `K=4`: `1.54` vs `3.56`, `K=8`: `1.18` vs `8.44`, `K=255`: `0.69` vs `7.19`, `K=1024`: `0.63` vs `7.43` cyc/u64).
 - **Stage-2C `RA4x32` Tesla T4 Ablation (`sm_75`, CUDA 13.0, same-run baseline `Philox-10`: `G2a=1,223.2`, `G2b=1,233.2`, `G4 FP32=4,156.8`; `cuRAND_Philox`: `G4=4,437.1`, `curand_init=4.522 ms`; `Philox-7`: `G4=4,196.7`):** Frozen `RA4x32` (`portable 4x32-bit 0-MUL 0-u64`) beats `RA4x32_V2` across CPU all-`K` and GPU `G1` (`4.48` vs `5.01 c/B`), `G2a` (`1,503.0` vs `1,369.0`), `G2b` (`1,392.6` vs `1,289.0`), and real workload `G4 FP32` (`4,412.0` vs `4,196.7 MPaths/s`). `RA4x32_V2` (`SHF=15` vs `23` in `K4_COORD` SASS) leads `RA4x32` specifically on Turing short-burst `G3a` (`38.95` vs `30.17 GCoords/s` at `K=4`) because Turing `sm_75` executes `SHF` at quarter rate; `RA4x32_V2` is archived as a compiler/microarchitecture ablation.

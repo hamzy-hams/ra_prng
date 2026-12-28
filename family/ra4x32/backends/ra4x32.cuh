@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA4x32 (v1.0.0-rc) — Bit-Exact CUDA / HIP Device & Host Header
+ * RA4x32 (v1.0.0) — Bit-Exact CUDA / HIP Device & Host Header
  * 24 B state (6 x uint32_t) -> uint4 (16 B/step), 100% 0-MUL & 0-u64 core.
- * Reproduces family/ra_simt/KAT.hex bit-for-bit across Host CPU, CUDA/HIP, and WebGPU WGSL.
+ * Reproduces family/ra4x32/KAT.hex bit-for-bit across Host CPU, CUDA/HIP, and WebGPU WGSL.
  */
 
 #ifndef RA4X32_CUH

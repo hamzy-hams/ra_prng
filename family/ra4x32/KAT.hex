@@ -1,4 +1,4 @@
-# RA4x32 (v1.0.0-rc, portable 4x32-bit 0-MUL 0-u64) Golden KAT — 64 x u32 per seed64
+# RA4x32 (v1.0.0, portable 4x32-bit 0-MUL 0-u64) Golden KAT — 64 x u32 per seed64
 # seed64=0x0
 65903c0b
 eeba7166

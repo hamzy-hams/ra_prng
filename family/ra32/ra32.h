@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA32 (v1.0.0-rc) — Register-Resident 32-bit 2D Addressable PRNG
+ * RA32 (v1.0.0) — Register-Resident 32-bit 2D Addressable PRNG
  * Two-Stage Register-Resident Architecture: seed_2d(key, addr) + 0-MUL next()
  *
  * Properties:
@@ -25,7 +25,7 @@
 extern "C" {
 #endif
 
-#define RA32_VERSION_STRING "1.0.0-rc"
+#define RA32_VERSION_STRING "1.0.0"
 #define RA32_WEYL_STEP64    UINT64_C(0x7F4A7C159E3779B9)
 
 typedef struct {
@@ -40,7 +40,7 @@ static inline uint32_t ra32_rotl32(uint32_t x, int r) {
     return (x << r) | (x >> (32 - r));
 }
 
-/* Bijective 64-bit 2D coordinate injector I32_PAR4M: (key, addr) -> (u, v) */
+/* Bijective 64-bit 2D coordinate injector: (key, addr) -> (u, v) */
 static inline void ra32_inject_2d_uv(uint32_t key, uint32_t addr,
                                      uint32_t *u_out, uint32_t *v_out) {
     uint32_t u = key + 0x9E3779B9u;

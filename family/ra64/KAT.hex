@@ -1,4 +1,4 @@
-# RA64 (I64_3M + Core64_ARX8 v1.0.0-rc) Golden KAT — 64 x u64 per seed64
+# RA64 (v1.0.0, register-resident 64-bit 2D core) Golden KAT — 64 x u64 per seed64
 # seed64=0x0
 685f1d5ad58ab1c1
 1a26ca4a4da7fcf5

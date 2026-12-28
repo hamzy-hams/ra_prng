@@ -2,8 +2,8 @@
  *
  * Cross-reference bit-exact parity harness & KAT emitter for family/ standalone headers.
  * Verifies 4,096 consecutive outputs (0 mismatches) across 5 seeds for:
- *   1. Active RA32 (register-resident 2D v1.0.0-rc: init, eval_k1, singleblock, seek, AVX2 x8)
- *   2. Active RA64 (register-resident 2D v1.0.0-rc: init_2d, seed64, eval_2d_k1, seek)
+ *   1. Active RA32 (register-resident 2D v1.0.0: init, eval_k1, singleblock, seek, AVX2 x8)
+ *   2. Active RA64 (register-resident 2D v1.0.0: init_2d, seed64, eval_2d_k1, seek)
  *   3. Active RA32x32-vec vs sfpu_stream_bench.c VM (Wormhole B0 & Quasar gapped TILEID)
  *   4. Active RA32-rtl vs Verilog-verified kat_ra_rtl_spn_n1.hex
  *   5. Archived legacy buffered RA32 & RA64 regression checks (read-only; KAT.hex untouched)
@@ -69,7 +69,7 @@
 #include "../experiments/2026-12-23_tenstorrent-sfpu-stream/sfpu_stream_bench.c"
 #undef main
 
-/* Independent reference for active RA64 (v1.0.0-rc) */
+/* Independent reference for active RA64 (v1.0.0) */
 typedef struct { uint64_t w, a, b, c; } ra64_ref_t;
 
 static uint64_t ref_rotl64(uint64_t x, int r) { return (x << r) | (x >> (64 - r)); }
@@ -102,7 +102,7 @@ static uint64_t ra64_ref_next_u64(ra64_ref_t *p) {
     return out;
 }
 
-/* Independent reference for active RA32 (v1.0.0-rc) using split 32-bit Weyl carry */
+/* Independent reference for active RA32 (v1.0.0) using split 32-bit Weyl carry */
 typedef struct { uint32_t w0, w1, a, b, c, d; } ra32_ref_t;
 
 static void ra32_ref_init(ra32_ref_t *p, uint32_t key, uint32_t addr) {
@@ -143,7 +143,7 @@ static uint32_t ra32_ref_next_u32(ra32_ref_t *p) {
     return out;
 }
 
-/* Independent reference for active RA4x32 (v1.0.0-rc, 100% 0-MUL 0-u64 core) */
+/* Independent reference for active RA4x32 (v1.0.0, 100% 0-MUL 0-u64 core) */
 typedef struct { uint32_t st[6]; uint32_t buf[4]; uint32_t idx; } ra4x32_ref_t;
 
 static uint32_t ref_fshl32(uint32_t hi, uint32_t lo, unsigned int s) {
@@ -247,7 +247,7 @@ static int verify_ra4x32_active(const uint64_t *seeds, size_t nseeds) {
             }
         }
     }
-    printf("PASS active RA4x32 v1.0.0-rc (0-MUL 0-u64 ref + eval_k1 + eval_k4): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
+    printf("PASS active RA4x32 v1.0.0 (0-MUL 0-u64 ref + eval_k1 + eval_k4): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
     return 0;
 }
 
@@ -348,7 +348,7 @@ static int verify_ra32_active(const uint64_t *seeds, size_t nseeds) {
         }
     }
 #endif
-    printf("PASS active RA32 v1.0.0-rc (scalar + split-carry ref + eval_k1 + singleblock): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
+    printf("PASS active RA32 v1.0.0 (scalar + split-carry ref + eval_k1 + singleblock): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
     return 0;
 }
 
@@ -381,7 +381,7 @@ static int verify_ra64_active(const uint64_t *seeds, size_t nseeds) {
             }
         }
     }
-    printf("PASS active RA64 v1.0.0-rc (seed64 + 2D + eval_2d_k1): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
+    printf("PASS active RA64 v1.0.0 (seed64 + 2D + eval_2d_k1): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
     return 0;
 }
 
@@ -487,7 +487,7 @@ static int emit_kat_files(void) {
 
     fp = fopen("ra32/KAT.hex", "w");
     if (!fp) return 1;
-    fprintf(fp, "# RA32 (I32_PAR4M + Core32_ARX_TURBO v1.0.0-rc) Golden KAT — 64 x u32 per seed64\n");
+    fprintf(fp, "# RA32 (v1.0.0, register-resident 32-bit 2D core) Golden KAT — 64 x u32 per seed64\n");
     for (int s = 0; s < 2; ++s) {
         fprintf(fp, "# seed64=0x%" PRIx64 "\n", kat_seeds[s]);
         ra32_t st;
@@ -498,7 +498,7 @@ static int emit_kat_files(void) {
 
     fp = fopen("ra64/KAT.hex", "w");
     if (!fp) return 1;
-    fprintf(fp, "# RA64 (I64_3M + Core64_ARX8 v1.0.0-rc) Golden KAT — 64 x u64 per seed64\n");
+    fprintf(fp, "# RA64 (v1.0.0, register-resident 64-bit 2D core) Golden KAT — 64 x u64 per seed64\n");
     for (int s = 0; s < 2; ++s) {
         fprintf(fp, "# seed64=0x%" PRIx64 "\n", kat_seeds[s]);
         ra64_t st;
@@ -509,7 +509,7 @@ static int emit_kat_files(void) {
 
     fp = fopen("ra4x32/KAT.hex", "w");
     if (!fp) return 1;
-    fprintf(fp, "# RA4x32 (v1.0.0-rc, portable 4x32-bit 0-MUL 0-u64) Golden KAT — 64 x u32 per seed64\n");
+    fprintf(fp, "# RA4x32 (v1.0.0, portable 4x32-bit 0-MUL 0-u64) Golden KAT — 64 x u32 per seed64\n");
     for (int s = 0; s < 2; ++s) {
         fprintf(fp, "# seed64=0x%" PRIx64 "\n", kat_seeds[s]);
         ra4x32_t st;
