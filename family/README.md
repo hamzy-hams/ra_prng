@@ -6,7 +6,9 @@ and frozen Golden KAT contract (`KAT.hex` + `*_self_test()`)**, while all
 cross-family benchmarks live centrally under
 [`../benchmarks/`](../benchmarks/SUMMARY.md).
 
-## Active Family Members (Pre-Release, `exp/v3-fundamental`)
+## Active Family Members (`v1.0.0`)
+
+Canonical preprint specification: [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780).
 
 Naming convention: **`RA[lanes]x[bits](-[api])`** (width/output geometry first,
 followed by target API/hardware suffix only when specialized).

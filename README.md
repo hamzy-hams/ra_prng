@@ -91,8 +91,11 @@ reduced-round ablation failure boundaries, multi-seed/multi-orientation
 `modlin`, exact Poisson collision checks (`coll-birth` / `Colsampler`), and
 pinned-core `LFENCE + RDTSCP` cycle tables with `CV%` stability ratings.
 
-<!-- TODO (v3 release / #159): Insert benchmark tables, Pareto K=1..256 figure,
-     standalone C99 KAT snippet, and Zenodo/arXiv DOI paper link here. -->
+### Preprint & Canonical Family (`family/`)
+
+- **Preprint (Zenodo DOI):** Hamas A. Rahman, *"RA: Stream-Speed Random-Access Pseudorandom Number Generators Without Hardware Multipliers Across Architectures"* (Dec 2026), [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780).
+- **Standalone C99 Headers & Golden KATs (`v1.0.0`):** [`family/`](family/README.md) (`RA64`, `RA32`, `RA4x32` with CUDA/WGSL backends, `RA32x32-vec`, `RA32-rtl`).
+- **Benchmark & Terabyte Validation Archive:** [`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md).
 
 ### Background & Lineage
 
@@ -135,12 +138,12 @@ names:
 
 | Family Member | API / Code Prefix | Generation & Silicon Role | Status |
 |---|---|---|---|
-| **`RA-Core v2`** | `ra_core` (v2.0) | Production 32-bit 2D addressable `(key, addr)` + stateful streaming generator (`Opsi_A3 + W2_D2_xag_opt + eng_v2_E2`) | **Stable (`main`)** |
-| **`RA32`** (`RA32-256`, `RA32-32`, `RA32-4`, `RA32-1`) | `ra32` | Next-generation parameterized 32-bit addressable & streaming family across elastic state footprints | Upcoming (v3 line) |
-| **`RA64`** | `ra64` | Native 64-bit word addressable & streaming family for 64-bit CPU and simulation workloads | Research (v3 line) |
-| **`RA-SFPU`** | `ra_sfpu32` | Multiply-free, rotation-free Word-DAG micro-variant tailored for wide SIMD AI accelerator vector units (SFPU/VPU) | Research (v3 line) |
-| **`RA-RTL`** | `ra_rtl32` | Gate-optimized XAG hardware variant targeting `0-DSP / 0-BRAM` FPGA and ASIC synthesis | Research (v3 line) |
-| **`RA-VAES`** | `ra_vaes` | Hardware AES-instruction (`VAES` / `AESE`) accelerated variant | Exploratory |
+| **`RA64`** | `ra64` (`family/ra64/`) | Native 64-bit register-resident (`32 B`) 2D addressable & `0-MUL` streaming flagship for 64-bit CPUs, AVX2, and multi-core servers | **Active (`v1.0.0`)** |
+| **`RA32`** | `ra32` (`family/ra32/`) | Compact 32-bit register-resident (`24 B`) 2D addressable & `0-MUL` streaming companion for 32-bit scalar and AVX2 workloads | **Active (`v1.0.0`)** |
+| **`RA4x32`** | `ra4x32` (`family/ra4x32/`) | Universal `4×32b` (`24 B`), `100% 0-MUL & 0-u64` engine with bit-exact parity across CPUs, CUDA GPUs, and WebGPU (`WGSL`) shaders | **Active (`v1.0.0`)** |
+| **`RA32x32-vec`** | `ra32x32_vec` (`family/ra32x32_vec/`) | `32×32b` (`12 B/lane`), `100% 0-MUL & 0-ROT` 3-register engine for AI vector units and high-throughput GPU 2D bursts | **Active (`v1.0.0`)** |
+| **`RA32-rtl`** | `ra32_rtl` (`family/ra32_rtl/`) | Gate-optimized `31-AND` XAG hardware variant (`100% 0-MUL`) targeting `0-DSP / 0-BRAM` FPGA and ASIC synthesis | **Active (`v1.0.0`)** |
+| **`RA-Core v2`** | `ra_core` (`src/ra_core/`) | Frozen array-buffered 32-bit 2D addressable/streaming generation (`Opsi_A3 + W2_D2_xag_opt + eng_v2_E2`) | **Stable (frozen `v2`)** |
 | **`RA-PRNG2`** | `ra_prng2` | First-generation dual-array (2x256) 32-bit generator (CSAI2025 / ICCS2026 manuscripts) | Stable (historical) |
 | **`RA-PRNG3` (*ZepFold*)** | `ra_prng3` | Early experimental 64-bit large-state prototype (superseded by the `RA64` track) | Legacy / experimental |
 | **`RA-Shuffle CLI`** | `benchmarks/comparisons/source/` | Derived file-shuffling CLI utility built on RA mixing concepts (distinct from canonical stream kernels) | Separate utility |
@@ -356,8 +359,13 @@ Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
 or redistributing any member of the RA-PRNG family, please attribute **Hamas A.
 Rahman** and link to [`https://github.com/hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
 
-Manuscript history in `research/`:
+Manuscripts and Preprint DOI:
 
+* **RA Family Preprint (Dec 2026, Zenodo DOI [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780)):**
+  Hamas A. Rahman, *"RA: Stream-Speed Random-Access Pseudorandom Number
+  Generators Without Hardware Multipliers Across Architectures"* — covers the
+  five canonical `v1.0.0` realizations (`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`,
+  `RA32-rtl`).
 * **CSAI2025** (mid-2025 manuscript covering `ra_prng2` and `ra_prng3` /
   *ZepFold*; accepted by reviewers for oral presentation & publication, but not
   presented due to funding constraints): *"ra_prng2 and Beyond: An Array-Based
