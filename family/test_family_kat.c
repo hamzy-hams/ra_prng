@@ -4,8 +4,8 @@
  * Verifies 4,096 consecutive outputs (0 mismatches) across 5 seeds for:
  *   1. Active RA32 (register-resident 2D v1.0.0-rc: init, eval_k1, singleblock, seek, AVX2 x8)
  *   2. Active RA64 (register-resident 2D v1.0.0-rc: init_2d, seed64, eval_2d_k1, seek)
- *   3. Active RA-SFPU v2 vs sfpu_stream_bench.c VM (Wormhole B0 & Quasar gapped TILEID)
- *   4. Active RA-RTL (RA_RTL_SPN64_N1) vs Verilog-verified kat_ra_rtl_spn_n1.hex
+ *   3. Active RA32x32-vec vs sfpu_stream_bench.c VM (Wormhole B0 & Quasar gapped TILEID)
+ *   4. Active RA32-rtl vs Verilog-verified kat_ra_rtl_spn_n1.hex
  *   5. Archived legacy buffered RA32 & RA64 regression checks (read-only; KAT.hex untouched)
  */
 
@@ -18,8 +18,9 @@
 
 #include "ra32/ra32.h"
 #include "ra64/ra64.h"
-#include "ra_sfpu/ra_sfpu.h"
-#include "ra_rtl/ra_rtl.h"
+#include "ra4x32/ra4x32.h"
+#include "ra32x32_vec/ra32x32_vec.h"
+#include "ra32_rtl/ra32_rtl.h"
 
 /* Include archived buffered headers under leg_* aliases to preserve regression parity */
 #undef RA32_H
@@ -140,6 +141,114 @@ static uint32_t ra32_ref_next_u32(ra32_ref_t *p) {
     p->c = d + b;
     p->d = d + ref_rotl32(a, 7);
     return out;
+}
+
+/* Independent reference for active RA4x32 (v1.0.0-rc, 100% 0-MUL 0-u64 core) */
+typedef struct { uint32_t st[6]; uint32_t buf[4]; uint32_t idx; } ra4x32_ref_t;
+
+static uint32_t ref_fshl32(uint32_t hi, uint32_t lo, unsigned int s) {
+    return (hi << s) | (lo >> (32u - s));
+}
+
+static uint32_t ref_chi32(uint32_t a, uint32_t b, uint32_t c) {
+    return a ^ ((~b) & c);
+}
+
+static void ra4x32_ref_init(ra4x32_ref_t *p, uint32_t key, uint32_t addr) {
+    static const unsigned int sh_m[5] = { 7u, 11u, 9u, 13u, 11u };
+    static const unsigned int sh_a[5] = { 5u, 9u, 7u, 6u, 5u };
+    static const unsigned int xs[5]   = { 15u, 16u, 14u, 15u, 16u };
+    static const uint32_t kc[5] = {
+        0xC2B2AE35u, 0x27D4EB2Fu, 0x5C85D78Cu, 0xA23F2144u, 0x6A09E667u
+    };
+    uint32_t uv[2];
+    int r;
+    uv[0] = key + 0x9E3779B9u;
+    uv[1] = addr + 0x85EBCA6Bu;
+    for (r = 0; r < 5; ++r) {
+        int tgt = r & 1;
+        uint32_t src = uv[1 - tgt];
+        uint32_t s = src + (src << sh_m[r]);
+        uint32_t m = ref_chi32(s, src ^ kc[r], src + (s << 3u));
+        uint32_t x = uv[tgt] + m;
+        x = x + (x << sh_a[r]);
+        uv[tgt] = x ^ (x >> xs[r]);
+    }
+    p->st[0] = uv[0];
+    p->st[1] = uv[1];
+    p->st[2] = ((uv[0] ^ (uv[1] >> 15u)) + (uv[1] << 7u)) + 0x85EBCA6Bu;
+    p->st[3] = ((uv[1] ^ (uv[0] >> 17u)) + (uv[0] << 9u)) + 0xC2B2AE35u;
+    p->st[4] = ref_chi32((p->st[2] + (p->st[3] << 13u)) ^ (uv[0] >> 9u), uv[0], (uv[1] >> 7u) ^ 0x6A09E667u);
+    p->st[5] = ref_chi32((p->st[3] + (p->st[2] << 11u)) ^ (uv[1] >> 9u), uv[1], (uv[0] >> 7u) ^ 0xBB67AE85u);
+    p->idx = 4u;
+}
+
+static uint32_t ra4x32_ref_next_u32(ra4x32_ref_t *p) {
+    if (p->idx >= 4u) {
+        uint32_t w0 = p->st[0], w1 = p->st[1];
+        uint32_t a = p->st[2], b = p->st[3], c = p->st[4], d = p->st[5];
+        uint32_t x0 = a + ref_rotl32(c, 13);
+        uint32_t x2 = c ^ ref_rotl32(x0, 7);
+        uint32_t x1 = b + ref_rotl32(d, 17);
+        uint32_t x3 = d ^ ref_rotl32(x1, 11);
+        uint32_t u0 = x0 + x1;
+        uint32_t u2 = x2 + x3;
+        uint32_t u1 = x1 ^ ref_rotl32(u0, 9);
+        uint32_t u3 = x3 ^ ref_rotl32(u2, 15);
+        uint32_t v0 = u0 + u3 + w0;
+        uint32_t v2 = u2 + u1 + w1;
+        uint32_t v3 = ref_chi32(u3, ref_rotl32(v0, 13), ref_fshl32(v2, v0, 5u));
+        uint32_t v1 = ref_chi32(u1, ref_rotl32(v2, 17), ref_fshl32(v0, v2, 7u));
+        uint32_t w0n = w0 + 0x9E3779B9u;
+        uint32_t cry = (w0n < w0) ? 1u : 0u;
+        p->buf[0] = v0 ^ (v0 >> 15u);
+        p->buf[1] = v1 ^ (v1 >> 15u);
+        p->buf[2] = v2 ^ (v2 >> 15u);
+        p->buf[3] = v3 ^ (v3 >> 15u);
+        p->st[0] = w0n;
+        p->st[1] = w1 + 0x7F4A7C15u + cry;
+        p->st[2] = b + w0;
+        p->st[3] = c + ref_fshl32(w1, b, 13u);
+        p->st[4] = d + ref_chi32(w0, b, c);
+        p->st[5] = ref_rotl32(a, 7) + ref_chi32(d, c, b);
+        p->idx = 0u;
+    }
+    return p->buf[p->idx++];
+}
+
+static int verify_ra4x32_active(const uint64_t *seeds, size_t nseeds) {
+    for (size_t si = 0; si < nseeds; ++si) {
+        uint64_t seed = seeds[si];
+        uint32_t key = ((uint32_t)seed) ^ 0x12345678u;
+        uint32_t addr = ((uint32_t)(seed >> 32)) ^ 0x00000001u;
+        ra4x32_t st;
+        ra4x32_ref_t ref;
+        uint32_t k4[4];
+        uint32_t k1;
+        ra4x32_init_seed64(&st, seed);
+        ra4x32_ref_init(&ref, key, addr);
+        ra4x32_eval_k4(key, addr, k4);
+        k1 = ra4x32_eval_k1(key, addr);
+        for (size_t w = 0; w < 4096; ++w) {
+            uint32_t got = ra4x32_next_u32(&st);
+            uint32_t exp = ra4x32_ref_next_u32(&ref);
+            if (got != exp) {
+                fprintf(stderr, "FAIL active RA4x32 seed=0x%" PRIx64 " w=%zu got=%08x exp=%08x\n",
+                        seed, w, got, exp);
+                return 1;
+            }
+            if (w == 0 && k1 != exp) {
+                fprintf(stderr, "FAIL active RA4x32 eval_k1 seed=0x%" PRIx64 "\n", seed);
+                return 1;
+            }
+            if (w < 4 && k4[w] != exp) {
+                fprintf(stderr, "FAIL active RA4x32 eval_k4 seed=0x%" PRIx64 " w=%zu\n", seed, w);
+                return 1;
+            }
+        }
+    }
+    printf("PASS active RA4x32 v1.0.0-rc (0-MUL 0-u64 ref + eval_k1 + eval_k4): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
+    return 0;
 }
 
 /* Eager reference for legacy buffered RA64 v0.9.1-rc */
@@ -310,11 +419,11 @@ static int verify_legacy_buffered(const uint64_t *seeds, size_t nseeds) {
     return 0;
 }
 
-static int verify_ra_sfpu(const uint64_t *seeds, size_t nseeds) {
+static int verify_ra32x32_vec(const uint64_t *seeds, size_t nseeds) {
     for (size_t si = 0; si < nseeds; ++si) {
         uint64_t seed = seeds[si];
-        ra_sfpu_t st;
-        ra_sfpu_init_seed64(&st, seed);
+        ra32x32_vec_t st;
+        ra32x32_vec_init_seed64(&st, seed);
         uint32_t k0 = fmix32(((uint32_t)seed) ^ 0x12345678u);
         uint32_t k1 = fmix32(((uint32_t)(seed >> 32)) ^ 0x9E3779B9u);
 
@@ -329,34 +438,34 @@ static int verify_ra_sfpu(const uint64_t *seeds, size_t nseeds) {
             ra_v2_row_step(&vm_wh, 11, row_wh);
             ra_v2_row_step(&vm_qsr, 11, row_qsr);
             for (size_t l = 0; l < LANES; ++l) {
-                uint32_t got = ra_sfpu_next_u32(&st);
+                uint32_t got = ra32x32_vec_next_u32(&st);
                 if (got != row_wh[l] || got != row_qsr[l]) {
-                    fprintf(stderr, "FAIL RA-SFPU seed=0x%" PRIx64 " row=%zu lane=%zu\n", seed, r, l);
+                    fprintf(stderr, "FAIL RA32x32-vec seed=0x%" PRIx64 " row=%zu lane=%zu\n", seed, r, l);
                     return 1;
                 }
             }
         }
     }
-    printf("PASS RA-SFPU (WH == BH == Quasar normalized): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
+    printf("PASS RA32x32-vec (WH == BH == Quasar normalized): 0 mismatches across %zu seeds x 4096 words\n", nseeds);
     return 0;
 }
 
-static int verify_ra_rtl(const char *verilog_kat_path) {
+static int verify_ra32_rtl(const char *verilog_kat_path) {
     FILE *fp = fopen(verilog_kat_path, "r");
     if (!fp) {
-        fprintf(stderr, "FAIL RA-RTL: cannot open %s\n", verilog_kat_path);
+        fprintf(stderr, "FAIL RA32-rtl: cannot open %s\n", verilog_kat_path);
         return 1;
     }
-    ra_rtl_t st;
-    ra_rtl_init_seed64(&st, 0ULL);
+    ra32_rtl_t st;
+    ra32_rtl_init_seed64(&st, 0ULL);
     char line[64];
     size_t count = 0;
     while (fgets(line, sizeof(line), fp) != NULL) {
         uint32_t exp = 0;
         if (sscanf(line, "%x", &exp) == 1) {
-            uint32_t got = ra_rtl_next_u32(&st);
+            uint32_t got = ra32_rtl_next_u32(&st);
             if (got != exp) {
-                fprintf(stderr, "FAIL RA-RTL Verilog KAT idx=%zu got=%08x exp=%08x\n", count, got, exp);
+                fprintf(stderr, "FAIL RA32-rtl Verilog KAT idx=%zu got=%08x exp=%08x\n", count, got, exp);
                 fclose(fp);
                 return 1;
             }
@@ -365,10 +474,10 @@ static int verify_ra_rtl(const char *verilog_kat_path) {
     }
     fclose(fp);
     if (count < 64) {
-        fprintf(stderr, "FAIL RA-RTL: too few Verilog KAT entries (%zu)\n", count);
+        fprintf(stderr, "FAIL RA32-rtl: too few Verilog KAT entries (%zu)\n", count);
         return 1;
     }
-    printf("PASS RA-RTL (Verilog kat_ra_rtl_spn_n1.hex): 0 mismatches across %zu words\n", count);
+    printf("PASS RA32-rtl (Verilog kat_ra_rtl_spn_n1.hex): 0 mismatches across %zu words\n", count);
     return 0;
 }
 
@@ -398,6 +507,17 @@ static int emit_kat_files(void) {
     }
     fclose(fp);
 
+    fp = fopen("ra4x32/KAT.hex", "w");
+    if (!fp) return 1;
+    fprintf(fp, "# RA4x32 (v1.0.0-rc, portable 4x32-bit 0-MUL 0-u64) Golden KAT — 64 x u32 per seed64\n");
+    for (int s = 0; s < 2; ++s) {
+        fprintf(fp, "# seed64=0x%" PRIx64 "\n", kat_seeds[s]);
+        ra4x32_t st;
+        ra4x32_init_seed64(&st, kat_seeds[s]);
+        for (int i = 0; i < 64; ++i) fprintf(fp, "%08x\n", ra4x32_next_u32(&st));
+    }
+    fclose(fp);
+
     return 0;
 }
 
@@ -410,8 +530,9 @@ int main(int argc, char **argv) {
 
     if (verify_ra32_active(seeds, nseeds) != 0) return 1;
     if (verify_ra64_active(seeds, nseeds) != 0) return 1;
-    if (verify_ra_sfpu(seeds, nseeds) != 0) return 1;
-    if (verify_ra_rtl("../experiments/2026-12-24_ra-rtl-yosys/results/kat_ra_rtl_spn_n1.hex") != 0) return 1;
+    if (verify_ra4x32_active(seeds, nseeds) != 0) return 1;
+    if (verify_ra32x32_vec(seeds, nseeds) != 0) return 1;
+    if (verify_ra32_rtl("../experiments/2026-12-24_ra-rtl-yosys/results/kat_ra_rtl_spn_n1.hex") != 0) return 1;
     if (verify_legacy_buffered(seeds, nseeds) != 0) return 1;
 
     if (emit_mode) {
@@ -419,15 +540,16 @@ int main(int argc, char **argv) {
             fprintf(stderr, "FAIL emitting active KAT.hex files\n");
             return 1;
         }
-        printf("PASS emitted active ra32/KAT.hex and ra64/KAT.hex (legacy KATs untouched).\n");
+        printf("PASS emitted active ra32/KAT.hex, ra64/KAT.hex, and ra4x32/KAT.hex (legacy KATs untouched).\n");
         return 0;
     }
 
     int rc;
     if ((rc = ra32_self_test()) != 0) { fprintf(stderr, "FAIL ra32_self_test=%d\n", rc); return 1; }
     if ((rc = ra64_self_test()) != 0) { fprintf(stderr, "FAIL ra64_self_test=%d\n", rc); return 1; }
-    if ((rc = ra_sfpu_self_test()) != 0) { fprintf(stderr, "FAIL ra_sfpu_self_test=%d\n", rc); return 1; }
-    if ((rc = ra_rtl_self_test()) != 0) { fprintf(stderr, "FAIL ra_rtl_self_test=%d\n", rc); return 1; }
-    printf("PASS ALL 4 active *_self_test() + 2 legacy regression checks + 4096-word cross-reference parity!\n");
+    if ((rc = ra4x32_self_test()) != 0) { fprintf(stderr, "FAIL ra4x32_self_test=%d\n", rc); return 1; }
+    if ((rc = ra32x32_vec_self_test()) != 0) { fprintf(stderr, "FAIL ra32x32_vec_self_test=%d\n", rc); return 1; }
+    if ((rc = ra32_rtl_self_test()) != 0) { fprintf(stderr, "FAIL ra32_rtl_self_test=%d\n", rc); return 1; }
+    printf("PASS ALL 5 active *_self_test() + 2 legacy regression checks + 4096-word cross-reference parity!\n");
     return 0;
 }

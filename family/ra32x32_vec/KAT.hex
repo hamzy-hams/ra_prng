@@ -1,4 +1,4 @@
-# RA-SFPU v2 (RA_SFPU_v2_12c v0.9.0-rc) Golden KAT — 64 x u32 (2 rows x 32 lanes) per seed64
+# RA32x32-vec (v0.9.0-rc, 32-lane 0-MUL 0-ROT vector core) Golden KAT
 # seed64=0x0
 19b28b63
 5291cddf

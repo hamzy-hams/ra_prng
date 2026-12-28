@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
  * RA64 (v1.0.0-rc) — Register-Resident 64-bit 2D Addressable PRNG
- * Unified 4-Axiom Architecture: 2D = I64_3M(key, addr) + Core64_ARX8(T, O)
+ * Two-Stage Register-Resident Architecture: seed_2d(key, addr) + 0-MUL next()
  *
  * Properties:
  *   - 256-bit state in 4 scalar 64-bit GPRs (32 B, 0 array, 0 hot-loop branches)
- *   - 0-MUL closed-loop nonlinear carry-ADD ring T (lambda* = 4/3 cyc)
- *   - Decoupled off-path 0-MUL ARX scrambler O(a, b, c)
+ *   - 0-MUL closed-loop nonlinear carry-ADD state transition
+ *   - Decoupled off-path 0-MUL ARX output mixer
  *   - Exact O(1) Odd-Weyl counter seek (provable period >= 2^64)
  *   - Bit-exact OTF shortcut: ra64_eval_2d_k1(k, a) == init_2d(k, a) + next_u64()
  */

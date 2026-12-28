@@ -1,6 +1,6 @@
 # Real-World End-to-End Application Workloads (`v3` Family, `2026-12-24..25`)
 
-Evaluates active register-resident `RA64(v1.0-rc)` and `RA32(v1.0-rc)` alongside `RA-SFPU`, `RA-RTL`, archived buffered `RA64-buf(v0.9)` / `RA32-N256(buf)`, `xoshiro256++`, `Philox4x32-10`, and `PCG32` across the 4 mandatory Tier-3 simulation workloads defined in [`docs/TESTING_SOP.md`](../../docs/TESTING_SOP.md).
+Evaluates active register-resident `RA64(v1.0-rc)` and `RA32(v1.0-rc)` alongside `RA32x32-vec`, `RA32-rtl`, archived buffered `RA64-buf(v0.9)` / `RA32-N256(buf)`, `xoshiro256++`, `Philox4x32-10`, and `PCG32` across the 4 mandatory Tier-3 simulation workloads defined in [`docs/TESTING_SOP.md`](../../docs/TESTING_SOP.md).
 
 - **Archived 7-Generator Run (`2026-12-24`, not re-measured):** [`bench_family_suite.c`](../../experiments/2026-12-24_family-workloads-and-cycles/bench_family_suite.c) · [`raw_output.txt`](../../experiments/2026-12-24_family-workloads-and-cycles/raw_output.txt) (Intel Core i3-1115G4, `gcc -std=gnu17 -O3 -march=native`, `taskset -c 1`).
 - **Active Register-Resident Run (`2026-12-25`, `RA64(v1.0-rc)` & `RA32(v1.0-rc)` only):** [`bench_axiomatic_2d.c`](../../experiments/2026-12-25_axiomatic-2d-ra32-ra64/bench_axiomatic_2d.c) · [`raw_output.txt`](../../experiments/2026-12-25_axiomatic-2d-ra32-ra64/raw_output.txt) (same host & compiler flags).
@@ -16,8 +16,8 @@ Per-photon 2D `(run_key, photon_id)` seeding with survival albedo $P \in \{0.50,
 | **`RA32(v1.0-rc)`** | `+0.07` / `-2.31` / `32.9` | `+0.31` / `-0.87` / `75.6` | `-0.52` / `-0.06` / `145.5` | `-0.73` / `-0.73` / `712.8` |
 | `RA64-buf(v0.9)` | `-1.02` / `-2.06` / `53.0` | `-0.37` / `+1.21` / `114.2` | `+2.09` / `+1.30` / `197.7` | `+0.15` / `+1.11` / `881.0` |
 | `RA32-N256(buf)` | `-2.44` / `-1.88` / `50.5` | `-0.31` / `-0.04` / `106.0` | `-0.24` / `+0.56` / `244.0` | `+0.61` / `+0.10` / `1511.3` |
-| `RA-SFPU` | `+0.31` / `+0.13` / `43.0` | `-0.49` / `-0.34` / `95.5` | `+0.53` / `-0.48` / `157.2` | `-0.04` / `-0.19` / `669.8` |
-| `RA-RTL` | `+1.86` / `-0.55` / `176.0` | `+0.88` / `+1.31` / `253.9` | `-0.44` / `-0.77` / `400.3` | `+0.50` / `-0.76` / `1555.6` |
+| `RA32x32-vec` | `+0.31` / `+0.13` / `43.0` | `-0.49` / `-0.34` / `95.5` | `+0.53` / `-0.48` / `157.2` | `-0.04` / `-0.19` / `669.8` |
+| `RA32-rtl` | `+1.86` / `-0.55` / `176.0` | `+0.88` / `+1.31` / `253.9` | `-0.44` / `-0.77` / `400.3` | `+0.50` / `-0.76` / `1555.6` |
 | `xoshiro256++` | `-0.34` / `+0.67` / `32.7` | `-1.81` / `-1.14` / `80.6` | `-1.39` / `-0.80` / `136.5` | `+1.17` / `-0.60` / `644.3` |
 | `Philox4x32` | `+0.69` / `+0.24` / `79.7` | `-2.05` / `-1.43` / `161.1` | `+1.17` / `+0.88` / `335.8` | `+1.91` / `+1.18` / `1685.0` |
 | `PCG32` | `-0.85` / `-1.77` / `31.9` | `-0.16` / `-0.24` / `80.1` | `-0.20` / `+0.46` / `170.9` | `-1.51` / `-0.44` / `852.0` |
@@ -35,8 +35,8 @@ Per-photon 2D `(run_key, photon_id)` seeding with survival albedo $P \in \{0.50,
 | **`RA32(v1.0-rc)`** | `3.143574 +/- 0.001160` | `+1.71` | `17.7` | `-1.43288 +/- 0.00590` | `0.64889 +/- 0.01863` | `8281.2` |
 | `RA64-buf(v0.9)` | `3.141442 +/- 0.001161` | `-0.13` | `36.6` | `-1.43558 +/- 0.00602` | `0.66071 +/- 0.01491` | `11358.8` |
 | `RA32-N256(buf)` | `3.141380 +/- 0.001161` | `-0.18` | `49.2` | `-1.42410 +/- 0.00640` | `0.62370 +/- 0.01810` | `14056.1` |
-| `RA-SFPU` | `3.140986 +/- 0.001161` | `-0.52` | `51.1` | `-1.44063 +/- 0.00619` | `0.66391 +/- 0.01635` | `11992.9` |
-| `RA-RTL` | `3.141724 +/- 0.001161` | `+0.11` | `165.7` | `-1.43841 +/- 0.00497` | `0.67443 +/- 0.01265` | `13794.8` |
+| `RA32x32-vec` | `3.140986 +/- 0.001161` | `-0.52` | `51.1` | `-1.44063 +/- 0.00619` | `0.66391 +/- 0.01635` | `11992.9` |
+| `RA32-rtl` | `3.141724 +/- 0.001161` | `+0.11` | `165.7` | `-1.43841 +/- 0.00497` | `0.67443 +/- 0.01265` | `13794.8` |
 | `xoshiro256++` | `3.139722 +/- 0.001162` | `-1.61` | `28.9` | `-1.42657 +/- 0.00699` | `0.61934 +/- 0.02103` | `11999.3` |
 | `Philox4x32` | `3.141182 +/- 0.001161` | `-0.35` | `57.4` | `-1.42694 +/- 0.00745` | `0.62862 +/- 0.02241` | `23229.6` |
 | `PCG32` | `3.141852 +/- 0.001161` | `+0.22` | `26.8` | `-1.42751 +/- 0.00685` | `0.63354 +/- 0.01859` | `16775.8` |
@@ -53,8 +53,8 @@ $S_0=100, K=100, r=0.05, \sigma=0.20, T=1.0$, per-path 2D `(key, path_id)` seedi
 | **`RA32(v1.0-rc)`** | `6.03754 +/- 0.01875` | `-0.96` | `375.4` |
 | `RA64-buf(v0.9)` | `6.07286 +/- 0.01874` | `+0.37` | `690.6` |
 | `RA32-N256(buf)` | `6.03154 +/- 0.01871` | `-1.19` | `657.4` |
-| `RA-SFPU` | `6.04449 +/- 0.01871` | `-0.70` | `602.1` |
-| `RA-RTL` | `6.05051 +/- 0.01876` | `-0.47` | `1004.4` |
+| `RA32x32-vec` | `6.04449 +/- 0.01871` | `-0.70` | `602.1` |
+| `RA32-rtl` | `6.05051 +/- 0.01876` | `-0.47` | `1004.4` |
 | `xoshiro256++` | `6.06298 +/- 0.01873` | `0.00` | `758.6` |
 | `Philox4x32` | `6.03410 +/- 0.01869` | `-1.09` | `879.3` |
 | `PCG32` | `6.08209 +/- 0.01881` | `+0.72` | `656.9` |
@@ -72,8 +72,8 @@ $S_0=100, K=100, r=0.05, \sigma=0.20, T=1.0$, per-path 2D `(key, path_id)` seedi
 | **`RA32(v1.0-rc)`** | `0x81c51fcd9709fe07` | **`BIT-EXACT`** | `19.75` | `1033.50` | `1.92` |
 | `RA64-buf(v0.9)` | `0x2ce5021af861d89d` | **`BIT-EXACT`** | `44.01` | `1038.00` | `5.65` |
 | `RA32-N256(buf)` | `0xbd0fd42147990864` | **`BIT-EXACT`** | `56.97` | `998.00` | `6.39` |
-| `RA-SFPU` | `0x690a2eefff22df21` | **`BIT-EXACT`** | `65.10` | `1066.00` | `2.54` |
-| `RA-RTL` | `0x12a9d2d5ea57aa8b` | **`BIT-EXACT`** | `214.60` | `1045.50` | `5.07` |
+| `RA32x32-vec` | `0x690a2eefff22df21` | **`BIT-EXACT`** | `65.10` | `1066.00` | `2.54` |
+| `RA32-rtl` | `0x12a9d2d5ea57aa8b` | **`BIT-EXACT`** | `214.60` | `1045.50` | `5.07` |
 | `xoshiro256++` | `0xb75a6d293ec51178` | **`BIT-EXACT`** | `38.79` | `1024.50` | `3.25` |
 | `Philox4x32` | `0x989092d53a1bee4b` | **`BIT-EXACT`** | `76.94` | `1006.00` | `6.89` |
 | `PCG32` | `0xbe510736dbfca942` | **`BIT-EXACT`** | `28.69` | `964.50` | `2.48` |
@@ -82,4 +82,4 @@ $S_0=100, K=100, r=0.05, \sigma=0.20, T=1.0$, per-path 2D `(key, path_id)` seedi
 
 ## API Contract Diagnostic (`ra_sfpu_init_2d`)
 
-Initial testing passed raw stride-1 trajectory IDs (`addr = 1, 2, 3, ...`) directly into `ra_sfpu_init_2d(st, key, addr)`. Because the SFPU lane origin computes `r4 = k1 + lane` (`lane = 0..31`), adjacent stride-1 `k1` values shared 31/32 shifted lanes, immediately exposed by Workloads 1 (`z = -4.49`), 2A (`z = -3.46`), and 3 (`z = +3.07`). Pre-mixing `(key, addr)` via `ra_sfpu_fmix32` (matching the Tenstorrent tile/face key schedule) restored full statistical unbiasedness (`z = -0.04`, `-0.52`, `-0.70`), and the invariant is documented directly in [`family/ra_sfpu/ra_sfpu.h`](../../family/ra_sfpu/ra_sfpu.h).
+Initial testing passed raw stride-1 trajectory IDs (`addr = 1, 2, 3, ...`) directly into `ra_sfpu_init_2d(st, key, addr)`. Because the SFPU lane origin computes `r4 = k1 + lane` (`lane = 0..31`), adjacent stride-1 `k1` values shared 31/32 shifted lanes, immediately exposed by Workloads 1 (`z = -4.49`), 2A (`z = -3.46`), and 3 (`z = +3.07`). Pre-mixing `(key, addr)` via `ra_sfpu_fmix32` (matching the Tenstorrent tile/face key schedule) restored full statistical unbiasedness (`z = -0.04`, `-0.52`, `-0.70`), and the invariant is documented directly in [`family/ra32x32_vec/ra32x32_vec.h`](../../family/ra32x32_vec/ra32x32_vec.h).

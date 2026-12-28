@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
  * RA32 (v1.0.0-rc) — Register-Resident 32-bit 2D Addressable PRNG
- * Unified 4-Axiom Architecture: 2D = I32_PAR4M(key, addr) + Core32_ARX_TURBO(T, O)
+ * Two-Stage Register-Resident Architecture: seed_2d(key, addr) + 0-MUL next()
  *
  * Properties:
  *   - 192-bit register-resident state (64-bit Odd-Weyl + 4x32-bit nonlinear ring = 24 B)
