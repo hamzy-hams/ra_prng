@@ -14,10 +14,9 @@ tests, manuscripts, and the `ra_core v2` validation and benchmark archive.
 │   ├── ra_prng3/                         64-bit experimental version ("do not use")
 │   │   ├── c/                            single-file C implementation + CHANGELOG.md
 │   │   └── python/                       empty - no Python port exists yet
-│   └── ra_core/                          current production addressable generator (v2)
+│   └── ra_core/                          earlier buffered addressable generator (v2, frozen)
 │       ├── CHANGELOG.md                  promotion history for ra_core
-│       └── c/                            ra_core.h, ra_core.c (Opsi_A3 + W2_D2_xag_opt),
-│                                         ra_core_engine.h, ra_core_engine.c (eng_v2_E2)
+│       └── c/                            ra_core.h, ra_core.c, ra_core_engine.h, ra_core_engine.c
 ├── bindings/cpython/                     installable Python <-> C ctypes binding for ra_prng2
 ├── pip-ra-core/                          installable Python <-> C package ("ra-core") for ra_core
 │   ├── ra_core/                          ctypes engine wrapper + Cython numpy BitGenerator
@@ -81,11 +80,10 @@ These are **not duplicates of each other** — each serves a different purpose:
   throughput benchmarking.
 - `src/ra_prng2/c/ra_prng2_struct.c` — reusable `RA_PRNG` struct API
   (`ra_prng_init`/`ra_prng_next`/`ra_prng_advance`) backing `bindings/cpython/`.
-- `src/ra_prng3/c/ra_prng3.c` — 64-bit experimental successor (`ZepFold` core),
-  marked "do not use".
-- `src/ra_core/c/ra_core.{h,c}` and `ra_core_engine.{h,c}` — current `ra_core v2`
-  addressable permutation-stream generator (`Opsi_A3` + `W2_D2_xag_opt` +
-  `eng_v2_E2`) backing `pip-ra-core/`.
+- `src/ra_prng3/c/ra_prng3.c` — early 64-bit experimental prototype,
+  marked "do not use" (superseded by `family/ra64/`).
+- `src/ra_core/c/ra_core.{h,c}` and `ra_core_engine.{h,c}` — frozen `ra_core v2`
+  array-buffered addressable generator backing `pip-ra-core/`.
 - `benchmarks/comparisons/source/ra_prng2.c` and `ra_prng3.c` — derived
   file-shuffling CLI tools (`--input`/`--output`/`--seed`/`--multiplier_m`/
   `--multiplier_l`), deliberately kept separate from the canonical generators

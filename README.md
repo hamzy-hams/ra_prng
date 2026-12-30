@@ -1,411 +1,189 @@
-# RA-PRNG: The RA Family of Pseudorandom Number Generators
+# RA-PRNG: Stream-Speed Random-Access Generators Without Multipliers
 
-> **Authorship:** Created and maintained by **Hamas A. Rahman** ([`@hamzy-hams`](https://github.com/hamzy-hams)) at [`hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
+**[Preprint (`DOI: 10.5281/zenodo.25732780`)](https://doi.org/10.5281/zenodo.25732780)** · **[Interactive Step-by-Step Visualizer](https://hamzy-hams.github.io/ra_prng/)** · **[Standalone C99 Headers (`family/`)](family/README.md)** · **[Full Benchmark & Terabyte Validation Hub](benchmarks/SUMMARY.md)**
 
 `RA-PRNG` is a family of deterministic, non-cryptographic pseudorandom number
-generators built to solve a specific architectural gap: **getting $O(1)$ 2D
-`(key, addr)` random access and exact algebraic period guarantees without paying
-per-word cryptographic round costs or relying on hardware integer multipliers.**
+generators designed around a structural gap between counter-based ciphers and
+small-state sequential engines: **getting $O(1)$ 2D `(key, addr)` random access
+and exact algebraic period guarantees without paying per-word cryptographic round
+costs or relying on hardware integer multipliers.**
 
-Most fast generators force a choice between two extremes: stateless
-counter-based ciphers that re-run 10 to 20 expensive mixing rounds on every
-coordinate, or small-state 1D sequential engines that are fast in a single loop
-but expensive to seed per trajectory and tied to 64-bit multipliers or strict
-F2-linearity. RA splits the work into two stages:
+Stateless counter-based generators (`Philox`, `Threefry`, `Squares`) re-run 6 to
+20 mixing rounds on every coordinate, while small-state 1D sequential generators
+(`xoshiro256++`, `sfc64`, `PCG`, `wyrand`) are fast in flat scalar loops but
+lack native `(key, addr)` coordinate addressing or hit a wall on architectures
+without wide integer multipliers (`AVX2` lacking fast `vpmullq`, WebGPU `WGSL`
+lacking `u64`, multiplier-less AI vector units, and `0-DSP` FPGAs). RA separates
+coordinate isolation from steady-state streaming:
 
-1. **Pay full avalanche once upstream:** Opening a `(key, addr)` coordinate runs
-   a compact bijective mixer once to separate neighboring streams cleanly across
-   all bit planes.
-2. **Stream multiply-free downstream:** Subsequent words advance through a
-   locally bijective (`Z3 UNSAT`) state transition that mixes integer addition
-   carry and bitwise shifts/rotations directly inside a register-resident state,
-   anchored by a **64-bit odd-Weyl counter** for an exact minimum period
-   (`>= 2^64` per stream in `RA64`/`RA32`/`RA4x32`/`RA32-rtl`). Projecting a
-   wider internal state (`24`–`32 B`) to 32-bit or 64-bit output yields natural
-   Poisson collision statistics without zero-state stalls or inter-seed
-   differential leaks.
+1. **Pay full 2D avalanche once upstream (`seed_2d(key, addr)`):** Opening a
+   coordinate runs a compact bijective mixer once into a register-resident state
+   (`24`–`32 B`), isolating neighboring `(key, addr)` trajectories with zero
+   lookup tables and zero local-memory spills.
+2. **Stream multiply-free downstream (`next(state)`):** Subsequent draws advance
+   through a formally bijective (`Z3 UNSAT`) carry-and-shift transition anchored
+   by a **64-bit odd-Weyl counter** (`minimum period >= 2^64` per coordinate),
+   emitting words with **zero integer multiplications (`0-MUL`)** and natural
+   Poisson self-collision statistics.
 
-Because the steady-state loop uses **zero integer multiplications (`0-imul`)**,
-the architecture adapts cleanly across hardware targets where multiplier-heavy
-or stateful designs hit a wall:
+<p align="center">
+  <img src="docs/assets/fig1_architecture_collapse.png" alt="Two-Stage Random-Access Architecture and Register-Resident Footprint Reduction" width="92%">
+</p>
 
-- **Multiple CPU architectures & wide SIMD (`RA64` & `RA32` on `x86-64 AVX2/AVX-512`, `ARM NEON/SVE`, `RISC-V RVV`):**
-  Runs at `2.41 cyc/u64` (`9.25 GiB/s`) in strict scalar 1D loops (`#1` among
-  256-bit-state PRNGs) and scales natively to `32.2`–`35.5 GiB/s` on `AVX2`
-  without requiring 64-bit vector multiply instructions (`vpmullq`).
-- **Cross-platform GPUs & `0-u64` WebGPU shaders (`RA4x32`):**
-  Produces `4×32-bit` (`16 B`) per step in `24 B` of state using `100% 0-MUL`
-  and `0-u64` operations with bit-exact parity across C99, CUDA, and WebGPU
-  (`WGSL`), outperforming `Philox4x32-10` on FP32 Monte Carlo GPU workloads.
-- **Multiplier-less AI vector engines (`RA32x32-vec` on Tenstorrent Wormhole / Blackhole / Quasar):**
-  Runs in `12.00` cycles/row (`32` lanes) in `3` vector registers using zero
-  multipliers and zero barrel rotators (`2.14x`–`2.51x` tile speedup).
-- **0-DSP / 0-BRAM FPGA & ASIC logic (`RA32-rtl`):**
-  Synthesizes a 1-word/clock steady datapath in `272` LUT4 (`121.1 MHz`) and a
-  standalone 2D-addressable core in `824` LUT4 (`124.4 MHz`) on Lattice ECP5
-  (`18.2x`–`55.1x` smaller LUT footprint than `0-DSP` `Philox2x32-6`).
-- **End-to-end parallel workloads:**
-  Delivers scheduler-invariant deterministic trees (`DFS == BFS == OpenMP`
-  work-stealing) and `1.9x` to `2.9x` speedups on short-to-medium `(key, addr)`
-  Monte Carlo trajectories via zero-table register-only startup.
+> **Non-cryptographic notice:** RA-PRNG is built for simulations, Monte Carlo
+> workloads, graphics/shaders, and hardware verification. Do **not** use it for
+> cryptography or adversarial security (use `ChaCha20` or hardware AES-CTR).
 
-> **Note:** Some code comments/identifiers are still in Indonesian and have not
-> yet been translated to English.
-> This PRNG is **not designed or intended for cryptographic use!!!**
+---
 
-### Pareto Frontier: When NOT to Use vs. When to Use RA
+## Core Step & Quick Start (Zero-Dependency C99)
 
-**When NOT to use RA (where existing designs already sit at the ceiling):**
-- **Minimal-state (`8 B`) 1D scalar loops that tolerate 64-bit state:** `RA64`
-  (`32 B` state, `2.41 cyc/u64` strict scalar) is faster than `256`-bit-state
-  1D peers (`sfc64` `2.60c`, `xoshiro256++` `3.04c`), whereas 1-word `8 B`
-  generators (`wyrand` `2.10c`) shave ~0.3 cycles by keeping zero hidden state
-  bits (trading off full-range 64-bit collision indistinguishability and native
-  2D `(key, addr)` addressing). Likewise, scalar 32-bit `RA32` (`4.22 cyc/u32`
-  in 1D) trails `PCG32` (`3.60c`) when 64-bit arithmetic is available and SIMD
-  or `0-MUL` portability is unnecessary.
-- **Single-draw (`K = 1`–`4`) compute on GPUs with dedicated `IMAD.HI` units:**
-  On GPU architectures where 32-bit integer high-multiply is hardware-native and
-  per-thread trajectory length is only 1 to 4 draws, stateless `Philox4x32`
-  remains faster (`48`–`55` vs `30`–`41 GCoords/s`).
-- **Cryptographic or adversarial security contexts:** RA is strictly
-  non-cryptographic; use `ChaCha20` or hardware AES-CTR when unpredictability
-  against an active adversary is required.
+Every active generator is a single standalone C99 header under [`family/`](family/README.md)
+with a built-in Known-Answer Test (`*_self_test()`). On 64-bit CPUs, the entire
+steady-state step of **`RA64`** ([`family/ra64/ra64.h`](family/ra64/ra64.h)) is
+12 lines of branchless, multiply-free C99 inside four scalar registers (`32 B`):
 
-**When to use RA (where RA wins structurally):**
-- **Parallel 2D `(key, addr)` simulations & variable-length Monte Carlo bursts:**
-  Pay full avalanche mixing once per coordinate with zero-table register startup,
-  then stream subsequent words cheaply (`2.55c` at `K=1` down to `0.63 cyc/u64`
-  at `K=1024`, `1.9x` to `2.9x` end-to-end Monte Carlo speedup, and bit-exact
-  results across dynamic work-stealing trees).
-- **Wide SIMD & strict `32 B`-state scalar loops (`RA64` & `RA32`):**
-  Runs at `2.41 cyc/u64` (`0.30 C/B`) in strict scalar 1D and sustains `32.2` to
-  `35.5 GiB/s` single-core (`77.6 GiB/s` OpenMP `2C/4T`) on `AVX2` with zero
-  integer multiplications (`0-imul`), avoiding the `vpmullq` bottleneck.
-- **Universal GPU & `0-u64` WebGPU (`WGSL`) shaders (`RA4x32`):**
-  Delivers bit-exact `CPU == CUDA == WebGPU` `4×32-bit` streams (`100% 0-MUL &
-  0-u64`, `0` register spills) and `4,412 MPaths/s` on Tesla T4 FP32 Asian GBM
-  without `curand_init` state-allocation overhead.
-- **Multiplier-less AI accelerators & vector NPUs (`RA32x32-vec`):**
-  Runs in `12.00` cycles/row in `3` vector registers with zero multipliers and
-  zero barrel rotators across Tenstorrent Wormhole, Blackhole, and Quasar SFPUs.
-- **0-DSP / 0-BRAM FPGA & custom digital logic (`RA32-rtl`):**
-  Synthesizes 1-word/clock steady datapaths in `272` LUT4 and standalone
-  2D-addressable cores in `824` LUT4 at `>120 MHz` (`18.2x`–`55.1x` smaller
-  logic footprint than `0-DSP` `Philox2x32-6`, freeing DSP slices for compute).
+```c
+typedef struct { uint64_t w, a, b, c; } ra64_t;
 
-### Verification & Benchmark Presentation (`family/` `v1.0.0`)
+static inline uint64_t ra64_next_u64(ra64_t *st) {
+    uint64_t w = st->w, a = st->a, b = st->b, c = st->c;
+    uint64_t out = ra64_rotl64(a ^ c, 29) + b;
+    st->w = w + UINT64_C(0x9E3779B97F4A7C15);  /* odd-Weyl period anchor */
+    st->a = b + w;
+    st->b = c + b;
+    st->c = c + ra64_rotl64(a, 17);
+    return out;
+}
+```
 
-Every production member is gated by formal round bijectivity proofs (`Z3`),
-reduced-round ablation failure boundaries, multi-seed/multi-orientation
-`PractRand` (up to 1 TiB + 57 adversarial 2D regimes), 3-mode/3-slice
-`TestU01 BigCrush` with decade p-value residual histograms, `Blackman-Vigna HWD`,
-`modlin`, exact Poisson collision checks (`coll-birth` / `Colsampler`), and
-pinned-core `LFENCE + RDTSCP` cycle tables with `CV%` stability ratings.
+Drop any header from `family/` directly into C/C++ (or use [`ra4x32.wgsl`](family/ra4x32/backends/ra4x32.wgsl) / [`ra4x32.cuh`](family/ra4x32/backends/ra4x32.cuh) on WebGPU & CUDA):
 
-### Preprint & Canonical Family (`family/`)
+```c
+#include "family/ra64/ra64.h"
 
-- **Preprint (Zenodo DOI):** Hamas A. Rahman, *"RA: Stream-Speed Random-Access Pseudorandom Number Generators Without Hardware Multipliers Across Architectures"* (Dec 2026), [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780).
-- **Standalone C99 Headers & Golden KATs (`v1.0.0`):** [`family/`](family/README.md) (`RA64`, `RA32`, `RA4x32` with CUDA/WGSL backends, `RA32x32-vec`, `RA32-rtl`).
-- **Interactive Multi-Family Web Visualizer:** [`visualizer/`](visualizer/README.md) (zero-build bit-exact step-by-step inspector for all five `v1.0.0` members; GitHub Pages target: [`https://hamzy-hams.github.io/ra_prng/`](https://hamzy-hams.github.io/ra_prng/)).
-- **Benchmark & Terabyte Validation Archive:** [`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md).
+ra64_t rng;
+ra64_init_2d(&rng, /*key=*/0x1234ULL, /*addr=*/42ULL);  /* 2D trajectory */
+uint64_t x0 = ra64_next_u64(&rng);                      /* stream 0-MUL  */
+double   u0 = ra64_next_double(&rng);                   /* [0.0, 1.0)    */
 
-### Background & Lineage
+uint64_t single = ra64_eval_2d_k1(0x1234ULL, 42ULL);    /* O(1) K=1 draw (== x0) */
+```
 
-Rooted in first-principles permutation and statistical-battery experiments
-dating back to 2023-2024 and formalized in mid-2025 with the CSAI2025 paper
-covering 32-bit `RA-PRNG2` and 64-bit `RA-PRNG3` (*ZepFold*), the architecture
-evolved through `RA-Core v1` and `RA-Core v2` (`src/ra_core/`) into the
-register-resident `v1.0.0` parameterized family under [`family/`](family/README.md)
-(`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`, `RA32-rtl`).
-
-## What's in this repository
-
-| Path | What it is | Status |
-|---|---|---|
-| `src/ra_prng2/c/`, `src/ra_prng2/python/` | The 32-bit generator described in the CSAI2025 paper — canonical (`ra_prng2.c`), OpenMP-parallel (`ra_prng2_thread.c`), struct-refactored (`ra_prng2_struct.c`, backs the Python binding), and a pure-Python reference port (`ra_prng2.py`) | Stable |
-| `src/ra_prng3/c/` | 64-bit experimental successor (`ZepFold` core), larger internal state, theoretical period up to 2^32832 | Experimental — **do not use** |
-| `src/ra_core/c/` | Current production `ra_core v2` addressable/orbit-addressing generator (`ra_core.c`, `ra_core.h`, `ra_core_engine.c`, `ra_core_engine.h`) — see the `ra_core v2` section below | Stable |
-| `pip-ra-core/` | Installable Python package (`ra-core`) wrapping `src/ra_core/c/` via `ctypes` and a Cython `numpy.random.BitGenerator` extension (see [`pip-ra-core/README.md`](pip-ra-core/README.md)) | Stable |
-| `bindings/cpython/` | Installable `pip install .` package — a `ctypes` wrapper calling straight into `ra_prng2_struct.c`, no logic reimplemented in Python | Stable |
-| `tests/` | Cross-language equivalence and unit tests for `ra_prng2` (paired with `pip-ra-core/tests/` for `ra_core`) | Active |
-| `tools/battery/` | Shared statistical test drivers (avalanche and PractRand gate helpers) | Research tooling |
-| `visualizer/` | Zero-build interactive step-by-step web visualizer for all five `v1.0.0` family members (`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`, `RA32-rtl`), verified bit-exact against `family/*/KAT.hex` | Active (`v1.0.0`) |
-| `benchmarks/comparisons/source/` | A *derived* file-shuffling CLI tool (`--input`/`--output`/`--seed`/...) built on the same mixing ideas but with its own permutation/index math — not the paper algorithm itself | Separate tool |
-| `benchmarks/results/`, `benchmarks/comparisons/` | Precomputed statistical-test output and throughput/entropy comparisons vs xoshiro256\*\*, PCG32, Philox4x32, ChaCha20, `/dev/urandom` | Reference data |
-| `experiments/` | Preserved `ra_core v2` statistical validation, shootout, Monte Carlo, cross-machine, and exploratory GPU evidence folders (earlier pre-v2 investigations remain in git history) | Paper evidence |
-| `sub-projects/` | Downstream applications (`image_encrypting`, `fingerprinting_tools`) | Placeholders, not yet implemented |
-| `research/` | Conference paper manuscripts — CSAI2025 (accepted by reviewers for oral presentation & publication, but never actually presented or published due to lack of funding), ICCS2026, and the current `ra_core v2` manuscript in [`research/2026-9_ra-core-paper/`](research/2026-9_ra-core-paper/REPRODUCIBILITY.md) | See Citation |
-
-See [`docs/STRUCTURE.md`](docs/STRUCTURE.md) for the full directory map and
-exactly how `ra_prng2`, `ra_prng3`, `ra_core`, and the CLI shuffle variants
-under `benchmarks/comparisons/source/` relate to each other.
-
-## RA Family Architecture Taxonomy
-
-All generators developed under the **RA-PRNG** umbrella follow a unified naming
-rule: **one canonical algorithm name defines one bit-exact output stream
-(Golden KAT)**. Execution backends (scalar C, AVX2 `x8`, AVX-512 `x16`, NEON, or
-CUDA/ROCm) must emit identical bits for the same family member and are never
-assigned separate algorithm names. Conversely, variants tailored to distinct
-silicon morphologies with modified arithmetic primitives carry explicit member
-names:
-
-| Family Member | API / Code Prefix | Generation & Silicon Role | Status |
-|---|---|---|---|
-| **`RA64`** | `ra64` (`family/ra64/`) | Native 64-bit register-resident (`32 B`) 2D addressable & `0-MUL` streaming flagship for 64-bit CPUs, AVX2, and multi-core servers | **Active (`v1.0.0`)** |
-| **`RA32`** | `ra32` (`family/ra32/`) | Compact 32-bit register-resident (`24 B`) 2D addressable & `0-MUL` streaming companion for 32-bit scalar and AVX2 workloads | **Active (`v1.0.0`)** |
-| **`RA4x32`** | `ra4x32` (`family/ra4x32/`) | Universal `4×32b` (`24 B`), `100% 0-MUL & 0-u64` engine with bit-exact parity across CPUs, CUDA GPUs, and WebGPU (`WGSL`) shaders | **Active (`v1.0.0`)** |
-| **`RA32x32-vec`** | `ra32x32_vec` (`family/ra32x32_vec/`) | `32×32b` (`12 B/lane`), `100% 0-MUL & 0-ROT` 3-register engine for AI vector units and high-throughput GPU 2D bursts | **Active (`v1.0.0`)** |
-| **`RA32-rtl`** | `ra32_rtl` (`family/ra32_rtl/`) | Gate-optimized `31-AND` XAG hardware variant (`100% 0-MUL`) targeting `0-DSP / 0-BRAM` FPGA and ASIC synthesis | **Active (`v1.0.0`)** |
-| **`RA-Core v2`** | `ra_core` (`src/ra_core/`) | Frozen array-buffered 32-bit 2D addressable/streaming generation (`Opsi_A3 + W2_D2_xag_opt + eng_v2_E2`) | **Stable (frozen `v2`)** |
-| **`RA-PRNG2`** | `ra_prng2` | First-generation dual-array (2x256) 32-bit generator (CSAI2025 / ICCS2026 manuscripts) | Stable (historical) |
-| **`RA-PRNG3` (*ZepFold*)** | `ra_prng3` | Early experimental 64-bit large-state prototype (superseded by the `RA64` track) | Legacy / experimental |
-| **`RA-Shuffle CLI`** | `benchmarks/comparisons/source/` | Derived file-shuffling CLI utility built on RA mixing concepts (distinct from canonical stream kernels) | Separate utility |
-
-## Research boundary
-
-This repository owns the RA generator design, production implementation,
-statistical evaluation, reproducibility checks, and manuscripts. Its application
-benchmarks characterize RA's behavior and suitable workloads; they do not by
-themselves establish a reason for an existing simulation project to replace its
-PRNG. End-to-end audits of external scientific simulation workflows (sampling,
-kernels, and build tuning independent of PRNG choice) are conducted separately
-outside this repository.
-
-## Build & install
+Verify all five standalone headers and 4,096-word cross-reference KATs in one command:
 
 ```bash
-make build-c          # -> build/bin/{ra_prng2, ra_prng2_thread, ra_prng3, ra_core}
-make build-ext        # -> build/lib/libra_prng2.so (used by bindings/cpython/_ra_prng2.py)
-make build-ext-core   # -> build/lib/libra_core_engine.so (used by pip-ra-core ctypes dev loop)
-make install          # editable install of ra_prng2 (pip install -e .)
-make test             # run tests/ (ra_prng2 Python/C equivalence tests)
-make clean            # remove build/ and pip-ra-core build artifacts
+cc -O3 -std=c99 family/test_family_kat.c -o test_family_kat && ./test_family_kat
 ```
 
-To verify `ra_core` directly and run the full test suite (both `ra_prng2` and
-`ra_core`, including frozen Golden KAT vectors):
+---
 
-```bash
-make build-c build-ext build-ext-core
-./build/bin/ra_core validate
-pip install ./pip-ra-core
-pytest tests/ pip-ra-core/tests/
-```
+## The Five Canonical Realizations (`v1.0.0`)
 
-Or compile the standalone C binaries manually:
+One canonical name defines **one frozen bit-exact output stream (`KAT.hex`)**
+across scalar C, SIMD (`AVX2`), GPU (`CUDA`), shader (`WGSL`), and RTL backends.
+Distinct silicon constraints use explicit family members:
 
-```bash
-# Standard ra_prng2
-gcc -O3 -march=native -std=gnu17 -include stdalign.h src/ra_prng2/c/ra_prng2.c -o ra_prng2
+| Realization | Output (`State`) | Arithmetic Profile | Primary Hardware Role | Header & KAT |
+| --- | --- | --- | --- | --- |
+| **[`RA64`](family/ra64/README.md)** | `1×64b` (`32 B`) | `0-MUL` step (`ADD/XOR/ROT`) | **64-bit CPUs & Multi-Core Servers** (scalar, `AVX2`, OpenMP) | [`ra64.h`](family/ra64/ra64.h) · [`KAT.hex`](family/ra64/KAT.hex) |
+| **[`RA32`](family/ra32/README.md)** | `1×32b` (`24 B`) | `0-MUL` step (`32-bit ARX`) | **32-bit Scalar & Single-Sample SIMD** (`u32` scalar, `AVX2 x8`) | [`ra32.h`](family/ra32/ra32.h) · [`KAT.hex`](family/ra32/KAT.hex) |
+| **[`RA4x32`](family/ra4x32/README.md)** | `4×32b` (`24 B`) | `100% 0-MUL & 0-u64` | **Universal GPU (`CUDA`) & WebGPU (`WGSL`)** (`CPU == GPU == WGSL` bit-exact) | [`ra4x32.h`](family/ra4x32/ra4x32.h) · [`backends/`](family/ra4x32/backends/) |
+| **[`RA32x32-vec`](family/ra32x32_vec/README.md)** | `32×32b` (`12 B/lane`) | `100% 0-MUL & 0-ROT` | **AI Vector Units (VPUs/NPUs) & GPU 2D Bursts** (`3` vector regs, `12 cyc/row`) | [`ra32x32_vec.h`](family/ra32x32_vec/ra32x32_vec.h) · [`KAT.hex`](family/ra32x32_vec/KAT.hex) |
+| **[`RA32-rtl`](family/ra32_rtl/README.md)** | `1×32b/clk` (`24 B` FF) | `100% 0-MUL`, `0-DSP`, `0-BRAM` | **FPGA & ASIC Dedicated Logic** (`272` / `824` LUT4 @ `124.4 MHz` on ECP5) | [`ra32_rtl.h`](family/ra32_rtl/ra32_rtl.h) · [`KAT.hex`](family/ra32_rtl/KAT.hex) |
 
-# OpenMP-enabled ra_prng2
-gcc -O3 -march=native -std=gnu17 -include stdalign.h -fopenmp src/ra_prng2/c/ra_prng2_thread.c -o ra_prng2_thread
+---
 
-# Production ra_core v2 CLI
-gcc -O3 -march=native -std=gnu17 -include stdalign.h src/ra_core/c/ra_core.c -o ra_core
-```
+## Performance Benchmarks Across Silicon
 
-The default output is either the raw random stream or the result of the
-folding process, depending on the binary.
+Full cross-machine `LFENCE + RDTSCP` stability tables (`RawCV%` / `IQRCV%`),
+compiler-flag audits, OpenMP scaling, CUDA timing harnesses, and Yosys/nextpnr
+reports are archived in [`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md) and
+[`benchmarks/speed/cycle_stability_v3.md`](benchmarks/speed/cycle_stability_v3.md).
 
-### Python
+| Target & Regime | RA Realization | Measured Throughput / Latency | External Baselines (Same Harness) |
+| --- | --- | --- | --- |
+| **CPU 1D Strict Scalar** (`i3-1115G4`, `-fno-tree-vectorize -fno-unroll-loops`) | **`RA64`** (`32 B`, `0-MUL`) | **`2.41 cyc/u64`** (`0.30 C/B`, `9.25 GiB/s`) | **#1 among 256-bit-state PRNGs**: beats `sfc64` (`2.60c`), `xoshiro256++` (`3.04c`), `xoshiro256**` (`3.17c`), `SplitMix64` (`3.46c` strict). Only 64-bit-state `wyrand` (`8 B`, `2.10c`) is faster |
+| **CPU 2D `(key, addr)` Bursts & `AVX2`** (`K = 1 -> 1024`, `-O3 -march=native`) | **`RA64`** (`32 B`, `0-MUL`) | **`2.55c` (`K=1`) → `0.69c` (`K=255`, `32.22 GiB/s`) → `0.63c` (`K=1024`, `35.53 GiB/s`)** | Beats `xoshiro256++` (`3.65c → 1.01c`, `20.97 GiB/s`) and `Squares64` (`4.36c → 4.08c`, `5.03 GiB/s`) without `vpmullq` |
+| **Multi-Core CPU (`2C/4T` OpenMP)** | **`RA64`** & **`RA32`** | **`77.58 GiB/s`** (2D `K=256`); **`2.91x`** faster dynamic work-stealing tree (`BIT-EXACT`) | Beats `xoshiro256++` (`66.51 GiB/s`), `wyrand` (`21.86 GiB/s`), `Philox4x32-7` (`16.6 GiB/s`), `Squares64` (`12.18 GiB/s`) |
+| **GPU CUDA 2D Bursts & Monte Carlo** (`NVIDIA Tesla T4` `sm_75`, `0` spills) | **`RA32x32-vec`**, **`RA64`**, **`RA4x32`** | **`1,870 GB/s`** (`RA32x32-vec` 2D) · **`1,815 GB/s`** (`RA64` 2D) · **`4,412 MPaths/s`** (`RA4x32` FP32 Asian GBM) | Ranks **#1/#2** in 2D bursts over `Philox4x32-7` (`1,763 GB/s`) & `Philox4x32-10` (`1,233 GB/s`). `RA4x32` (`0-MUL/0-u64`) beats `Philox-10` (`4,157 MPaths/s`) & matches `cuRAND_Philox` (`4,437`) without `4.52 ms` `curand_init` |
+| **AI Vector Unit (`Tenstorrent SFPU`)** (`Wormhole B0`, `Blackhole`, `Quasar`) | **`RA32x32-vec`** (`0-MUL`, `0-ROT`) | **`12.00 cyc/row`** (`3` vector regs, `0` cross-chip bit mismatches) | **`2.14x–2.51x`** dropout tile speedup over 2-round Wang-hash (`35–37 cyc/row`); 24-bit float-multiply hashes fail `PractRand` at `16 MiB` |
+| **FPGA / ASIC (`0-DSP`, `0-BRAM`)** (`Lattice ECP5-25K`, `Yosys + nextpnr`) | **`RA32-rtl`** | **`272 LUT4`** steady (`121.1 MHz`) · **`824 LUT4`** full 2D core (`124.4 MHz`) | **`18.2x–55.1x` smaller** and **`8.4x` faster** than `0-DSP` `Philox2x32-6` (`14,988 LUT4 @ 14.8 MHz`) |
 
-```bash
-pip install .              # ra_prng2 package (compiles libra_prng2.so with gcc)
-pip install ./pip-ra-core  # ra_core package (compiles libra_core_engine.so + Cython BitGenerator)
-```
+<p align="center">
+  <img src="docs/assets/fig2_amortization_curve.png" alt="2D Trajectory Amortization Curve Across Burst Length K" width="92%">
+</p>
 
-Because compilation uses `-march=native`, install **on the machine it will
-run on** — do not copy a wheel built on one machine to another with a
-different CPU.
+<p align="center">
+  <img src="docs/assets/fig7_gpu_t4_shootout.png" alt="NVIDIA Tesla T4 GPU Parallel Performance" width="48%">
+  <img src="docs/assets/fig4_cross_silicon_cost.png" alt="FPGA LUT4 and AI VPU Silicon Lowering" width="48%">
+</p>
 
-```python
-from bindings.cpython._ra_prng2 import RaPrng2
+### Honest Trade-Offs: When NOT to Use vs. When to Use RA
 
-r = RaPrng2(seed=42)
-r.next()        # one output
-r.advance(10)   # advance 10 outputs, return the last
-```
+- **Use dedicated `8 B` 1D generators (`wyrand`)** if you only run a single flat
+  scalar stream on a 64-bit CPU, never index `(key, addr)` coordinates, and
+  accept 64-bit state capacity (`2.10c` vs `RA64`'s `2.41c`). On 32-bit scalar
+  1D loops where 64-bit multiplies are cheap, `PCG32` (`3.60c`) also beats
+  scalar `RA32` (`4.22c`).
+- **Use hardware-multiplied `Philox4x32`** for ultra-short `K = 1..4` GPU draws
+  when native `IMAD.HI` throughput dominates (`48–55` vs `30–41 GCoords/s`) and
+  WebGPU `0-u64` parity is not needed.
+- **Use `RA-PRNG`** when you need reproducible 2D `(key, addr)` trajectories
+  (`1 thread == N threads` under dynamic work-stealing), `AVX2`/`RVV`/`NEON`
+  vectorization without 64-bit vector multiplies, bit-exact `CPU == CUDA == WebGPU (WGSL)`
+  streams (`RA4x32`), multiplier-less AI vector kernels (`RA32x32-vec`), or
+  `0-DSP / 0-BRAM` FPGA/ASIC cores (`RA32-rtl`).
 
-For the `ra_core` Python API (`eval_k1`, `generate`, `generate_x8`,
-`RaCoreEngine`, `RaCoreBitGenerator`), see [`pip-ra-core/README.md`](pip-ra-core/README.md).
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the build workflow and coding conventions.
+---
 
-## Statistical validation
+## Terabyte-Scale Statistical Validation
 
-Results below are for `ra_prng2` (`benchmarks/results/ra_prng2_original/`):
+Every `v1.0.0` realization passes formal bijectivity proofs (`Z3 UNSAT`) and
+full-scale empirical batteries with **zero failures** (raw logs and p-value
+distributions in [`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md)):
 
-* **Dieharder**: 113 PASSED, 2 WEAK, 0 FAILED — WEAK flags are expected and
-  also appear in Xoshiro, PCG, and ChaCha20
-* **NIST STS**: full battery passed, all sub-tests within the expected
-  pass-rate range
-* **TestU01 BigCrush** (v1.2.3): all 160 statistics passed, no failures
-* **PractRand**: no anomalies through 128 GB of output
+| Realization | Formal Proof | `PractRand` (1D + Adversarial 2D) | `TestU01 BigCrush` (`normal` / `bitrev` / `lsb`) | `SmokeRand full` (`1–2 TiB`) & `coll64dec` (`2 TiB`) | `Blackman–Vigna HWD` (`1 TiB`) | Algebraic & Birthday (`modlin` / `coll-birth` / `NIST` / `gjrand`) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **`RA64`** | `Z3 UNSAT` | **`1 TiB × 2`** + `19/19` 2D (`66 GiB`) PASS | **`480 / 480`** PASS (`+` 3 slices) | **`65 / 65`** (`Q=4.00`) · `ncoll=3` (`p=0.433`) | **PASS** (`p=0.599`) | **All PASS** (`16/16` 48-bit Poisson `p=0.287`) |
+| **`RA32`** | `Z3 UNSAT` | **`1 TiB × 2`** + `19/19` 2D (`66 GiB`) PASS | **`480 / 480`** PASS | **`64 / 65`** + 1 mild (`Q=4.00`) · `ncoll=1` (`p=0.092`) | **PASS** (`p=0.520`) | **All PASS** (`16/16` 48-bit Poisson `p=0.309`) |
+| **`RA4x32`** | `Z3 UNSAT` | **`1 TiB × 2`** + `19/19` 2D (`62 GiB`) PASS | **`480 / 480`** PASS | **`65 / 65`** (`Q=4.00`) · `ncoll=1` (`p=0.092`) | **PASS** (`p=0.626`) | **All PASS** (`CPU == CUDA == WGSL` KAT `0` diff) |
+| **`RA32x32-vec`** | `Z3 UNSAT` | **`128 GiB × 2`** + `20 GB` 5-regime PASS | **`480 / 480`** PASS | **`65 / 65`** (`Q=4.00`) · `ncoll=3` (`p=0.433`) | **PASS** (`p=0.309`) | **All PASS** (`WH == BH == Quasar` `0/4,096` diff) |
+| **`RA32-rtl`** | `Z3 UNSAT` | **`128 GiB × 2`** PASS | **`479 / 480`** + 1 mild PASS | **`65 / 65`** (`Q=4.00`) · `ncoll=5` (`p=0.785`) | **PASS** (`p=0.887`) | **All PASS** (`C99 == Verilog` `568/568` KAT `0` diff) |
 
-For `ra_core v2` validation (57/57 PractRand regimes, 8 GiB canonical orbit,
-114-subtest Dieharder, 2D SAC/BIC, and frozen Golden KATs), see the
-[final battery report](experiments/2026-11-04_v2-final-battery/RESULTS.md).
+---
 
-## Performance
+## Repository Layout & Earlier Generations
 
-Historical `ra_prng2`/`ra_prng3` throughput comparisons on Intel Core i3-1115G4
-/ Arch Linux 6.8.7 / GCC 13.2.0 are archived under `benchmarks/comparisons/`:
+| Path | Contents |
+| --- | --- |
+| [`family/`](family/README.md) | **Canonical `v1.0.0` standalone C99 headers**, Golden `KAT.hex` vectors, CUDA/WGSL backends, and [`test_family_kat.c`](family/test_family_kat.c) |
+| [`visualizer/`](visualizer/README.md) | Zero-build interactive step-by-step web visualizer ([live on GitHub Pages](https://hamzy-hams.github.io/ra_prng/)), verified bit-exact against `family/*/KAT.hex` |
+| [`benchmarks/`](benchmarks/SUMMARY.md) | Terabyte statistical logs (`statistical/`), cross-machine cycle stability (`speed/`), Monte Carlo & work-stealing workloads (`workloads/`), and FPGA/VPU synthesis (`hardware/`) |
+| [`pip-ra-core/`](pip-ra-core/README.md) & [`src/ra_core/`](src/ra_core/) | Earlier array-buffered 32-bit 2D engine (`RA-Core v2`, frozen for reproducibility) with Cython `numpy.random.BitGenerator` bindings (`pip install ./pip-ra-core`) |
+| `src/ra_prng2/`, `bindings/cpython/` | First-generation dual-array 32-bit generator from the CSAI2025 manuscript (`make build-c && make test`) |
+| `research/`, `experiments/`, [`docs/`](docs/STRUCTURE.md) | Archived manuscripts, `RA-Core v2` reproducibility artifacts ([`REPRODUCIBILITY.md`](research/2026-9_ra-core-paper/REPRODUCIBILITY.md)), testing SOP, and methodological [`ERRATA.md`](docs/ERRATA.md) |
 
-* `ra_prng2` outperforms ChaCha20 and `/dev/urandom` in raw throughput
-* `ra_prng3` (experimental) surpasses Philox4x32 in raw RNG throughput
+---
 
-> **Note:** An earlier pre-2026-09 throughput claim (30,303 MB/s) turned out to
-> be non-reproducible (~7,019 MB/s replaying the same formula on this machine),
-> and a September 2026 `ra_core v1` `singleblock K=255` figure (20,018 MB/s)
-> was later invalidated by a Dead-Code Elimination audit (see
-> [`docs/ERRATA.md`](docs/ERRATA.md)). Use only the re-verified `ra_core v2`
-> reports linked below for current performance claims.
+## License & Citation
 
-### `ra_core v2` (C core and Python binding)
+Dual-track open licensing preserves friction-free commercial/open-source adoption
+alongside academic attribution:
 
-The current production formula is `Opsi_A3` + `W2_D2_xag_opt` with the
-`eng_v2_E2` stateful engine (`src/ra_core/c/`, wrapped in `pip-ra-core/`). It
-was promoted on 2026-11-04 after passing the final statistical battery and
-bit-exactness gates; cross-machine validation on a second host was completed on
-2026-11-05. The current manuscript is
-[`research/2026-9_ra-core-paper/DRAFT_v2.md`](research/2026-9_ra-core-paper/DRAFT_v2.md)
-with [`ieee/main.tex`](research/2026-9_ra-core-paper/ieee/main.tex), its
-compiled PDF, and the frozen checksum index in
-[`REPRODUCIBILITY.md`](research/2026-9_ra-core-paper/REPRODUCIBILITY.md).
+- **Source code, headers, bindings, tests, benchmarks, and visualizer**
+  (`family/`, `src/`, `bindings/`, `pip-ra-core/`, `tests/`, `tools/`,
+  `benchmarks/`, `visualizer/`): **Apache License 2.0** ([`LICENSE`](LICENSE)
+  and [`NOTICE`](NOTICE)).
+- **Manuscripts, specifications, figures, and documentation** (`research/`,
+  `docs/`): **Creative Commons Attribution 4.0 (CC BY 4.0)**
+  ([`LICENSE-DOCS`](LICENSE-DOCS)).
 
-For current measurements and their exact scope, see:
+Machine-readable metadata is provided in [`CITATION.cff`](CITATION.cff) (or use
+GitHub's **"Cite this repository"** button):
 
-* [Final battery, KAT freeze, and production microbenchmark](experiments/2026-11-04_v2-final-battery/RESULTS.md)
-* [Stateful OTF engine optimization (`eng_v2_E2`)](experiments/2026-11-04_v2-engine-opt/RESULTS.md)
-* [Fairness-audited PRNG shootout and Monte Carlo baselines](experiments/2026-11-04_v2-prng-shootout-and-mc/RESULTS.md) ([fairness audit](experiments/2026-11-04_v2-prng-shootout-and-mc/FAIRNESS_AUDIT.md))
-* [Clean same-work Monte Carlo shootout](experiments/2026-11-04_v2-clean-mc-harness/RESULTS.md)
-* [Second-machine cross-compiler validation](experiments/2026-11-05_v2-vps-final-benchmark/RESULTS.md)
-* [Exploratory GPU parity and timing study](experiments/2026-11-05_gpu-batch1/RESULTS.md) (and [initial K1 Colab probe](experiments/2026-11-05_gpu-colab-k1/RESULTS.md))
+- **Hamas A. Rahman** (Dec 2026), *"RA: Stream-Speed Random-Access Pseudorandom
+  Number Generators Without Hardware Multipliers Across Architectures,"* Zenodo
+  preprint, DOI: [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780).
 
-The GPU study establishes bit-exact CPU/GPU parity on one Blackwell device; it
-is not a general GPU performance claim.
-
-#### Historical development and benchmark notes
-
-The RA lineage grew out of first-principles random-sampling experiments started
-before this repository existed (2022-2024): early Python prototypes built to
-sample large integer search spaces (originally for reverse-Collatz exploration)
-were iteratively stripped of slow bit-by-bit state steps, reworked into
-whole-word array permutations to pass the NIST Statistical Test Suite, and
-ported to low-level C in 2024-2025. That effort crystallized in mid-2025 (June
-2025) as `ra_prng2` (32-bit dual-array in-place permutation) and `ra_prng3`
-(*ZepFold*, an early 64-bit large-state prototype), both presented in the
-CSAI2025 paper (*"ra_prng2 and Beyond..."*) and expanded in the ICCS2026
-manuscript. While those first-generation stateful engines passed standard
-batteries (BigCrush, PractRand 128 GB, NIST STS, Dieharder) with competitive
-sequential throughput, parallel simulation and reproducible replay workloads
-demanded direct `(key, addr)` random access without copying kilobyte-scale state
-tables.
-
-That requirement led to `ra_core`, beginning with the September 2026 `v1`
-dual-mode addressable design (`ra_core_orbit` for continuous multi-cycle streams
-and `ra_core_singleblock` for bounded `K <= 255` bursts), which introduced
-64-bit `(key, addr_hi)` addressing to eliminate birthday-paradox collisions
-under repeated 32-bit keys.
-Subsequent diagnostics showed that `v1` still suffered from 1D affine
-key-mixing coupling under constant-coordinate seeding, an `O(N)` end-of-cycle
-reseed scan, and a serial lag-1 feedback dependency; these motivated the
-`v2` redesign (`Opsi_A3`, `W2_D2_xag_opt`, and `eng_v2_E2`).
-
-A disassembly audit on 2026-11-02 also found that the earlier September 2026
-`20,018 MB/s` (`0.191 ns/word`) throughput claim for `v1` `singleblock K=255`
-was a GCC `-O3` Dead-Code Elimination artifact caused by benchmarking with
-`raw_stream = NULL`. That correction and earlier methodological errata are
-documented in [`docs/ERRATA.md`](docs/ERRATA.md), and the pre-v2 experiment
-artifacts remain preserved in pre-v2 git history.
-
-## Validation Archives (`benchmarks/` & `experiments/`)
-
-- **[`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md):** Unified Terabyte
-  statistical validation (`PractRand`, `TestU01 BigCrush` 3-mode, `SmokeRand`
-  `full` + `coll64dec 2 TiB`, `HWD 1 TiB`, `modlin`, `coll-birth`), cross-machine
-  `LFENCE + RDTSCP` speed tables, OpenMP scaling, Tesla T4 CUDA SIMT benchmarks,
-  and Yosys/ECP5 + Tensix SFPU hardware synthesis for the `v1.0.0` `family/`
-  realizations.
-- **`experiments/`:** Seven preserved `ra_core v2` validation directories
-  backing `src/ra_core/c/`, `pip-ra-core/`, and `research/2026-9_ra-core-paper/`.
-
-## Released Milestones & Ongoing Tracks (`v1.0.0`)
-
-* **Register-resident 2D CPU & GPU/WebGPU family (`RA64`, `RA32`, `RA4x32` — `v1.0.0` released):**
-  standalone zero-dependency C99 headers ([`family/`](family/README.md)) with
-  frozen Golden KATs, `AVX2` SIMD paths, and bit-exact CUDA/WebGPU (`WGSL`)
-  backends.
-* **Specialized AI vector & `0-DSP` hardware cores (`RA32x32-vec`, `RA32-rtl` — `v1.0.0` released):**
-  `12`-cycle rotate-free/multiply-free 32-lane vector kernel (`0/4,096`
-  cross-chip mismatch across Wormhole, Blackhole, and Quasar) and `0-DSP/0-BRAM`
-  XAG hardware core verified against Verilog simulation and ECP5 place-and-route.
-* **Preprint DOI & interactive bit-exact visualizer (`v1.0.0` live):**
-  published on Zenodo ([`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780))
-  alongside the live zero-build step-by-step web visualizer at
-  [`https://hamzy-hams.github.io/ra_prng/`](https://hamzy-hams.github.io/ra_prng/).
-* **Ongoing ecosystem integrations:** upstream community benchmark evaluations
-  and native SIMD (`AVX-512`, `ARM NEON/SVE`, `RISC-V RVV 1.0`) / shader ports
-  governed by the bit-exact backend contract in [`family/README.md`](family/README.md).
-
-## License
-
-This repository uses dual-track open licensing so the code can be freely adopted
-and benchmarked across open-source and commercial systems while preserving clear
-authorship attribution:
-
-* **Source code, bindings, test suites, benchmarks, visualizer, and tooling** (`src/`,
-  `family/`, `bindings/`, `pip-ra-core/`, `tests/`, `tools/`, `benchmarks/`, `visualizer/`): licensed
-  under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE)) with
-  mandatory attribution notices in [`NOTICE`](NOTICE).
-* **Research manuscripts, specifications, and written documentation**
-  (`research/`, `docs/`): licensed under the **Creative Commons Attribution 4.0
-  International License (CC BY 4.0)** ([`LICENSE-DOCS`](LICENSE-DOCS)).
-
-## Citation
-
-Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff)
-(use GitHub's **"Cite this repository"** button for BibTeX or APA). When citing
-or redistributing any member of the RA-PRNG family, please attribute **Hamas A.
-Rahman** and link to [`https://github.com/hamzy-hams/ra_prng`](https://github.com/hamzy-hams/ra_prng).
-
-Manuscripts and Preprint DOI:
-
-* **RA Family Preprint (Dec 2026, Zenodo DOI [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780)):**
-  Hamas A. Rahman, *"RA: Stream-Speed Random-Access Pseudorandom Number
-  Generators Without Hardware Multipliers Across Architectures"* — covers the
-  five canonical `v1.0.0` realizations (`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`,
-  `RA32-rtl`).
-* **CSAI2025** (mid-2025 manuscript covering `ra_prng2` and `ra_prng3` /
-  *ZepFold*; accepted by reviewers for oral presentation & publication, but not
-  presented due to funding constraints): *"ra_prng2 and Beyond: An Array-Based
-  PRNG Architecture for Efficient Random Generation"*
-  (`research/csai2025_ra_prng/`)
-* **ICCS2026** (prepared manuscript): *"Array-Native Randomness: An Efficient
-  Unified Permutation-Generation Architecture with Deterministic and High
-  Sensitivity Properties"* (`research/iccs2026_ra_prng/`)
-* **`RA-Core v2` manuscript**: *"`ra_core v2`: Deferred Prefix Computation and
-  2D Cross-Pre-Mixed Seeding for Addressable Permutation-Stream Pseudorandom
-  Number Generation"*
-  ([`research/2026-9_ra-core-paper/DRAFT_v2.md`](research/2026-9_ra-core-paper/DRAFT_v2.md))
-
-## Contribution
-
-External code contributions are gated by the 4-tier statistical and bit-exactness
-promotion policy in [`docs/TESTING_SOP.md`](docs/TESTING_SOP.md) and
-[`CONTRIBUTING.md`](CONTRIBUTING.md). Technical feedback, benchmark reports, and
-discussions are welcome via GitHub Issues and Discussions.
-
-## Author
-
-Created and maintained by **Hamas A. Rahman** (**[@hamzy-hams](https://github.com/hamzy-hams)**),
-independent researcher in pseudorandom number generation, low-level systems,
-and algorithmic optimization.
-
-- **Author**: Hamas A. Rahman
-- **GitHub**: [github.com/hamzy-hams](https://github.com/hamzy-hams)
-- **Repository**: [github.com/hamzy-hams/ra_prng](https://github.com/hamzy-hams/ra_prng)
-- **Discord**: `hamzyhams`
-- **Contact Email**: nexthamas95@gmail.com
+Created and maintained by **Hamas A. Rahman** ([@hamzy-hams](https://github.com/hamzy-hams) · [Website](https://hamzy-hams.github.io) · [ORCID](https://orcid.org/0009-0002-6083-0295) · [nexthamas95@gmail.com](mailto:nexthamas95@gmail.com)).

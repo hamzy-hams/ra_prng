@@ -38,17 +38,16 @@ frozen Golden KAT contract [`KAT.hex`](KAT.hex).
 ## Silicon & Cross-Platform Highlights
 
 - **NVIDIA Tesla T4 (`sm_75`, CUDA 13.0, `0` spills):**
-  - `G4` Asian Option GBM (`FP32`, `1M` paths, `0.0 ULP` `1T == Grid`):
+  - End-to-end Asian Option GBM Monte Carlo (`FP32`, `1M` paths, `0.0 ULP` `1T == Grid`):
     **`4,412.0 MPaths/s`** (`+6.1%` vs `Philox4x32-10` `4,156.8`, `+5.1%` vs
     `Philox4x32-7` `4,196.7`, within `0.57%` of `cuRAND_Philox` `4,437.1`
     without `4.52 ms` `curand_init` or global state overhead).
-  - `G1` single-thread latency: **`4.48 clk/B`** (`1.69x` faster than
+  - Single-thread latency: **`4.48 clk/B`** (`1.69x` faster than
     `Philox4x32-10` `7.56`).
-  - `G2a` in-register 1D / `G2b` Salmon 2D: **`1,503.0 / 1,392.6 GB/s`**
-    (`+22.9%` / `+12.9%` vs `Philox4x32-10`), `G3b` GDDR6 saturation `230.3 GB/s`.
-  - `G3a` short 2D bursts (`K=1/4/8`): `37.29 / 30.17 / 21.53 GCoords/s`
-    (trade-off vs `Philox4x32` `IMAD.HI` and the archived `SHF`-thrifty `V2`
-    ablation `40.65 / 38.95 / 27.48 GCoords/s` on quarter-rate Turing `SHF`).
+  - In-register 1D / 2D burst throughput (`256 B/coord`): **`1,503.0 / 1,392.6 GB/s`**
+    (`+22.9%` / `+12.9%` vs `Philox4x32-10`), GDDR6 write saturation `230.3 GB/s`.
+  - Short 2D bursts (`K=1/4/8`): `37.29 / 30.17 / 21.53 GCoords/s`
+    (trade-off vs `Philox4x32` `IMAD.HI` on quarter-rate Turing funnel shifts).
 - **WebGPU `WGSL` (Live Vulkan `Intel UHD TGL GT2`):** `0-u64`, `0-MUL`,
   bit-exact against `KAT.hex` and `4,096`-coord C parity.
 
