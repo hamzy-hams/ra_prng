@@ -1,0 +1,241 @@
+
+***** PMCP version 13 --standard *****
+
+
+
+============
+binr -c 1/280 (3834792 bytes)
+=======
+dim = 128 ; rnk = 127 ; p = 1
+dim = 256 ; rnk = 254 ; p = 0.5
+dim = 1280 ; rnk = 1275 ; p = 0.0625
+done 8 matrices ; largest 3328 X 3328
+
+processed in 0 seconds. Thu Dec 24 19:13:45 2026
+
+one sided P value (very small numbers are bad)
+P = 0.403
+
+
+============
+rda 1/1 (1073741824 bytes)
+=======
+chisquare (df=749)  755 (p = 0.429)
+extreme = 0.000536 (108 -) (p = 0.331)
+zero1st = 0.000897 (21 -) (p = 0.489)
+ext = 3863593 ; exk = 290206 ; expect = 291999
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.701
+
+
+============
+z9 1/1 (1073741824 bytes)
+=======
+mix3 extreme = 2.82742 (lags = 0100001) low weight 44
+mix3 extreme = 2.80253 (lags = 1102) medium weight 378
+mix3 extreme = 4.08145 (lags = 22021002) high weight 6138
+bits per word =  32 : sub-test P value = 0.463
+
+mix3 extreme = 1.83027 (lags = 0100001) low weight 44
+mix3 extreme = 3.18937 (lags = 001021) medium weight 378
+mix3 extreme = 3.78298 (lags = 01201002) high weight 6138
+bits per word = 128 : sub-test P value = 0.802
+
+mix3 extreme = 2.67311 (lags = 00011) low weight 44
+mix3 extreme = 3.05197 (lags = 100021) medium weight 378
+mix3 extreme = 3.72689 (lags = 0022202) high weight 6138
+bits per word = 512 : sub-test P value = 0.631
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.845
+
+
+============
+diff12 1/7 (153391689 bytes)
+=======
+order =  0 : chis =       2041 ;  p = 0.934172
+order =  1 : chis =       2030 ;  p = 0.792205
+order =  2 : chis =       2036 ;  p = 0.867258
+order =  3 : chis =       2003 ;  p = 0.492948
+order =  4 : chis =       1955 ;  p = 0.145548
+order =  5 : chis =       2104 ;  p = 0.372865
+order =  6 : chis =       1895 ;  p = 0.0149752
+order =  7 : chis =       2007 ;  p = 0.53209
+order =  8 : chis =       2026 ;  p = 0.752159
+order =  9 : chis =       1996 ;  p = 0.425232
+order = 10 : chis =       2031 ;  p = 0.814214
+order = 11 : chis =       1985 ;  p = 0.329002
+
+processed 1.5e+08 bytes in 5 seconds. Thu Dec 24 19:13:50 2026
+
+one sided P value (very small numbers are bad)
+P = 0.166
+
+
+============
+lownda 1/2 (536870912 bytes)
+=======
+extreme = 0.000531   (4 4 18 +)
+transform = 4.03   (9 7 12)
+pvals (0.999 0.495)
+
+processed 5.4e+08 bytes in 9 seconds. Thu Dec 24 19:13:54 2026
+
+one sided P value (very small numbers are bad)
+P = 0.745
+
+
+============
+nda 1/28 (38347922 bytes)
+=======
+extreme = 6.83e-06   (4 8 39 +)
+transform = 3.66   (d 3 39)
+pvals (0.0805 0.954)
+
+processed 3.8e+07 bytes in 2 seconds. Thu Dec 24 19:13:47 2026
+
+one sided P value (very small numbers are bad)
+P = 0.155
+
+
+============
+v256 1/1 (1073741824 bytes)
+=======
+minimum = 136  (prob =    0.2077334036    0.4967013241)
+maximum = 186  (prob =    0.7560141229    0.9817071774)
+
+expected range [ 14.0 17.8 23.9 44.9 56.1 65.3 ]
+chi-squared =        34.34426
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.787
+
+
+============
+mod3 1/1 (1073741824 bytes)
+=======
+chis =         19567.6 ; df = 19682 ; p = 0.71712
+mix3 extreme = 4.17377 ; p = 0.32506
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.544
+
+
+============
+selfcor 1/1 (1073741824 bytes)
+=======
+forward (msb) : mean=-0.003636 ; sd=0.991434 ; ext = 4.689208 (3277)
+==> p = 0.086
+reverse (lsb) : mean=0.004982 ; sd=1.002992 ; ext = 4.321620 (28113)
+==> p = 0.398
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.165
+
+
+============
+rda16 1/12 (89478485 bytes)
+=======
+simple
+chis = 69866 (p = 0.638)
+extreme = 1.03e-05 (16806 +) (p = 0.514)
+zero1st = 1.06e-05 (20587 -) (p = 0.524)
+ext = 503 ; exk = 87 ; expect = 136
+
+zero1st
+zero1st = 7.42e-05 (6578 +) (p = 0.994)
+ext = 599 ; exk = 90 ; expect = 57.2
+
+
+processed 8.9e+07 bytes in 4 seconds. Thu Dec 24 19:13:49 2026
+
+one sided P value (very small numbers are bad)
+P = 0.944
+
+
+============
+z9 -t 1/1 (1073741824 bytes)
+=======
+transitions
+mix3 extreme = 2.29496 (lags = 02) low weight 44
+mix3 extreme = 3.72420 (lags = 1000012) medium weight 378
+mix3 extreme = 3.61132 (lags = 12110101) high weight 6138
+bits per word =  32 : sub-test P value = 0.199
+
+mix3 extreme = 2.23465 (lags = 00000001) low weight 44
+mix3 extreme = 2.54204 (lags = 0101002) medium weight 378
+mix3 extreme = 3.90479 (lags = 00222002) high weight 6138
+bits per word = 128 : sub-test P value = 0.824
+
+mix3 extreme = 2.49883 (lags = 011) low weight 44
+mix3 extreme = 3.10975 (lags = 0010021) medium weight 378
+mix3 extreme = 3.91360 (lags = 11120122) high weight 6138
+bits per word = 512 : sub-test P value = 0.809
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.487
+
+
+============
+sh5da 1/1 (1073741824 bytes)
+=======
+native byte order : (df=364) chis=339.24  p = 0.82
+extreme = 0.000967 (295 +) (p = 0.297)
+reverse byte order: (df=364) chis=364.98  p = 0.476
+extreme = 0.00139 (110 -) (p = 0.399)
+
+processed 1.1e+09 bytes in 14 seconds. Thu Dec 24 19:13:59 2026
+
+one sided P value (very small numbers are bad)
+P = 0.756
+
+
+============
+slicerda 1/3 (357913941 bytes)
+=======
+expected range [ 633 662 699 799 841 875 ]
+ 0 :       740.39180
+ 2 :       784.09507
+ 4 :       801.29450
+ 6 :       784.37099
+ 8 :       793.35396
+10 :       748.27361
+12 :       758.01512
+14 :       758.90689
+16 :       735.71465
+18 :       786.12932
+20 :       766.27359
+22 :       706.35125
+24 :       673.37265
+26 :       697.80819
+28 :       702.64925
+30 :       743.28091
+extreme = 6.92e-05 (8 456 +)
+pvals (0.781 0.564)
+
+processed 3.6e+08 bytes in 7 seconds. Thu Dec 24 19:13:52 2026
+
+one sided P value (very small numbers are bad)
+P = 0.81
+
+
+====================
+completed 13 tests
+13 out of 13 tests ok.
+
+
+Overall summary one sided P-value (smaller numbers bad)
+P = 0.888 : ok

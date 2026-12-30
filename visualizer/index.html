@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RA-PRNG v1.0.0 — Interactive Multi-Family Bit-Exact Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row topbar-main">
+      <div class="brand">
+        <span class="brand-title">RA-PRNG</span>
+        <span class="brand-tag">v1.0.0</span>
+        <select id="member-select" aria-label="RA family member">
+          <option value="ra64">RA64 (1×64b · CPU)</option>
+          <option value="ra32">RA32 (1×32b · Scalar/AVX2)</option>
+          <option value="ra4x32">RA4x32 (4×32b · GPU/WGSL)</option>
+          <option value="ra32x32_vec">RA32x32-vec (32×32b · Vector)</option>
+          <option value="ra32_rtl">RA32-rtl (1×32b · FPGA/ASIC)</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="seed-controls">
+        <label class="ctrl-label">
+          <span>Mode</span>
+          <select id="coord-mode-select">
+            <option value="2d">2D (key, addr)</option>
+            <option value="seed64">KAT seed64</option>
+          </select>
+        </label>
+
+        <label class="ctrl-label" id="enc-mode-wrap">
+          <span>Input</span>
+          <select id="input-mode-select">
+            <option value="hex">Hex / Int</option>
+            <option value="utf8">UTF-8</option>
+          </select>
+        </label>
+
+        <label class="ctrl-label" id="key-wrap">
+          <span class="c-key">key</span>
+          <input id="key-input" type="text" value="0x0000000000000000" spellcheck="false" />
+        </label>
+
+        <label class="ctrl-label" id="addr-wrap">
+          <span class="c-addr">addr</span>
+          <input id="addr-input" type="text" value="0x9e3779b97f4a7c15" spellcheck="false" />
+        </label>
+
+        <label class="ctrl-label is-hidden" id="seed64-wrap">
+          <span class="c-key">seed64</span>
+          <input id="seed64-input" type="text" value="0x0" spellcheck="false" />
+          <button type="button" class="mini-btn" id="btn-kat-0">0x0</button>
+          <button type="button" class="mini-btn" id="btn-kat-1234">0x1234</button>
+        </label>
+
+        <label class="ctrl-label" id="ra64-fmt-wrap">
+          <span>64b</span>
+          <select id="ra64-fmt-select">
+            <option value="split">2×32b Split</option>
+            <option value="full">64b Full</option>
+          </select>
+        </label>
+
+        <label class="ctrl-label is-hidden" id="vec-lane-wrap">
+          <span class="c-wl">Lane l</span>
+          <select id="vec-lane-select"></select>
+        </label>
+
+        <label class="ctrl-label ctrl-check is-hidden" id="vec-premix-wrap" title="Pre-mix (key, addr) via fmix32 before lane offset k1 + l">
+          <input id="vec-premix-check" type="checkbox" checked />
+          <span>fmix32</span>
+        </label>
+
+        <label class="ctrl-label">
+          <span>Steps</span>
+          <input id="steps-input" type="number" min="1" max="128" value="16" />
+        </label>
+      </div>
+
+      <div class="transport">
+        <button type="button" id="btn-first" title="Step 0 (I_2D Init)">|&lt;</button>
+        <button type="button" id="btn-prev" title="Previous step">&lt;</button>
+        <span id="step-badge" class="step-badge">Step 0 / 16</span>
+        <button type="button" id="btn-play" title="Play / Pause">&#9655;</button>
+        <button type="button" id="btn-next" title="Next step">&gt;</button>
+        <button type="button" id="btn-last" title="Last step">&gt;|</button>
+        <input id="speed-slider" type="range" min="1" max="10" value="5" title="Playback speed" />
+      </div>
+
+      <div class="hud-tabs">
+        <button type="button" class="tab-btn active" data-view="algo">Algorithm</button>
+        <button type="button" class="tab-btn" data-view="diff">Diff HUD</button>
+        <button type="button" class="tab-btn" data-view="kat">2D Grid &amp; KAT</button>
+        <button type="button" class="tab-btn hex-toggle" id="btn-hex" title="Toggle inline hex values">+Hex</button>
+        <button type="button" class="kat-pill" id="selftest-pill" title="Click to inspect Golden KAT verification">KAT ...</button>
+      </div>
+    </div>
+
+    <div class="topbar-row topbar-meta">
+      <span id="meta-banner"></span>
+      <span class="meta-links">
+        <a href="https://github.com/hamzy-hams/ra_prng" target="_blank" rel="noopener">GitHub</a>
+        &middot;
+        <a href="https://doi.org/10.5281/zenodo.25732780" target="_blank" rel="noopener">DOI 10.5281/zenodo.25732780</a>
+        &middot;
+        Apache-2.0
+        &middot;
+        Visual style inspired by <a href="https://sha256algorithm.com/" target="_blank" rel="noopener">sha256algorithm.com</a>
+      </span>
+    </div>
+  </header>
+
+  <main>
+    <!-- VIEW 1: ALGORITHM WORKBENCH -->
+    <section id="view-algo" class="canvas-view active">
+      <div class="four-col-canvas" id="four-col-canvas">
+        <aside class="col-panel" id="col-explain">
+          <div class="panel-title">Architecture &amp; Step Guide</div>
+          <div id="member-specs" class="spec-grid"></div>
+          <div id="step-explain" class="explain-box"></div>
+          <pre id="ascii-flow" class="ascii-flow"></pre>
+          <div class="howto-box">
+            <strong>Controls:</strong>
+            <ul>
+              <li>Hover any <span class="c-out">signal row</span> to highlight its SVG dataflow bus wires.</li>
+              <li>Click any row in <em>Output Stream</em> to jump directly to that step.</li>
+              <li>Switch <em>Mode &rarr; KAT seed64</em> to step bit-exactly through frozen <code>KAT.hex</code> vectors.</li>
+            </ul>
+          </div>
+        </aside>
+
+        <aside class="col-panel" id="col-output">
+          <div class="panel-title">
+            <span>Output Stream</span>
+            <span id="output-col-sub" class="muted"></span>
+          </div>
+          <div id="output-table" class="mono-table"></div>
+        </aside>
+
+        <section class="col-panel col-workbench" id="col-workbench">
+          <div class="panel-title">
+            <span id="workbench-title">Stacked-Binary Workbench</span>
+            <span id="workbench-stage-badge" class="stage-badge"></span>
+          </div>
+          <div class="bus-legend">
+            <span><code class="c-addr">[─●─▶</code> Left bus: intra-step signal feed</span>
+            <span><span class="emit-tag">&rarr; Stream</span> PATH A: one-way output (not carried)</span>
+            <span><code class="c-wl">]╌╌╌◀</code> Right bus: PATH B carry-out to next step</span>
+          </div>
+          <div id="workbench-stage" class="workbench-stage">
+            <svg id="flow-svg" class="flow-svg" aria-hidden="true"></svg>
+            <details id="wvars-details" open class="wvars-box">
+              <summary id="wvars-summary">Carry-In State Registers</summary>
+              <div id="wvars-body" class="wvars-body"></div>
+            </details>
+            <div id="calc-canvas" class="calc-canvas"></div>
+          </div>
+        </section>
+
+        <aside class="col-panel" id="col-state">
+          <div class="panel-title">
+            <span>State &amp; Lane Inspector</span>
+            <span id="state-col-sub" class="muted"></span>
+          </div>
+          <div id="state-inspector" class="state-inspector"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DIFF HUD -->
+    <section id="view-diff" class="canvas-view">
+      <div class="ext-canvas">
+        <div class="ext-head">
+          <div>
+            <h2>Differential Avalanche &amp; Diffusion Cascade (Stream A vs Stream B)</h2>
+            <p class="muted">Click any bit in <code>key_B</code> or <code>addr_B</code> to flip it and trace how differences propagate across <code>I_2D(key, addr)</code> and <code>Core(T, O)</code>.</p>
+          </div>
+          <div class="diff-controls">
+            <label class="ctrl-label">
+              <span>Inspect Step</span>
+              <select id="diff-step-select"></select>
+            </label>
+            <button type="button" class="mini-btn" id="btn-flip-k0">Flip key[0]</button>
+            <button type="button" class="mini-btn" id="btn-flip-kmsb">Flip key[MSB]</button>
+            <button type="button" class="mini-btn" id="btn-flip-a0">Flip addr[0]</button>
+            <button type="button" class="mini-btn" id="btn-flip-amsb">Flip addr[MSB]</button>
+            <button type="button" class="mini-btn" id="btn-diff-reset">Reset B = A</button>
+          </div>
+        </div>
+
+        <div class="diff-strip-panel">
+          <div class="strip-row">
+            <div class="strip-meta">
+              <span class="c-key">key_B</span>
+              <span id="diff-key-hex" class="muted"></span>
+            </div>
+            <div id="diff-key-strip" class="bit-strip-click"></div>
+          </div>
+          <div class="strip-row">
+            <div class="strip-meta">
+              <span class="c-addr">addr_B</span>
+              <span id="diff-addr-hex" class="muted"></span>
+            </div>
+            <div id="diff-addr-strip" class="bit-strip-click"></div>
+          </div>
+        </div>
+
+        <div class="ext-two-col">
+          <div class="ext-card">
+            <div class="panel-title">
+              <span>Per-Stage Diffusion Cascade</span>
+              <span id="diff-cascade-sub" class="muted"></span>
+            </div>
+            <div id="diff-cascade-body" class="diff-table"></div>
+          </div>
+          <div class="ext-card">
+            <div class="panel-title">
+              <span>Output Stream XOR Delta</span>
+              <span id="diff-stream-mean" class="c-out"></span>
+            </div>
+            <div id="diff-stream-body" class="diff-table"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 2D GRID & GOLDEN KAT HUD -->
+    <section id="view-kat" class="canvas-view">
+      <div class="ext-canvas">
+        <div class="ext-head">
+          <div>
+            <h2>2D Random-Access Coordinate Grid &amp; Golden KAT Verifier</h2>
+            <p class="muted">Live browser verification against frozen <code>family/*/KAT.hex</code> vectors, direct <code>O(1)</code> 2D <code>(key, addr)</code> addressing matrix, and IEEE-754 <code>next_double()</code> inspection.</p>
+          </div>
+          <div id="kat-global-summary" class="kat-summary-badge"></div>
+        </div>
+
+        <div class="ext-card">
+          <div class="panel-title">
+            <span>Frozen Golden KAT Self-Verification (All 5 v1.0.0 Members)</span>
+            <span class="muted">seed64 = 0x0 &amp; seed64 = 0x1234 (first 8 canonical words each)</span>
+          </div>
+          <div id="kat-table-body" class="kat-grid"></div>
+        </div>
+
+        <div class="ext-two-col">
+          <div class="ext-card">
+            <div class="panel-title">
+              <span>2D Coordinate Matrix (key + &Delta;k, addr + &Delta;a)</span>
+              <span id="coord-grid-sub" class="muted">Click any cell to load into Workbench</span>
+            </div>
+            <div id="coord-grid-body"></div>
+          </div>
+
+          <div class="ext-card">
+            <div class="panel-title">
+              <span>IEEE-754 <code>next_double()</code> Inspector</span>
+              <span id="double-sub" class="muted"></span>
+            </div>
+            <div id="double-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="ra_family_core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

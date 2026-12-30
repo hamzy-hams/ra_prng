@@ -1,5 +1,15 @@
 # Developer tools — ra_prng
 
+## Local status and verification CLI (`tools/ra_dev.py`, gitignored)
+
+`tools/ra_dev.py` is a local developer entrypoint for checking repo state, frozen `ra_core v2` invariants, and local experiments without ad-hoc Python snippets:
+
+```bash
+python3 tools/ra_dev.py brief          # <1s: HEAD, ra_core.h SHA-256, MANIFEST.sha256
+python3 tools/ra_dev.py check --quick  # invariants, sizeof(ra_core_engine_t), C11 strict, ASan/UBSan
+python3 tools/ra_dev.py check --full   # plus `make ARCH_FLAGS=-mavx2 test`
+```
+
 ## Fairness shootout runner
 
 `experiments/2026-11-04_v2-prng-shootout-and-mc/run_fairness.py` rebuilds and runs the four benchmark binaries on one allowed CPU core, then checks every microbenchmark result against seven raw timing samples and every Monte Carlo timing row against five raw samples. It records the exact commands, compiler, CPU, hashes, and sampling summary in `data/fairness_manifest.json`. `render_fairness_results.py` regenerates `RESULTS.md` from JSON. No network service is used.
@@ -33,3 +43,22 @@ samples plus source hashes, GPU identity, and compile logs. The folder's
 embedded in the notebook. Host-only and differential checks can be run from
 that directory before Colab. This is an exploratory runner, not a published
 GPU result.
+
+## Interactive multi-family `v1.0.0` web visualizer (`visualizer/`)
+
+`visualizer/` is a tracked, zero-build, zero-dependency static web visualizer
+(`index.html`, `style.css`, `ra_family_core.js`, `app.js`) modeled after
+`sha256algorithm.com`. It traces all five canonical `v1.0.0` family members
+(`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`, `RA32-rtl`) bit-exactly across
+`Step 0: I_2D(key, addr)` and `Steps 1..K: Core(T, O)` with stacked-binary
+signal wire routing, a Differential Avalanche HUD, and a 2D Coordinate Grid /
+Golden KAT Verifier HUD.
+
+```bash
+python3 visualizer/verify_bit_exact.py   # verifies all 5 family/*/KAT.hex + C99 differential parity
+python3 -m http.server 8080 --directory visualizer
+```
+
+Automated GitHub Pages deployment (`https://hamzy-hams.github.io/ra_prng/`) is
+configured via `.github/workflows/pages.yml` on push to `main` (staging only
+static browser assets after `verify_bit_exact.py` passes).

@@ -1,0 +1,574 @@
+[
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 32,
+    "cand": "C0",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 331.72,
+    "log": "logs/cont_N32_C0_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "[Low8/32]BCFN(2+0,13-3,T)",
+            "R": "-6.7",
+            "p": "1-1.3e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 32,
+    "cand": "C1",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 324.98,
+    "log": "logs/cont_N32_C1_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 32,
+    "cand": "C2",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 258.55,
+    "log": "logs/cont_N32_C2_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 31,
+            "len": "2GB",
+            "test": "[Low8/32]BCFN(2+2,13-2,T)",
+            "R": "-8.1",
+            "p": "1-1.8e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 32,
+    "cand": "C3",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 268.19,
+    "log": "logs/cont_N32_C3_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 8,
+    "cand": "C0",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 331.31,
+    "log": "logs/cont_N8_C0_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 8,
+    "cand": "C1",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 331.06,
+    "log": "logs/cont_N8_C1_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 8,
+    "cand": "C2",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 334.99,
+    "log": "logs/cont_N8_C2_32GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 35,
+    "max_label": "32GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "FPF-14+6/16:all",
+            "R": "-4.9",
+            "p": "1-2.1e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "[Low8/32]BCFN(2+0,13-2,T)",
+            "R": "-7.2",
+            "p": "1-8.0e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "31": {
+        "label": "2GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "32": {
+        "label": "4GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "33": {
+        "label": "8GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "34": {
+        "label": "16GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "35": {
+        "label": "32GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "cont",
+    "N": 8,
+    "cand": "C3",
+    "tlmax": "32GB",
+    "seed": 42,
+    "elapsed_s": 353.79,
+    "log": "logs/cont_N8_C3_32GB.log"
+  }
+]

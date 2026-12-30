@@ -1,0 +1,1600 @@
+[
+  {
+    "verdict": "FAIL",
+    "max_log2": 17,
+    "max_label": "128KB",
+    "first_fail_log2": 17,
+    "first_fail_label": "128KB",
+    "first_fail_test": "BCFN(2+0,13-9,T) (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 17,
+        "len": "128KB",
+        "test": "BCFN(2+0,13-9,T)",
+        "R": "+50.2",
+        "p": "2.1e-12",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 17,
+        "len": "128KB",
+        "test": "BCFN(2+1,13-9,T)",
+        "R": "+33.1",
+        "p": "1.5e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 17,
+        "len": "128KB",
+        "test": "BCFN(2+2,13-9,T)",
+        "R": "+26.9",
+        "p": "3.6e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 17,
+        "len": "128KB",
+        "test": "BCFN(2+3,13-9,T)",
+        "R": "+26.1",
+        "p": "5.6e-7",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 17,
+        "len": "128KB",
+        "test": "DC6-9x1Bytes-1",
+        "R": "+10.3",
+        "p": "1.4e-5",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 17,
+        "len": "128KB",
+        "test": "FPF-14+6/16:cross",
+        "R": "+9.9",
+        "p": "1.3e-7",
+        "sev": "very suspicious"
+      }
+    ],
+    "milestones": {
+      "16": {
+        "label": "64KB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 16,
+            "len": "64KB",
+            "test": "BCFN(2+0,13-9,T)",
+            "R": "+24.1",
+            "p": "1.5e-6",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 16,
+            "len": "64KB",
+            "test": "BCFN(2+1,13-9,T)",
+            "R": "+16.0",
+            "p": "1.0e-4",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "17": {
+        "label": "128KB",
+        "verdict": "FAIL",
+        "flag_count": 6,
+        "flags": [
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "BCFN(2+0,13-9,T)",
+            "R": "+50.2",
+            "p": "2.1e-12",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "BCFN(2+1,13-9,T)",
+            "R": "+33.1",
+            "p": "1.5e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "BCFN(2+2,13-9,T)",
+            "R": "+26.9",
+            "p": "3.6e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "BCFN(2+3,13-9,T)",
+            "R": "+26.1",
+            "p": "5.6e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+10.3",
+            "p": "1.4e-5",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 17,
+            "len": "128KB",
+            "test": "FPF-14+6/16:cross",
+            "R": "+9.9",
+            "p": "1.3e-7",
+            "sev": "very suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": "256",
+    "spec": "C5_L0_R6",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 4.2,
+    "log": "logs/corr_bitplane_N256_C5_L0_R6_256MB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "[Low1/32]Gap-16:B",
+            "R": "-4.1",
+            "p": "1-1.4e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": "256",
+    "spec": "C5_L0_R4",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 21.75,
+    "log": "logs/corr_bitplane_N256_C5_L0_R4_256MB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 27,
+    "max_label": "128MB",
+    "first_fail_log2": 27,
+    "first_fail_label": "128MB",
+    "first_fail_test": "BCFN(2+9,13-7,T) (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+0,13-3,T)",
+        "R": "+9.2",
+        "p": "3.8e-4",
+        "sev": "unusual"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+1,13-3,T)",
+        "R": "+15.0",
+        "p": "6.9e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+3,13-3,T)",
+        "R": "+10.4",
+        "p": "9.9e-5",
+        "sev": "unusual"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+5,13-5,T)",
+        "R": "+14.0",
+        "p": "1.1e-5",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+7,13-6,T)",
+        "R": "+13.4",
+        "p": "5.2e-5",
+        "sev": "unusual"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+8,13-6,T)",
+        "R": "+27.4",
+        "p": "8.4e-10",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+9,13-7,T)",
+        "R": "+40.5",
+        "p": "7.9e-13",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+10,13-8,T)",
+        "R": "+27.6",
+        "p": "6.0e-8",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+11,13-8,T)",
+        "R": "+27.4",
+        "p": "6.6e-8",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+12,13-9,T)",
+        "R": "+24.5",
+        "p": "1.2e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+13,13-9,T)",
+        "R": "+39.2",
+        "p": "6.2e-10",
+        "sev": "very suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "SUSPICIOUS",
+        "flag_count": 5,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+1,13-3,T)",
+            "R": "+8.9",
+            "p": "5.1e-4",
+            "sev": "unusual"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+8,13-7,T)",
+            "R": "+22.8",
+            "p": "1.7e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+9,13-8,T)",
+            "R": "+22.4",
+            "p": "1.2e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+10,13-8,T)",
+            "R": "+23.3",
+            "p": "7.2e-7",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+11,13-9,T)",
+            "R": "+18.9",
+            "p": "2.2e-5",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "FAIL",
+        "flag_count": 11,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+0,13-3,T)",
+            "R": "+9.2",
+            "p": "3.8e-4",
+            "sev": "unusual"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+1,13-3,T)",
+            "R": "+15.0",
+            "p": "6.9e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+3,13-3,T)",
+            "R": "+10.4",
+            "p": "9.9e-5",
+            "sev": "unusual"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+5,13-5,T)",
+            "R": "+14.0",
+            "p": "1.1e-5",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+7,13-6,T)",
+            "R": "+13.4",
+            "p": "5.2e-5",
+            "sev": "unusual"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+8,13-6,T)",
+            "R": "+27.4",
+            "p": "8.4e-10",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+9,13-7,T)",
+            "R": "+40.5",
+            "p": "7.9e-13",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+10,13-8,T)",
+            "R": "+27.6",
+            "p": "6.0e-8",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+11,13-8,T)",
+            "R": "+27.4",
+            "p": "6.6e-8",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+12,13-9,T)",
+            "R": "+24.5",
+            "p": "1.2e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+13,13-9,T)",
+            "R": "+39.2",
+            "p": "6.2e-10",
+            "sev": "very suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": "4",
+    "spec": "C5_L0_R4",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.9,
+    "log": "logs/corr_bitplane_N4_C5_L0_R4_256MB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 25,
+    "max_label": "32MB",
+    "first_fail_log2": 25,
+    "first_fail_label": "32MB",
+    "first_fail_test": "BCFN(2+2,13-5,T) (FAIL)",
+    "fail_count": 3,
+    "flags_at_max": [
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+0,13-4,T)",
+        "R": "+13.8",
+        "p": "5.4e-6",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+1,13-4,T)",
+        "R": "+14.1",
+        "p": "4.0e-6",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+2,13-5,T)",
+        "R": "+28.6",
+        "p": "2.1e-11",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+3,13-5,T)",
+        "R": "+24.2",
+        "p": "1.1e-9",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+4,13-5,T)",
+        "R": "+25.3",
+        "p": "4.5e-10",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+5,13-6,T)",
+        "R": "+33.7",
+        "p": "5.4e-12",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+6,13-6,T)",
+        "R": "+22.5",
+        "p": "3.8e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+7,13-7,T)",
+        "R": "+22.6",
+        "p": "2.0e-7",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+8,13-8,T)",
+        "R": "+31.5",
+        "p": "6.1e-9",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+9,13-8,T)",
+        "R": "+29.0",
+        "p": "2.5e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+10,13-9,T)",
+        "R": "+41.2",
+        "p": "2.2e-10",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "BCFN(2+11,13-9,T)",
+        "R": "+37.6",
+        "p": "1.4e-9",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "DC6-9x1Bytes-1",
+        "R": "+9.2",
+        "p": "2.2e-5",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "FPF-14+6/16:(0,14-0)",
+        "R": "+11.8",
+        "p": "1.6e-10",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "FPF-14+6/16:(2,14-2)",
+        "R": "+9.0",
+        "p": "1.2e-7",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "FPF-14+6/16:all",
+        "R": "+15.8",
+        "p": "2.7e-14",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 25,
+        "len": "32MB",
+        "test": "FPF-14+6/16:cross",
+        "R": "+11.6",
+        "p": "1.2e-9",
+        "sev": "VERY SUSPICIOUS"
+      }
+    ],
+    "milestones": {
+      "24": {
+        "label": "16MB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 4,
+        "flags": [
+          {
+            "log2": 24,
+            "len": "16MB",
+            "test": "BCFN(2+4,13-6,T)",
+            "R": "+13.6",
+            "p": "4.3e-5",
+            "sev": "unusual"
+          },
+          {
+            "log2": 24,
+            "len": "16MB",
+            "test": "BCFN(2+5,13-6,T)",
+            "R": "+17.6",
+            "p": "1.9e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 24,
+            "len": "16MB",
+            "test": "FPF-14+6/16:(0,14-1)",
+            "R": "+6.9",
+            "p": "7.6e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 24,
+            "len": "16MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+7.9",
+            "p": "7.1e-7",
+            "sev": "very suspicious"
+          }
+        ]
+      },
+      "25": {
+        "label": "32MB",
+        "verdict": "FAIL",
+        "flag_count": 17,
+        "flags": [
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+0,13-4,T)",
+            "R": "+13.8",
+            "p": "5.4e-6",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+1,13-4,T)",
+            "R": "+14.1",
+            "p": "4.0e-6",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+2,13-5,T)",
+            "R": "+28.6",
+            "p": "2.1e-11",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+3,13-5,T)",
+            "R": "+24.2",
+            "p": "1.1e-9",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+4,13-5,T)",
+            "R": "+25.3",
+            "p": "4.5e-10",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+5,13-6,T)",
+            "R": "+33.7",
+            "p": "5.4e-12",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+6,13-6,T)",
+            "R": "+22.5",
+            "p": "3.8e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+7,13-7,T)",
+            "R": "+22.6",
+            "p": "2.0e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+8,13-8,T)",
+            "R": "+31.5",
+            "p": "6.1e-9",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+9,13-8,T)",
+            "R": "+29.0",
+            "p": "2.5e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+10,13-9,T)",
+            "R": "+41.2",
+            "p": "2.2e-10",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "BCFN(2+11,13-9,T)",
+            "R": "+37.6",
+            "p": "1.4e-9",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+9.2",
+            "p": "2.2e-5",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+11.8",
+            "p": "1.6e-10",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "FPF-14+6/16:(2,14-2)",
+            "R": "+9.0",
+            "p": "1.2e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+15.8",
+            "p": "2.7e-14",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 25,
+            "len": "32MB",
+            "test": "FPF-14+6/16:cross",
+            "R": "+11.6",
+            "p": "1.2e-9",
+            "sev": "VERY SUSPICIOUS"
+          }
+        ]
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": "4",
+    "spec": "C5_L0_R6",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.77,
+    "log": "logs/corr_bitplane_N4_C5_L0_R6_256MB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 20,
+    "max_label": "1MB",
+    "first_fail_log2": 20,
+    "first_fail_label": "1MB",
+    "first_fail_test": "BCFN(2+0,13-7,T) (FAIL)",
+    "fail_count": 5,
+    "flags_at_max": [
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "BCFN(2+0,13-7,T)",
+        "R": "+38.4",
+        "p": "3.5e-12",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "BCFN(2+1,13-7,T)",
+        "R": "+52.7",
+        "p": "1.7e-16",
+        "sev": "FAIL !"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "BCFN(2+2,13-8,T)",
+        "R": "+50.4",
+        "p": "9.5e-14",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "BCFN(2+3,13-8,T)",
+        "R": "+47.4",
+        "p": "5.6e-13",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "BCFN(2+4,13-8,T)",
+        "R": "+45.5",
+        "p": "1.7e-12",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "BCFN(2+5,13-9,T)",
+        "R": "+42.5",
+        "p": "1.1e-10",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "DC6-9x1Bytes-1",
+        "R": "+8.9",
+        "p": "8.2e-5",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 20,
+        "len": "1MB",
+        "test": "FPF-14+6/16:cross",
+        "R": "+8.3",
+        "p": "8.2e-7",
+        "sev": "suspicious"
+      }
+    ],
+    "milestones": {
+      "19": {
+        "label": "512KB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 6,
+        "flags": [
+          {
+            "log2": 19,
+            "len": "512KB",
+            "test": "BCFN(2+0,13-8,T)",
+            "R": "+14.9",
+            "p": "1.0e-4",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 19,
+            "len": "512KB",
+            "test": "BCFN(2+1,13-8,T)",
+            "R": "+20.2",
+            "p": "4.5e-6",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 19,
+            "len": "512KB",
+            "test": "BCFN(2+2,13-8,T)",
+            "R": "+23.8",
+            "p": "5.5e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 19,
+            "len": "512KB",
+            "test": "BCFN(2+3,13-8,T)",
+            "R": "+16.0",
+            "p": "5.3e-5",
+            "sev": "unusual"
+          },
+          {
+            "log2": 19,
+            "len": "512KB",
+            "test": "BCFN(2+4,13-9,T)",
+            "R": "+22.5",
+            "p": "3.6e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 19,
+            "len": "512KB",
+            "test": "BCFN(2+5,13-9,T)",
+            "R": "+19.4",
+            "p": "1.7e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "20": {
+        "label": "1MB",
+        "verdict": "FAIL",
+        "flag_count": 8,
+        "flags": [
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "BCFN(2+0,13-7,T)",
+            "R": "+38.4",
+            "p": "3.5e-12",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "BCFN(2+1,13-7,T)",
+            "R": "+52.7",
+            "p": "1.7e-16",
+            "sev": "FAIL !"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "BCFN(2+2,13-8,T)",
+            "R": "+50.4",
+            "p": "9.5e-14",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "BCFN(2+3,13-8,T)",
+            "R": "+47.4",
+            "p": "5.6e-13",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "BCFN(2+4,13-8,T)",
+            "R": "+45.5",
+            "p": "1.7e-12",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "BCFN(2+5,13-9,T)",
+            "R": "+42.5",
+            "p": "1.1e-10",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+8.9",
+            "p": "8.2e-5",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 20,
+            "len": "1MB",
+            "test": "FPF-14+6/16:cross",
+            "R": "+8.3",
+            "p": "8.2e-7",
+            "sev": "suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_seq",
+    "N": "256",
+    "spec": "C5_L0_R6",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 9.76,
+    "log": "logs/corr_seq_N256_C5_L0_R6_256MB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "N": "256",
+    "spec": "C5_L0_R4",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 27.3,
+    "log": "logs/corr_seq_N256_C5_L0_R4_256MB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 27,
+    "max_label": "128MB",
+    "first_fail_log2": 27,
+    "first_fail_label": "128MB",
+    "first_fail_test": "BCFN(2+5,13-5,T) (FAIL)",
+    "fail_count": 6,
+    "flags_at_max": [
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+0,13-3,T)",
+        "R": "+13.7",
+        "p": "2.7e-6",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+1,13-3,T)",
+        "R": "+13.7",
+        "p": "2.9e-6",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+2,13-3,T)",
+        "R": "+21.1",
+        "p": "9.2e-10",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+3,13-3,T)",
+        "R": "+15.5",
+        "p": "3.7e-7",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+4,13-4,T)",
+        "R": "+15.9",
+        "p": "6.8e-7",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+5,13-5,T)",
+        "R": "+31.2",
+        "p": "2.1e-12",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+6,13-5,T)",
+        "R": "+37.2",
+        "p": "9.7e-15",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+7,13-6,T)",
+        "R": "+25.5",
+        "p": "3.5e-9",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+8,13-6,T)",
+        "R": "+32.1",
+        "p": "1.9e-11",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+9,13-7,T)",
+        "R": "+52.4",
+        "p": "2.1e-16",
+        "sev": "FAIL !"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+10,13-8,T)",
+        "R": "+51.3",
+        "p": "5.8e-14",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+11,13-8,T)",
+        "R": "+38.0",
+        "p": "1.3e-10",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+12,13-9,T)",
+        "R": "+50.0",
+        "p": "2.3e-12",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "BCFN(2+13,13-9,T)",
+        "R": "+61.3",
+        "p": "6.7e-15",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "DC6-9x1Bytes-1",
+        "R": "+9.3",
+        "p": "2.6e-5",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "FPF-14+6/16:(0,14-0)",
+        "R": "+13.8",
+        "p": "2.2e-12",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "FPF-14+6/16:(1,14-0)",
+        "R": "+6.8",
+        "p": "6.6e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "FPF-14+6/16:(2,14-0)",
+        "R": "+7.5",
+        "p": "1.3e-6",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "FPF-14+6/16:all",
+        "R": "+16.4",
+        "p": "7.9e-15",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 27,
+        "len": "128MB",
+        "test": "FPF-14+6/16:cross",
+        "R": "+12.9",
+        "p": "3.2e-11",
+        "sev": "VERY SUSPICIOUS"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 7,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+2,13-4,T)",
+            "R": "+10.9",
+            "p": "1.0e-4",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+6,13-6,T)",
+            "R": "+15.8",
+            "p": "7.5e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+9,13-8,T)",
+            "R": "+22.7",
+            "p": "1.0e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+10,13-8,T)",
+            "R": "+20.2",
+            "p": "4.4e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+6.8",
+            "p": "6.3e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+8.6",
+            "p": "1.5e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "FPF-14+6/16:cross",
+            "R": "+8.2",
+            "p": "1.8e-7",
+            "sev": "very suspicious"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "FAIL",
+        "flag_count": 20,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+0,13-3,T)",
+            "R": "+13.7",
+            "p": "2.7e-6",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+1,13-3,T)",
+            "R": "+13.7",
+            "p": "2.9e-6",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+2,13-3,T)",
+            "R": "+21.1",
+            "p": "9.2e-10",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+3,13-3,T)",
+            "R": "+15.5",
+            "p": "3.7e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+4,13-4,T)",
+            "R": "+15.9",
+            "p": "6.8e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+5,13-5,T)",
+            "R": "+31.2",
+            "p": "2.1e-12",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+6,13-5,T)",
+            "R": "+37.2",
+            "p": "9.7e-15",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+7,13-6,T)",
+            "R": "+25.5",
+            "p": "3.5e-9",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+8,13-6,T)",
+            "R": "+32.1",
+            "p": "1.9e-11",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+9,13-7,T)",
+            "R": "+52.4",
+            "p": "2.1e-16",
+            "sev": "FAIL !"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+10,13-8,T)",
+            "R": "+51.3",
+            "p": "5.8e-14",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+11,13-8,T)",
+            "R": "+38.0",
+            "p": "1.3e-10",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+12,13-9,T)",
+            "R": "+50.0",
+            "p": "2.3e-12",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+13,13-9,T)",
+            "R": "+61.3",
+            "p": "6.7e-15",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+9.3",
+            "p": "2.6e-5",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+13.8",
+            "p": "2.2e-12",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "FPF-14+6/16:(1,14-0)",
+            "R": "+6.8",
+            "p": "6.6e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "FPF-14+6/16:(2,14-0)",
+            "R": "+7.5",
+            "p": "1.3e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+16.4",
+            "p": "7.9e-15",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "FPF-14+6/16:cross",
+            "R": "+12.9",
+            "p": "3.2e-11",
+            "sev": "VERY SUSPICIOUS"
+          }
+        ]
+      }
+    },
+    "mode": "corr_seq",
+    "N": "4",
+    "spec": "C5_L0_R6",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 22.06,
+    "log": "logs/corr_seq_N4_C5_L0_R6_256MB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "BCFN(2+4,13-3,T)",
+        "R": "+9.9",
+        "p": "1.7e-4",
+        "sev": "unusual"
+      },
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "BCFN(2+6,13-5,T)",
+        "R": "+15.5",
+        "p": "3.0e-6",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "BCFN(2+7,13-5,T)",
+        "R": "+14.4",
+        "p": "8.2e-6",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "BCFN(2+8,13-6,T)",
+        "R": "+18.9",
+        "p": "6.8e-7",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "BCFN(2+9,13-6,T)",
+        "R": "+22.4",
+        "p": "4.2e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "BCFN(2+14,13-9,T)",
+        "R": "+30.9",
+        "p": "4.5e-8",
+        "sev": "suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "BCFN(2+8,13-7,T)",
+            "R": "+15.5",
+            "p": "2.6e-5",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+8,13-6,T)",
+            "R": "+16.9",
+            "p": "3.1e-6",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 6,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "BCFN(2+4,13-3,T)",
+            "R": "+9.9",
+            "p": "1.7e-4",
+            "sev": "unusual"
+          },
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "BCFN(2+6,13-5,T)",
+            "R": "+15.5",
+            "p": "3.0e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "BCFN(2+7,13-5,T)",
+            "R": "+14.4",
+            "p": "8.2e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "BCFN(2+8,13-6,T)",
+            "R": "+18.9",
+            "p": "6.8e-7",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "BCFN(2+9,13-6,T)",
+            "R": "+22.4",
+            "p": "4.2e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "BCFN(2+14,13-9,T)",
+            "R": "+30.9",
+            "p": "4.5e-8",
+            "sev": "suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_seq",
+    "N": "4",
+    "spec": "C5_L0_R4",
+    "tlmin": "16KB",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 24.89,
+    "log": "logs/corr_seq_N4_C5_L0_R4_256MB.log"
+  }
+]

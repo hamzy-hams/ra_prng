@@ -1,0 +1,94 @@
+[
+  {
+    "verdict": "PASS",
+    "total_stats": 144,
+    "anomalies": [],
+    "battery": "crush",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 1770.35,
+    "log": "testu01/logs/crush_C5_L2_R9_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 144,
+    "anomalies": [],
+    "battery": "crush",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 1788.75,
+    "log": "testu01/logs/crush_C5_L2_R9_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "MILD",
+    "total_stats": 144,
+    "anomalies": [
+      {
+        "id": 39,
+        "test": "CollisionPermut, r = 0",
+        "p": "9.5e-4",
+        "sev": "MILD"
+      }
+    ],
+    "battery": "crush",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 2026.35,
+    "log": "testu01/logs/crush_C5_L2_R9_N1_cont_normal.log"
+  },
+  {
+    "verdict": "MILD",
+    "total_stats": 144,
+    "anomalies": [
+      {
+        "id": 39,
+        "test": "CollisionPermut, r = 0",
+        "p": "0.9997",
+        "sev": "MILD"
+      }
+    ],
+    "battery": "crush",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 2048.86,
+    "log": "testu01/logs/crush_C5_L2_R9_N1_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 144,
+    "anomalies": [],
+    "battery": "crush",
+    "spec": "C5_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 1478.02,
+    "log": "testu01/logs/crush_C5_L2_R9_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 144,
+    "anomalies": [],
+    "battery": "crush",
+    "spec": "C6_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 1732.32,
+    "log": "testu01/logs/crush_C6_L2_R9_N1_cont_bitrev32.log"
+  }
+]

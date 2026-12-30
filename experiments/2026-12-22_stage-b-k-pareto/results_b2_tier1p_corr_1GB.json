@@ -1,0 +1,4266 @@
+[
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "PHILOX_R6",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.68,
+    "log": "logs_b2/corr_seq_PHILOX_R6_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "15": {
+        "label": "32KB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 15,
+            "len": "32KB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+7.5",
+            "p": "7.5e-4",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "23": {
+        "label": "8MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 23,
+            "len": "8MB",
+            "test": "Gap-16:A",
+            "R": "-5.0",
+            "p": "1-5.8e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "CHACHA_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.85,
+    "log": "logs_b2/corr_seq_CHACHA_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ32_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.5,
+    "log": "logs_b2/corr_seq_SQ32_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.46,
+    "log": "logs_b2/corr_seq_SQ32_KEY_R2_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ64_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.68,
+    "log": "logs_b2/corr_seq_SQ64_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.83,
+    "log": "logs_b2/corr_seq_SQ64_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "PHILOX_R6",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.04,
+    "log": "logs_b2/corr_addr_PHILOX_R6_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "CHACHA_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.17,
+    "log": "logs_b2/corr_addr_CHACHA_R4_1GB.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "[Low1/32]FPF-14+6/16:cross",
+        "R": "-2.5",
+        "p": "1-1.2e-4",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "FPF-14+6/16:cross",
+            "R": "-2.4",
+            "p": "1-3.8e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "[Low1/32]FPF-14+6/16:cross",
+            "R": "-2.5",
+            "p": "1-1.2e-4",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ32_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.1,
+    "log": "logs_b2/corr_addr_SQ32_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "-4.6",
+        "p": "1-7.6e-4",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "-4.6",
+            "p": "1-7.6e-4",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.05,
+    "log": "logs_b2/corr_addr_SQ32_KEY_R2_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.89,
+    "log": "logs_b2/corr_addr_SQ64_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+8.6",
+        "p": "4.9e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+8.3",
+        "p": "5.1e-7",
+        "sev": "very suspicious"
+      }
+    ],
+    "milestones": {
+      "24": {
+        "label": "16MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 24,
+            "len": "16MB",
+            "test": "[Low8/32]DC6-9x1Bytes-1",
+            "R": "+7.7",
+            "p": "4.2e-4",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+8.6",
+            "p": "4.9e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+8.3",
+            "p": "5.1e-7",
+            "sev": "very suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.09,
+    "log": "logs_b2/corr_addr_SQ64_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "[Low8/32]DC6-9x1Bytes-1",
+            "R": "+7.6",
+            "p": "2.9e-4",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "PHILOX_R6",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.21,
+    "log": "logs_b2/corr_bitplane_PHILOX_R6_1GB.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "[Low1/32]BCFN(2+1,13-4,T)",
+        "R": "-6.9",
+        "p": "1-5.4e-4",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low1/32]FPF-14+6/16:cross",
+            "R": "+4.7",
+            "p": "2.9e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "[Low1/32]BCFN(2+1,13-4,T)",
+            "R": "-6.9",
+            "p": "1-5.4e-4",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "CHACHA_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.26,
+    "log": "logs_b2/corr_bitplane_CHACHA_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "[Low1/32]mod3n(5):(1,9-6)",
+            "R": "+10.7",
+            "p": "1.7e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.14,
+    "log": "logs_b2/corr_bitplane_SQ32_KEY_R2_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ32_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.37,
+    "log": "logs_b2/corr_bitplane_SQ32_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.09,
+    "log": "logs_b2/corr_bitplane_SQ64_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ64_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.2,
+    "log": "logs_b2/corr_bitplane_SQ64_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "[Low8/32]Gap-16:A",
+            "R": "-4.1",
+            "p": "1-7.4e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "PHILOX_R6",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.38,
+    "log": "logs_b2/corr_k1_PHILOX_R6_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low8/32]BCFN(2+3,13-4,T)",
+            "R": "+10.3",
+            "p": "2.0e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "CHACHA_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 43.36,
+    "log": "logs_b2/corr_k1_CHACHA_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ32_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.87,
+    "log": "logs_b2/corr_k1_SQ32_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+7.5",
+        "p": "1.6e-6",
+        "sev": "suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "SUSPICIOUS",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+7.5",
+            "p": "1.6e-6",
+            "sev": "suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 32.89,
+    "log": "logs_b2/corr_k1_SQ32_KEY_R2_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 32.25,
+    "log": "logs_b2/corr_k1_SQ64_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": 30,
+    "first_fail_label": "1GB",
+    "first_fail_test": "FPF-14+6/16:all (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(0,14-0)",
+        "R": "+7.4",
+        "p": "2.0e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(2,14-0)",
+        "R": "+6.4",
+        "p": "1.5e-5",
+        "sev": "unusual"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+14.8",
+        "p": "2.3e-13",
+        "sev": "FAIL"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low8/32]DC6-9x1Bytes-1",
+            "R": "+6.2",
+            "p": "2.5e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+6.8",
+            "p": "8.1e-6",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "FAIL",
+        "flag_count": 3,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+7.4",
+            "p": "2.0e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(2,14-0)",
+            "R": "+6.4",
+            "p": "1.5e-5",
+            "sev": "unusual"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+14.8",
+            "p": "2.3e-13",
+            "sev": "FAIL"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ64_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.19,
+    "log": "logs_b2/corr_k1_SQ64_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "PHILOX_R6",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.77,
+    "log": "logs_b2/corr_k1_bp_PHILOX_R6_1GB.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "[Low8/32]DC6-9x1Bytes-1",
+        "R": "-5.4",
+        "p": "1-1.0e-3",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "[Low8/32]DC6-9x1Bytes-1",
+            "R": "-5.4",
+            "p": "1-1.0e-3",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "CHACHA_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 43.62,
+    "log": "logs_b2/corr_k1_bp_CHACHA_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ32_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 32.12,
+    "log": "logs_b2/corr_k1_bp_SQ32_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+8.8",
+        "p": "3.8e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+6.3",
+        "p": "2.4e-5",
+        "sev": "mildly suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+8.8",
+            "p": "3.8e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+6.3",
+            "p": "2.4e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.15,
+    "log": "logs_b2/corr_k1_bp_SQ32_KEY_R2_1GB.log"
+  },
+  {
+    "verdict": "MILDLY_SUSP",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+5.8",
+        "p": "7.5e-5",
+        "sev": "mildly suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+5.8",
+            "p": "7.5e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 32.09,
+    "log": "logs_b2/corr_k1_bp_SQ64_CTR_R3_1GB.log"
+  },
+  {
+    "verdict": "MILDLY_SUSP",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+6.7",
+        "p": "2.3e-5",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+6.4",
+        "p": "2.1e-5",
+        "sev": "mildly suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "BCFN(2+5,13-3,T)",
+            "R": "-7.9",
+            "p": "1-1.7e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+6.7",
+            "p": "2.3e-5",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+6.4",
+            "p": "2.1e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.22,
+    "log": "logs_b2/corr_k1_bp_SQ64_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+7.6",
+        "p": "1.3e-6",
+        "sev": "suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "SUSPICIOUS",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+7.6",
+            "p": "1.3e-6",
+            "sev": "suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 2654435769,
+    "elapsed_s": 33.11,
+    "log": "logs_b2/corr_k1_SQ32_KEY_R2_1GB_s9e3779b9.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+8.1",
+        "p": "4.5e-7",
+        "sev": "very suspicious"
+      }
+    ],
+    "milestones": {
+      "21": {
+        "label": "2MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 21,
+            "len": "2MB",
+            "test": "BCFN(2+0,13-6,T)",
+            "R": "-6.7",
+            "p": "1-9.6e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low8/32]BCFN(2+2,13-4,T)",
+            "R": "-7.3",
+            "p": "1-2.6e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+8.1",
+            "p": "4.5e-7",
+            "sev": "very suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 305419896,
+    "elapsed_s": 33.35,
+    "log": "logs_b2/corr_k1_SQ32_KEY_R2_1GB_s12345678.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": 30,
+    "first_fail_label": "1GB",
+    "first_fail_test": "Gap-16:B (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+9.1",
+        "p": "2.0e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+15.0",
+        "p": "1.0e-12",
+        "sev": "FAIL"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:B",
+            "R": "+5.8",
+            "p": "5.9e-5",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "FAIL",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+9.1",
+            "p": "2.0e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+15.0",
+            "p": "1.0e-12",
+            "sev": "FAIL"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 305419896,
+    "elapsed_s": 33.24,
+    "log": "logs_b2/corr_k1_bp_SQ32_KEY_R2_1GB_s12345678.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ32_KEY_R2",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 2654435769,
+    "elapsed_s": 33.12,
+    "log": "logs_b2/corr_k1_bp_SQ32_KEY_R2_1GB_s9e3779b9.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": 28,
+    "first_fail_label": "256MB",
+    "first_fail_test": "Gap-16:A (FAIL)",
+    "fail_count": 2,
+    "flags_at_max": [
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "Gap-16:A",
+        "R": "+15.5",
+        "p": "4.7e-12",
+        "sev": "FAIL"
+      },
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "Gap-16:B",
+        "R": "+17.1",
+        "p": "6.3e-14",
+        "sev": "FAIL"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "Gap-16:A",
+            "R": "+9.5",
+            "p": "1.4e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "Gap-16:B",
+            "R": "+5.6",
+            "p": "1.5e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "FAIL",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "Gap-16:A",
+            "R": "+15.5",
+            "p": "4.7e-12",
+            "sev": "FAIL"
+          },
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "Gap-16:B",
+            "R": "+17.1",
+            "p": "6.3e-14",
+            "sev": "FAIL"
+          }
+        ]
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 2654435769,
+    "elapsed_s": 20.63,
+    "log": "logs_b2/corr_addr_SQ64_CTR_R3_1GB_s9e3779b9.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+10.9",
+        "p": "4.7e-9",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+10.1",
+        "p": "1.6e-8",
+        "sev": "very suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:B",
+            "R": "+4.4",
+            "p": "1.1e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+10.9",
+            "p": "4.7e-9",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+10.1",
+            "p": "1.6e-8",
+            "sev": "very suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 305419896,
+    "elapsed_s": 30.2,
+    "log": "logs_b2/corr_addr_SQ64_CTR_R3_1GB_s12345678.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 305419896,
+    "elapsed_s": 32.0,
+    "log": "logs_b2/corr_k1_bp_SQ64_CTR_R3_1GB_s12345678.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_CTR_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 2654435769,
+    "elapsed_s": 31.29,
+    "log": "logs_b2/corr_k1_bp_SQ64_CTR_R3_1GB_s9e3779b9.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "14": {
+        "label": "16KB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 14,
+            "len": "16KB",
+            "test": "[Low8/32]Gap-16:A",
+            "R": "+4.7",
+            "p": "7.8e-4",
+            "sev": "unusual"
+          },
+          {
+            "log2": 14,
+            "len": "16KB",
+            "test": "[Low8/32]Gap-16:B",
+            "R": "+5.7",
+            "p": "1.7e-4",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ64_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.99,
+    "log": "logs_b2/corr_seq_SQ64_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+6.4",
+            "p": "1.7e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "DC6-9x1Bytes-1",
+            "R": "+6.9",
+            "p": "7.6e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.04,
+    "log": "logs_b2/corr_addr_SQ64_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low1/32]Gap-16:B",
+            "R": "+4.7",
+            "p": "8.2e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ64_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.7,
+    "log": "logs_b2/corr_bitplane_SQ64_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": 30,
+    "first_fail_label": "1GB",
+    "first_fail_test": "FPF-14+6/16:all (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(0,14-0)",
+        "R": "+8.7",
+        "p": "1.1e-7",
+        "sev": "suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(1,14-0)",
+        "R": "+6.7",
+        "p": "7.9e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+14.2",
+        "p": "8.9e-13",
+        "sev": "FAIL"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "BCFN(2+3,13-3,T)",
+            "R": "-7.6",
+            "p": "1-3.0e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "SUSPICIOUS",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+7.5",
+            "p": "1.6e-6",
+            "sev": "suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "FAIL",
+        "flag_count": 3,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+8.7",
+            "p": "1.1e-7",
+            "sev": "suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(1,14-0)",
+            "R": "+6.7",
+            "p": "7.9e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+14.2",
+            "p": "8.9e-13",
+            "sev": "FAIL"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ64_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.28,
+    "log": "logs_b2/corr_k1_SQ64_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+8.8",
+        "p": "3.8e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+8.4",
+        "p": "4.3e-7",
+        "sev": "very suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:A",
+            "R": "+5.5",
+            "p": "3.7e-4",
+            "sev": "unusual"
+          },
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:B",
+            "R": "+4.4",
+            "p": "1.0e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+8.8",
+            "p": "3.8e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+8.4",
+            "p": "4.3e-7",
+            "sev": "very suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 28.25,
+    "log": "logs_b2/corr_k1_bp_SQ64_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ64_CTR_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.46,
+    "log": "logs_b2/corr_seq_SQ64_CTR_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ32_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.64,
+    "log": "logs_b2/corr_seq_SQ32_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ64_KEY_R5",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.85,
+    "log": "logs_b2/corr_seq_SQ64_KEY_R5_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ32_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.91,
+    "log": "logs_b2/corr_addr_SQ32_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "[Low8/32]DC6-9x1Bytes-1",
+            "R": "-4.8",
+            "p": "1-2.1e-3",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_KEY_R5",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.88,
+    "log": "logs_b2/corr_addr_SQ64_KEY_R5_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ64_CTR_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.21,
+    "log": "logs_b2/corr_addr_SQ64_CTR_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ32_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.09,
+    "log": "logs_b2/corr_bitplane_SQ32_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ64_CTR_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.11,
+    "log": "logs_b2/corr_bitplane_SQ64_CTR_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "[Low1/32]FPF-14+6/16:all",
+            "R": "-5.0",
+            "p": "1-2.5e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ64_KEY_R5",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.49,
+    "log": "logs_b2/corr_bitplane_SQ64_KEY_R5_1GB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": 30,
+    "first_fail_label": "1GB",
+    "first_fail_test": "FPF-14+6/16:all (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(1,14-0)",
+        "R": "+9.7",
+        "p": "1.3e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+14.1",
+        "p": "9.5e-13",
+        "sev": "FAIL"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+6.7",
+            "p": "9.0e-6",
+            "sev": "mildly suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "FAIL",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(1,14-0)",
+            "R": "+9.7",
+            "p": "1.3e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+14.1",
+            "p": "9.5e-13",
+            "sev": "FAIL"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ32_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.29,
+    "log": "logs_b2/corr_k1_SQ32_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ64_CTR_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.13,
+    "log": "logs_b2/corr_k1_SQ64_CTR_R4_1GB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": 30,
+    "first_fail_label": "1GB",
+    "first_fail_test": "FPF-14+6/16:all (FAIL)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(0,14-0)",
+        "R": "+8.4",
+        "p": "2.1e-7",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(1,14-0)",
+        "R": "+6.8",
+        "p": "7.0e-6",
+        "sev": "unusual"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+15.3",
+        "p": "8.5e-14",
+        "sev": "FAIL"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "SUSPICIOUS",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+7.5",
+            "p": "1.6e-6",
+            "sev": "suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "FAIL",
+        "flag_count": 3,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+8.4",
+            "p": "2.1e-7",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(1,14-0)",
+            "R": "+6.8",
+            "p": "7.0e-6",
+            "sev": "unusual"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+15.3",
+            "p": "8.5e-14",
+            "sev": "FAIL"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ64_KEY_R5",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 34.26,
+    "log": "logs_b2/corr_k1_SQ64_KEY_R5_1GB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+9.9",
+        "p": "3.8e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+7.3",
+        "p": "4.0e-6",
+        "sev": "suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:A",
+            "R": "+5.7",
+            "p": "2.4e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+9.9",
+            "p": "3.8e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+7.3",
+            "p": "4.0e-6",
+            "sev": "suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ32_KEY_R3",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 33.56,
+    "log": "logs_b2/corr_k1_bp_SQ32_KEY_R3_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_CTR_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 32.64,
+    "log": "logs_b2/corr_k1_bp_SQ64_CTR_R4_1GB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+9.7",
+        "p": "5.4e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+7.0",
+        "p": "6.5e-6",
+        "sev": "suspicious"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:A",
+            "R": "+6.1",
+            "p": "1.1e-4",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:B",
+            "R": "+5.2",
+            "p": "1.9e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+9.7",
+            "p": "5.4e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+7.0",
+            "p": "6.5e-6",
+            "sev": "suspicious"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ64_KEY_R5",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 29.66,
+    "log": "logs_b2/corr_k1_bp_SQ64_KEY_R5_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_seq",
+    "spec": "SQ32_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.04,
+    "log": "logs_b2/corr_seq_SQ32_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "spec": "SQ32_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.16,
+    "log": "logs_b2/corr_addr_SQ32_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 26,
+            "len": "64MB",
+            "test": "[Low1/32]DC6-9x1Bytes-1",
+            "R": "-5.7",
+            "p": "1-9.2e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 27,
+            "len": "128MB",
+            "test": "[Low1/32]DC6-9x1Bytes-1",
+            "R": "-5.7",
+            "p": "1-5.9e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "spec": "SQ32_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 30.08,
+    "log": "logs_b2/corr_bitplane_SQ32_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "FAIL",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": 30,
+    "first_fail_label": "1GB",
+    "first_fail_test": "FPF-14+6/16:all (FAIL !)",
+    "fail_count": 1,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(0,14-0)",
+        "R": "+7.8",
+        "p": "8.5e-7",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(1,14-0)",
+        "R": "+12.1",
+        "p": "7.6e-11",
+        "sev": "VERY SUSPICIOUS"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:(2,14-0)",
+        "R": "+7.4",
+        "p": "1.6e-6",
+        "sev": "mildly suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "FPF-14+6/16:all",
+        "R": "+16.5",
+        "p": "5.3e-15",
+        "sev": "FAIL !"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "SUSPICIOUS",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "FPF-14+6/16:all",
+            "R": "+7.2",
+            "p": "3.1e-6",
+            "sev": "suspicious"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "FAIL",
+        "flag_count": 4,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(0,14-0)",
+            "R": "+7.8",
+            "p": "8.5e-7",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(1,14-0)",
+            "R": "+12.1",
+            "p": "7.6e-11",
+            "sev": "VERY SUSPICIOUS"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:(2,14-0)",
+            "R": "+7.4",
+            "p": "1.6e-6",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "FPF-14+6/16:all",
+            "R": "+16.5",
+            "p": "5.3e-15",
+            "sev": "FAIL !"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1",
+    "spec": "SQ32_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 31.88,
+    "log": "logs_b2/corr_k1_SQ32_KEY_R4_1GB.log"
+  },
+  {
+    "verdict": "VERY_SUSPICIOUS",
+    "max_log2": 30,
+    "max_label": "1GB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:A",
+        "R": "+9.3",
+        "p": "1.2e-7",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "Gap-16:B",
+        "R": "+9.6",
+        "p": "4.3e-8",
+        "sev": "very suspicious"
+      },
+      {
+        "log2": 30,
+        "len": "1GB",
+        "test": "[Low1/32]BCFN(2+3,13-5,T)",
+        "R": "+12.1",
+        "p": "6.4e-5",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "26": {
+        "label": "64MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "27": {
+        "label": "128MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      },
+      "29": {
+        "label": "512MB",
+        "verdict": "MILDLY_SUSP",
+        "flag_count": 2,
+        "flags": [
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:A",
+            "R": "+6.0",
+            "p": "1.2e-4",
+            "sev": "mildly suspicious"
+          },
+          {
+            "log2": 29,
+            "len": "512MB",
+            "test": "Gap-16:B",
+            "R": "+5.2",
+            "p": "1.9e-4",
+            "sev": "unusual"
+          }
+        ]
+      },
+      "30": {
+        "label": "1GB",
+        "verdict": "VERY_SUSPICIOUS",
+        "flag_count": 3,
+        "flags": [
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:A",
+            "R": "+9.3",
+            "p": "1.2e-7",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "Gap-16:B",
+            "R": "+9.6",
+            "p": "4.3e-8",
+            "sev": "very suspicious"
+          },
+          {
+            "log2": 30,
+            "len": "1GB",
+            "test": "[Low1/32]BCFN(2+3,13-5,T)",
+            "R": "+12.1",
+            "p": "6.4e-5",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_k1_bp",
+    "spec": "SQ32_KEY_R4",
+    "tlmin": "16KB",
+    "tlmax": "1GB",
+    "tag": "",
+    "seed": 42,
+    "elapsed_s": 26.28,
+    "log": "logs_b2/corr_k1_bp_SQ32_KEY_R4_1GB.log"
+  }
+]

@@ -1,0 +1,685 @@
+[
+  {
+    "verdict": "FAIL",
+    "total_stats": 15,
+    "anomalies": [
+      {
+        "id": 1,
+        "test": "BirthdaySpacings",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 2,
+        "test": "Collision",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 3,
+        "test": "Gap",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 4,
+        "test": "SimpPoker",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 5,
+        "test": "CouponCollector",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 6,
+        "test": "MaxOft",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 6,
+        "test": "MaxOft AD",
+        "p": "1 - eps1",
+        "sev": "FAIL"
+      },
+      {
+        "id": 7,
+        "test": "WeightDistrib",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 8,
+        "test": "MatrixRank",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 9,
+        "test": "HammingIndep",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 H",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 M",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 J",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 R",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 C",
+        "p": "eps",
+        "sev": "FAIL"
+      }
+    ],
+    "battery": "smallcrush",
+    "spec": "DEAD_L0_R0",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 4.99,
+    "log": "testu01/logs/smallcrush_DEAD_L0_R0_N4_cont_normal.log"
+  },
+  {
+    "verdict": "FAIL",
+    "total_stats": 15,
+    "anomalies": [
+      {
+        "id": 1,
+        "test": "BirthdaySpacings",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 2,
+        "test": "Collision",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 3,
+        "test": "Gap",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 4,
+        "test": "SimpPoker",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 5,
+        "test": "CouponCollector",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 6,
+        "test": "MaxOft",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 6,
+        "test": "MaxOft AD",
+        "p": "1 - eps1",
+        "sev": "FAIL"
+      },
+      {
+        "id": 7,
+        "test": "WeightDistrib",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 8,
+        "test": "MatrixRank",
+        "p": "9.1e-4",
+        "sev": "MILD"
+      },
+      {
+        "id": 9,
+        "test": "HammingIndep",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 H",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 M",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 J",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 R",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 C",
+        "p": "eps",
+        "sev": "FAIL"
+      }
+    ],
+    "battery": "smallcrush",
+    "spec": "DEAD_L0_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 5.25,
+    "log": "testu01/logs/smallcrush_DEAD_L0_R0_N1_cont_normal.log"
+  },
+  {
+    "verdict": "FAIL",
+    "total_stats": 15,
+    "anomalies": [
+      {
+        "id": 6,
+        "test": "MaxOft",
+        "p": "1.8e-7",
+        "sev": "SUSPECT"
+      },
+      {
+        "id": 6,
+        "test": "MaxOft AD",
+        "p": "1 - eps1",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 H",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 M",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 J",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 R",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 C",
+        "p": "eps",
+        "sev": "FAIL"
+      }
+    ],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R6",
+    "N": "256",
+    "mode": "corr_seq",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 7.66,
+    "log": "testu01/logs/smallcrush_C5_L2_R6_N256_corr_seq_normal.log"
+  },
+  {
+    "verdict": "FAIL",
+    "total_stats": 15,
+    "anomalies": [
+      {
+        "id": 3,
+        "test": "Gap",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 4,
+        "test": "SimpPoker",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 5,
+        "test": "CouponCollector",
+        "p": "1.8e-7",
+        "sev": "SUSPECT"
+      },
+      {
+        "id": 7,
+        "test": "WeightDistrib",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 9,
+        "test": "HammingIndep",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 H",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 M",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 J",
+        "p": "eps",
+        "sev": "FAIL"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 R",
+        "p": "2.2e-8",
+        "sev": "SUSPECT"
+      },
+      {
+        "id": 10,
+        "test": "RandomWalk1 C",
+        "p": "1.4e-5",
+        "sev": "SUSPECT"
+      }
+    ],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R6",
+    "N": "256",
+    "mode": "corr_seq",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 7.66,
+    "log": "testu01/logs/smallcrush_C5_L2_R6_N256_corr_seq_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R10",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.16,
+    "log": "testu01/logs/smallcrush_C5_L2_R10_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R10",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.23,
+    "log": "testu01/logs/smallcrush_C5_L2_R10_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "MILD",
+    "total_stats": 15,
+    "anomalies": [
+      {
+        "id": 6,
+        "test": "MaxOft AD",
+        "p": "5.8e-4",
+        "sev": "MILD"
+      }
+    ],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.36,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.57,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.35,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N32_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.48,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N32_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.94,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 7.18,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N4_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 7.42,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N1_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 7.42,
+    "log": "testu01/logs/smallcrush_C5_L2_R0_N1_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.08,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.15,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.15,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N32_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.31,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N32_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.73,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.73,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N4_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 7.75,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N1_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 8.16,
+    "log": "testu01/logs/smallcrush_C5_L2_R9_N1_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.3,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.34,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 6.58,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N32_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 6.7,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N32_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 7.19,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 7.34,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N4_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 9.31,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N1_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 15,
+    "anomalies": [],
+    "battery": "smallcrush",
+    "spec": "C6_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 9.04,
+    "log": "testu01/logs/smallcrush_C6_L2_R9_N1_cont_bitrev32.log"
+  }
+]

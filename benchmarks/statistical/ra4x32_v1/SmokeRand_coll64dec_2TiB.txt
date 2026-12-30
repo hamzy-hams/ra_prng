@@ -1,0 +1,34 @@
+SmokeRand 0.53-gcc-linux64
+Generator name:    ra_simt_v1rc
+Output size, bits: 64
+Total physical RAM: 7946 MiB
+Free physical RAM:  4883 MiB
+System CSPRNG is available and was used
+Time stamp:   0x000000006b312cb5
+CPU ticks:    0x004dd0c0ccb4da9e
+Machine ID:   0x6ee969d1bc86c0bb-0x13177d02471c24e7
+System timer: 0x0000000004a21a2e
+Process ID:   0x00000000002968a3
+Entropy pool (seed generator) initialized
+ChaCha20 initial state
+61707865 3320646E 79622D32 6B206574
+1622DB73 74761EE5 64559438 D82D292B
+A87BBED3 9A568EA5 8BAC85B3 7DA99EEB
+00000000 00000000 12345678 90ABCDEF
+Output 0: 0x23737C28FD8B9CD4
+Output 1: 0x059D5BE52DC5BC6F
+Output 2: 0x595AB1CCC217F491
+Output 3: 0xF270607A5C62BAD4
+64-bit collision test with decimation
+  Dynamic values of the lowest bits will be used
+  Used seed:        _01_FiLbc3R2HuVkVZQ42C0pK6h7vtOaVo6li6yFs32pnus=
+  Sample size:      2^29.00 values (2^32.00 bytes)
+  Shift:            9 bits
+  Raw sample size:  2^38.00 values (2^41.00 bytes)
+  lambda = 4
+--- Iter 1 of 10000:   Filling the array with values (the lowest bits are 0x0)
+
+  Sorting the array...  Time elapsed: 00:00:43
+  Searching collisions;  ncoll = 1
+  Result for lambda = 4 (2 TiB processed): ncoll = 1; p = 0.0915782; 1-p = 0.908422
+  Time elapsed: 01:02:55

@@ -1,0 +1,456 @@
+[
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 256,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.51,
+    "log": "logs/corr_addr_N256_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 256,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.55,
+    "log": "logs/corr_addr_N256_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 16,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.48,
+    "log": "logs/corr_addr_N16_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "Gap-16:B",
+        "R": "+4.6",
+        "p": "9.2e-4",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "Gap-16:B",
+            "R": "+4.6",
+            "p": "9.2e-4",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_addr",
+    "N": 16,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.5,
+    "log": "logs/corr_addr_N16_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 8,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.63,
+    "log": "logs/corr_addr_N8_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 8,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.92,
+    "log": "logs/corr_addr_N8_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 4,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.46,
+    "log": "logs/corr_addr_N4_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_addr",
+    "N": 4,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.9,
+    "log": "logs/corr_addr_N4_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 256,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.68,
+    "log": "logs/corr_bitplane_N256_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 256,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.6,
+    "log": "logs/corr_bitplane_N256_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 16,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 20.03,
+    "log": "logs/corr_bitplane_N16_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "[Low1/32]BCFN(2+0,13-5,T)",
+        "R": "-6.8",
+        "p": "1-2.4e-4",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low1/32]BCFN(2+0,13-5,T)",
+            "R": "-6.8",
+            "p": "1-2.4e-4",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 16,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.96,
+    "log": "logs/corr_bitplane_N16_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 8,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.59,
+    "log": "logs/corr_bitplane_N8_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 8,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.95,
+    "log": "logs/corr_bitplane_N8_C6_256MB_ww.log"
+  },
+  {
+    "verdict": "CLEAN",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "CLEAN",
+        "flag_count": 0,
+        "flags": []
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 4,
+    "cand": "C5",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 20.15,
+    "log": "logs/corr_bitplane_N4_C5_256MB_ww.log"
+  },
+  {
+    "verdict": "UNUSUAL",
+    "max_log2": 28,
+    "max_label": "256MB",
+    "first_fail_log2": null,
+    "first_fail_label": null,
+    "first_fail_test": null,
+    "fail_count": 0,
+    "flags_at_max": [
+      {
+        "log2": 28,
+        "len": "256MB",
+        "test": "[Low1/32]BCFN(2+8,13-9,T)",
+        "R": "-3.8",
+        "p": "1-3.5e-5",
+        "sev": "unusual"
+      }
+    ],
+    "milestones": {
+      "28": {
+        "label": "256MB",
+        "verdict": "UNUSUAL",
+        "flag_count": 1,
+        "flags": [
+          {
+            "log2": 28,
+            "len": "256MB",
+            "test": "[Low1/32]BCFN(2+8,13-9,T)",
+            "R": "-3.8",
+            "p": "1-3.5e-5",
+            "sev": "unusual"
+          }
+        ]
+      }
+    },
+    "mode": "corr_bitplane",
+    "N": 4,
+    "cand": "C6",
+    "tlmax": "256MB",
+    "seed": 42,
+    "elapsed_s": 19.94,
+    "log": "logs/corr_bitplane_N4_C6_256MB_ww.log"
+  }
+]

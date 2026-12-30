@@ -1,0 +1,12 @@
+
+========= Summary results of BigCrush =========
+
+ Version:          TestU01 1.2.3
+ Generator:        ra_simt_v1rc_lsb_0xcafebabe
+ Number of statistics:  160
+ Total CPU time:   05:15:55.08
+
+ All tests were passed
+
+
+

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "RA-PRNG: The RA Family of Array-Permutation and Word-DAG Pseudorandom Number Generators"
+title: "RA: Stream-Speed Random-Access Pseudorandom Number Generators Without Hardware Multipliers Across Architectures"
 message: "If you use RA-PRNG, RA-Core, or any member of the RA generator family in software, benchmarks, or academic work, please cite it using the metadata below."
 type: software
 authors:
@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0002-6083-0295"
 repository-code: "https://github.com/hamzy-hams/ra_prng"
 url: "https://github.com/hamzy-hams/ra_prng"
+doi: "10.5281/zenodo.25732780"
 license: Apache-2.0
 keywords:
   - pseudorandom-number-generator
@@ -19,5 +20,18 @@ keywords:
   - simd
   - monte-carlo
   - deterministic-simulation
-version: "2.0.0"
-date-released: "2026-11-05"
+version: "3.0.0"
+date-released: "2026-12-29"
+preferred-citation:
+  type: article
+  title: "RA: Stream-Speed Random-Access Pseudorandom Number Generators Without Hardware Multipliers Across Architectures"
+  authors:
+    - given-names: "Hamas A."
+      family-names: "Rahman"
+      orcid: "https://orcid.org/0009-0002-6083-0295"
+  year: 2026
+  month: 12
+  doi: "10.5281/zenodo.25732780"
+  url: "https://doi.org/10.5281/zenodo.25732780"
+  publisher:
+    name: "Zenodo"

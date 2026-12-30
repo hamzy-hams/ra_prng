@@ -63,3 +63,6 @@ jobs:
 
       - name: Verify paper reproducibility manifest
         run: sha256sum -c research/2026-9_ra-core-paper/MANIFEST.sha256
+
+      - name: Verify multi-family web visualizer bit-exact parity
+        run: python3 visualizer/verify_bit_exact.py

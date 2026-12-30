@@ -1,0 +1,1200 @@
+[
+  {
+    "verdict": "FAIL",
+    "total_stats": 6,
+    "anomalies": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      }
+    ],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.60",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.31",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.59",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.20",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "DEAD_L0_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 285.61,
+    "log": "testu01/logs/f2_linear_DEAD_L0_R0_N1_cont_normal.log"
+  },
+  {
+    "verdict": "FAIL",
+    "total_stats": 6,
+    "anomalies": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      }
+    ],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.13",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.70",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "1 - eps1    *****",
+        "sev": "FAIL"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.14",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.74",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "DEAD_L0_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 286.8,
+    "log": "testu01/logs/f2_linear_DEAD_L0_R0_N1_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.17",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.43",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.19",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.9945",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.96",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.48",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 315.93,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.91",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.25",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.81",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.81",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.84",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.59",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 316.41,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.86",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.60",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.87",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.84",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.41",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.44",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 334.78,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N32_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.88",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.69",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.04",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "5.3e-3",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.88",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.09",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 335.15,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N32_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.9925",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.49",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.70",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.19",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.11",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.14",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 328.07,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.07",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.38",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.85",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.72",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.72",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.68",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 328.4,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N4_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.75",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.17",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.49",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.13",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.91",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.82",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 296.7,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N1_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.27",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.53",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.43",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.92",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.98",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.9949",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R0",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 296.72,
+    "log": "testu01/logs/f2_linear_C5_L2_R0_N1_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.30",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.24",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.19",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.02",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.15",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.77",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 306.76,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N256_cont_normal.log"
+  },
+  {
+    "verdict": "MILD",
+    "total_stats": 6,
+    "anomalies": [
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "7.2e-4    *****",
+        "sev": "MILD"
+      }
+    ],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.9935",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.43",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.65",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.86",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.15",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "7.2e-4    *****",
+        "sev": "MILD"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 306.47,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.19",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.84",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.80",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.78",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.55",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.63",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 324.54,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N32_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.77",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.73",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.95",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.33",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.65",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.20",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 325.04,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N32_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.05",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.13",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.27",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.08",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.93",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.04",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 325.21,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.36",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.89",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.92",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.39",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.07",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.21",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 325.47,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N4_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.33",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.01",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.83",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.66",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.15",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.87",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 325.6,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N1_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.74",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.93",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.15",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.84",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.9929",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.65",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C5_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 327.67,
+    "log": "testu01/logs/f2_linear_C5_L2_R9_N1_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.25",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.23",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.38",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.07",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.33",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.90",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 330.31,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N256_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.07",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.24",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.51",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.56",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.39",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.30",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "256",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 327.97,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N256_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.18",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.05",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.18",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.55",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.17",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.89",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 292.37,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N32_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.14",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.22",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.16",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.35",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.93",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.07",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "32",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 292.25,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N32_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.50",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.22",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.30",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.39",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.93",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "4.4e-3",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 310.02,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N4_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "8.5e-3",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.18",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.74",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.19",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.80",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.68",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "4",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 310.32,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N4_cont_bitrev32.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.31",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.50",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.78",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.06",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.06",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.24",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "normal",
+    "seed": 42,
+    "elapsed_s": 321.76,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N1_cont_normal.log"
+  },
+  {
+    "verdict": "PASS",
+    "total_stats": 6,
+    "anomalies": [],
+    "all_pvals": [
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpNum)",
+        "p": "0.81",
+        "sev": "PASS"
+      },
+      {
+        "test": "[1/4] scomp_LinearComp(N=1, n=120000, r=0, s=1) [MSB bit 31] (JumpSize)",
+        "p": "0.38",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpNum)",
+        "p": "0.97",
+        "sev": "PASS"
+      },
+      {
+        "test": "[2/4] scomp_LinearComp(N=1, n=120000, r=29, s=1) [low bit 2] (JumpSize)",
+        "p": "0.57",
+        "sev": "PASS"
+      },
+      {
+        "test": "[3/4] smarsa_MatrixRank(N=1, n=2000, r=0, s=32, L=1200, k=1200)",
+        "p": "0.03",
+        "sev": "PASS"
+      },
+      {
+        "test": "[4/4] smarsa_MatrixRank(N=1, n=80, r=24, s=8, L=5000, k=5000) [low byte]",
+        "p": "0.33",
+        "sev": "PASS"
+      }
+    ],
+    "battery": "f2_linear",
+    "spec": "C6_L2_R9",
+    "N": "1",
+    "mode": "cont",
+    "bitorder": "bitrev32",
+    "seed": 42,
+    "elapsed_s": 321.16,
+    "log": "testu01/logs/f2_linear_C6_L2_R9_N1_cont_bitrev32.log"
+  }
+]
