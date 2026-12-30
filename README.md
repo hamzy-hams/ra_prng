@@ -95,6 +95,7 @@ pinned-core `LFENCE + RDTSCP` cycle tables with `CV%` stability ratings.
 
 - **Preprint (Zenodo DOI):** Hamas A. Rahman, *"RA: Stream-Speed Random-Access Pseudorandom Number Generators Without Hardware Multipliers Across Architectures"* (Dec 2026), [`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780).
 - **Standalone C99 Headers & Golden KATs (`v1.0.0`):** [`family/`](family/README.md) (`RA64`, `RA32`, `RA4x32` with CUDA/WGSL backends, `RA32x32-vec`, `RA32-rtl`).
+- **Interactive Multi-Family Web Visualizer:** [`visualizer/`](visualizer/README.md) (zero-build bit-exact step-by-step inspector for all five `v1.0.0` members; GitHub Pages target: [`https://hamzy-hams.github.io/ra_prng/`](https://hamzy-hams.github.io/ra_prng/)).
 - **Benchmark & Terabyte Validation Archive:** [`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md).
 
 ### Background & Lineage
@@ -116,6 +117,7 @@ addressable/streaming engine on `main` into the upcoming `v3` generation.
 | `bindings/cpython/` | Installable `pip install .` package — a `ctypes` wrapper calling straight into `ra_prng2_struct.c`, no logic reimplemented in Python | Stable |
 | `tests/` | Cross-language equivalence and unit tests for `ra_prng2` (paired with `pip-ra-core/tests/` for `ra_core`) | Active |
 | `tools/battery/` | Shared statistical test drivers (avalanche and PractRand gate helpers) | Research tooling |
+| `visualizer/` | Zero-build interactive step-by-step web visualizer for all five `v1.0.0` family members (`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`, `RA32-rtl`), verified bit-exact against `family/*/KAT.hex` | Active (`v1.0.0`) |
 | `benchmarks/comparisons/source/` | A *derived* file-shuffling CLI tool (`--input`/`--output`/`--seed`/...) built on the same mixing ideas but with its own permutation/index math — not the paper algorithm itself | Separate tool |
 | `benchmarks/results/`, `benchmarks/comparisons/` | Precomputed statistical-test output and throughput/entropy comparisons vs xoshiro256\*\*, PCG32, Philox4x32, ChaCha20, `/dev/urandom` | Reference data |
 | `experiments/` | Preserved `ra_core v2` statistical validation, shootout, Monte Carlo, cross-machine, and exploratory GPU evidence folders (earlier pre-v2 investigations remain in git history) | Paper evidence |
@@ -334,9 +336,10 @@ notes are finalized.
   FPGA/ASIC deployment alongside native 64-bit word-width expansion and GPU/SIMT
   on-the-fly rematerialization benchmarks.
 * **Preprint specification, interactive bit-exact visualizer & external benchmarks (January 2027):**
-  synchronized public release of the `v3` manuscript and DOI-archived technical
-  notes, an interactive step-by-step web visualizer, and upstream benchmark
-  submissions following `promo/v3 -> main` promotion.
+  synchronized public release of the `v1.0.0` family preprint ([`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780)),
+  in-tree multi-family interactive step-by-step web visualizer ([`visualizer/`](visualizer/README.md),
+  automated GitHub Pages deployment via [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
+  upon `main` promotion), and upstream benchmark submissions.
 
 ## License
 
@@ -344,8 +347,8 @@ This repository uses dual-track open licensing so the code can be freely adopted
 and benchmarked across open-source and commercial systems while preserving clear
 authorship attribution:
 
-* **Source code, bindings, test suites, benchmarks, and tooling** (`src/`,
-  `bindings/`, `pip-ra-core/`, `tests/`, `tools/`, `benchmarks/`): licensed
+* **Source code, bindings, test suites, benchmarks, visualizer, and tooling** (`src/`,
+  `family/`, `bindings/`, `pip-ra-core/`, `tests/`, `tools/`, `benchmarks/`, `visualizer/`): licensed
   under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE)) with
   mandatory attribution notices in [`NOTICE`](NOTICE).
 * **Research manuscripts, specifications, and written documentation**

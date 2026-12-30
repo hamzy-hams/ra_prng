@@ -1,0 +1,63 @@
+name: Deploy Visualizer to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "visualizer/**"
+      - "family/**/KAT.hex"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify bit-exact parity against family/*/KAT.hex and C99 headers
+        run: python3 visualizer/verify_bit_exact.py
+
+      - name: Stage static visualizer assets
+        run: |
+          mkdir -p /tmp/pages_site
+          cp visualizer/index.html visualizer/style.css visualizer/ra_family_core.js visualizer/app.js /tmp/pages_site/
+          touch /tmp/pages_site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/pages_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: verify-and-build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

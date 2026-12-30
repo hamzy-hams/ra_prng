@@ -62,8 +62,9 @@ tests, manuscripts, and the `ra_core v2` validation and benchmark archive.
 │   ├── image_encrypting/
 │   └── fingerprinting_tools/
 ├── docs/                                 STRUCTURE.md, TESTING_SOP.md, ERRATA.md, api/ra_prng2.md, developer-tools/
+├── visualizer/                           zero-build multi-family v1.0.0 web visualizer & bit-exact KAT verifier
 ├── pyproject.toml, setup.py, Makefile    root packaging and C/extension build targets
-└── .github/workflows/ci.yml              CI build + smoke-test workflow
+└── .github/workflows/                    ci.yml (build + KAT/visualizer parity) & pages.yml (GitHub Pages deploy)
 ```
 
 Earlier pre-v2 exploratory folders under `experiments/` are excluded from the
