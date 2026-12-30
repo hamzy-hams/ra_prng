@@ -20,8 +20,8 @@ keywords:
   - simd
   - monte-carlo
   - deterministic-simulation
-version: "3.0.0"
-date-released: "2026-12-29"
+version: "1.0.0"
+date-released: "2026-12-30"
 preferred-citation:
   type: article
   title: "RA: Stream-Speed Random-Access Pseudorandom Number Generators Without Hardware Multipliers Across Architectures"

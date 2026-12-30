@@ -6,10 +6,10 @@ This product includes software and algorithmic designs created and maintained
 by Hamas A. Rahman (nexthamas95@gmail.com).
 
 Licensing Scope:
-- All source code, language bindings, test suites, benchmarks, and build or
-  verification tooling in this repository (`src/`, `bindings/`, `pip-ra-core/`,
-  `tests/`, `tools/`, `benchmarks/`) are licensed under the Apache License,
-  Version 2.0 (see `LICENSE`).
+- All source code, language bindings, test suites, benchmarks, visualizer, and
+  build or verification tooling in this repository (`src/`, `family/`,
+  `bindings/`, `pip-ra-core/`, `tests/`, `tools/`, `benchmarks/`, `visualizer/`)
+  are licensed under the Apache License, Version 2.0 (see `LICENSE`).
 - All research manuscripts, technical specifications, and written documentation
   (`research/`, `docs/`) are licensed under the Creative Commons Attribution
   4.0 International License, CC BY 4.0 (see `LICENSE-DOCS`).
