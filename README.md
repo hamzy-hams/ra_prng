@@ -18,31 +18,36 @@ F2-linearity. RA splits the work into two stages:
    all bit planes.
 2. **Stream multiply-free downstream:** Subsequent words advance through a
    locally bijective (`Z3 UNSAT`) state transition that mixes integer addition
-   carry and bitwise shifts/rotations directly inside the state, anchored by an
-   **odd-Weyl counter** for an exact minimum period (`2^256` cycles in
-   `RA32`/`RA64`). Projecting a wider internal state to 32-bit or 64-bit output
-   yields natural Poisson collision statistics without zero-state stalls or
-   inter-seed differential leaks.
+   carry and bitwise shifts/rotations directly inside a register-resident state,
+   anchored by a **64-bit odd-Weyl counter** for an exact minimum period
+   (`>= 2^64` per stream in `RA64`/`RA32`/`RA4x32`/`RA32-rtl`). Projecting a
+   wider internal state (`24`–`32 B`) to 32-bit or 64-bit output yields natural
+   Poisson collision statistics without zero-state stalls or inter-seed
+   differential leaks.
 
 Because the steady-state loop uses **zero integer multiplications (`0-imul`)**,
 the architecture adapts cleanly across hardware targets where multiplier-heavy
 or stateful designs hit a wall:
 
-- **Multiple CPU architectures & wide SIMD (`x86-64 AVX2/AVX-512`, `ARM NEON/SVE`, `RISC-V RVV`):**
-  Vectorizes natively at ~17.6 to 17.8 GiB/s on AVX2 without requiring 64-bit
-  vector multiply instructions (`vpmullq`).
-- **Multiplier-less AI vector engines (`RA-SFPU` on Tenstorrent Wormhole / Blackhole / Quasar):**
-  Runs in 12 cycles/row in 3 vector registers using zero multipliers and zero
-  barrel rotators.
-- **0-DSP / 0-BRAM FPGA & ASIC logic (`RA-RTL`):**
-  Synthesizes a 1-word/clock steady datapath in ~272 LUT4 and a standalone
-  addressable core in ~824 LUT4 at >120 MHz (~55x smaller LUT footprint than
-  multiplier-emulated addressable generators).
+- **Multiple CPU architectures & wide SIMD (`RA64` & `RA32` on `x86-64 AVX2/AVX-512`, `ARM NEON/SVE`, `RISC-V RVV`):**
+  Runs at `2.41 cyc/u64` (`9.25 GiB/s`) in strict scalar 1D loops (`#1` among
+  256-bit-state PRNGs) and scales natively to `32.2`–`35.5 GiB/s` on `AVX2`
+  without requiring 64-bit vector multiply instructions (`vpmullq`).
+- **Cross-platform GPUs & `0-u64` WebGPU shaders (`RA4x32`):**
+  Produces `4×32-bit` (`16 B`) per step in `24 B` of state using `100% 0-MUL`
+  and `0-u64` operations with bit-exact parity across C99, CUDA, and WebGPU
+  (`WGSL`), outperforming `Philox4x32-10` on FP32 Monte Carlo GPU workloads.
+- **Multiplier-less AI vector engines (`RA32x32-vec` on Tenstorrent Wormhole / Blackhole / Quasar):**
+  Runs in `12.00` cycles/row (`32` lanes) in `3` vector registers using zero
+  multipliers and zero barrel rotators (`2.14x`–`2.51x` tile speedup).
+- **0-DSP / 0-BRAM FPGA & ASIC logic (`RA32-rtl`):**
+  Synthesizes a 1-word/clock steady datapath in `272` LUT4 (`121.1 MHz`) and a
+  standalone 2D-addressable core in `824` LUT4 (`124.4 MHz`) on Lattice ECP5
+  (`18.2x`–`55.1x` smaller LUT footprint than `0-DSP` `Philox2x32-6`).
 - **End-to-end parallel workloads:**
-  Delivers scheduler-invariant deterministic trees and 1.9x to 2.8x speedups on
-  short-to-medium `(key, addr)` Monte Carlo trajectories (photon transport with
-  early exit, critical-temperature Ising, option pricing) via zero-table
-  register-only startup.
+  Delivers scheduler-invariant deterministic trees (`DFS == BFS == OpenMP`
+  work-stealing) and `1.9x` to `2.9x` speedups on short-to-medium `(key, addr)`
+  Monte Carlo trajectories via zero-table register-only startup.
 
 > **Note:** Some code comments/identifiers are still in Indonesian and have not
 > yet been translated to English.
@@ -51,16 +56,18 @@ or stateful designs hit a wall:
 ### Pareto Frontier: When NOT to Use vs. When to Use RA
 
 **When NOT to use RA (where existing designs already sit at the ceiling):**
-- **Single-stream 1D scalar loops on 64-bit CPUs:** Because RA updates a
-  non-linear carry accumulator inside the state, strict unindexed scalar
-  generation (~4.7 to 5.1 cycles per 64-bit word) runs ~1.5x slower than top
-  small-state 1D sequential engines (~2.5 to 3.1 cycles/word). If you only need
-  one flat sequential stream on a general-purpose CPU and never jump across
-  `(key, addr)` coordinates, a dedicated 1D generator is faster.
-- **Single-draw (`K = 1`) compute on GPUs with dedicated 1-cycle integer `IMAD` units:**
-  On GPU architectures where 32-bit integer multiply-add is native and global
-  memory bandwidth dominates single draws, hardware-matched counter-based
-  generators remain at parity or faster.
+- **Minimal-state (`8 B`) 1D scalar loops that tolerate 64-bit state:** `RA64`
+  (`32 B` state, `2.41 cyc/u64` strict scalar) is faster than `256`-bit-state
+  1D peers (`sfc64` `2.60c`, `xoshiro256++` `3.04c`), whereas 1-word `8 B`
+  generators (`wyrand` `2.10c`) shave ~0.3 cycles by keeping zero hidden state
+  bits (trading off full-range 64-bit collision indistinguishability and native
+  2D `(key, addr)` addressing). Likewise, scalar 32-bit `RA32` (`4.22 cyc/u32`
+  in 1D) trails `PCG32` (`3.60c`) when 64-bit arithmetic is available and SIMD
+  or `0-MUL` portability is unnecessary.
+- **Single-draw (`K = 1`–`4`) compute on GPUs with dedicated `IMAD.HI` units:**
+  On GPU architectures where 32-bit integer high-multiply is hardware-native and
+  per-thread trajectory length is only 1 to 4 draws, stateless `Philox4x32`
+  remains faster (`48`–`55` vs `30`–`41 GCoords/s`).
 - **Cryptographic or adversarial security contexts:** RA is strictly
   non-cryptographic; use `ChaCha20` or hardware AES-CTR when unpredictability
   against an active adversary is required.
@@ -68,21 +75,26 @@ or stateful designs hit a wall:
 **When to use RA (where RA wins structurally):**
 - **Parallel 2D `(key, addr)` simulations & variable-length Monte Carlo bursts:**
   Pay full avalanche mixing once per coordinate with zero-table register startup,
-  then stream subsequent words cheaply (1.9x to 2.8x end-to-end speedup over
-  per-block counter ciphers on short-to-medium trajectories, with
-  scheduler-invariant results across work-stealing trees).
-- **Wide SIMD across multiple CPU architectures (`x86-64 AVX2/AVX-512`, `ARM NEON/SVE`, `RISC-V RVV`):**
-  Sustains ~17.6 to 17.8 GiB/s on AVX2 with zero integer multiplications
-  (`0-imul`), avoiding the 64-bit vector multiply bottleneck (`vpmullq`).
-- **Multiplier-less AI accelerators & vector NPUs (`RA-SFPU`):**
-  Runs in 12 cycles/row in 3 vector registers with zero multipliers and zero
-  barrel rotators (Tenstorrent Wormhole, Blackhole, Quasar SFPU pipelines).
-- **0-DSP / 0-BRAM FPGA & custom digital logic (`RA-RTL`):**
-  Synthesizes 1-word/clock steady datapaths in ~272 LUT4 and standalone
-  2D-addressable cores in ~824 LUT4 at >120 MHz (~55x smaller logic footprint
-  than multiplier-emulated addressable generators, freeing DSP slices for compute).
+  then stream subsequent words cheaply (`2.55c` at `K=1` down to `0.63 cyc/u64`
+  at `K=1024`, `1.9x` to `2.9x` end-to-end Monte Carlo speedup, and bit-exact
+  results across dynamic work-stealing trees).
+- **Wide SIMD & strict `32 B`-state scalar loops (`RA64` & `RA32`):**
+  Runs at `2.41 cyc/u64` (`0.30 C/B`) in strict scalar 1D and sustains `32.2` to
+  `35.5 GiB/s` single-core (`77.6 GiB/s` OpenMP `2C/4T`) on `AVX2` with zero
+  integer multiplications (`0-imul`), avoiding the `vpmullq` bottleneck.
+- **Universal GPU & `0-u64` WebGPU (`WGSL`) shaders (`RA4x32`):**
+  Delivers bit-exact `CPU == CUDA == WebGPU` `4×32-bit` streams (`100% 0-MUL &
+  0-u64`, `0` register spills) and `4,412 MPaths/s` on Tesla T4 FP32 Asian GBM
+  without `curand_init` state-allocation overhead.
+- **Multiplier-less AI accelerators & vector NPUs (`RA32x32-vec`):**
+  Runs in `12.00` cycles/row in `3` vector registers with zero multipliers and
+  zero barrel rotators across Tenstorrent Wormhole, Blackhole, and Quasar SFPUs.
+- **0-DSP / 0-BRAM FPGA & custom digital logic (`RA32-rtl`):**
+  Synthesizes 1-word/clock steady datapaths in `272` LUT4 and standalone
+  2D-addressable cores in `824` LUT4 at `>120 MHz` (`18.2x`–`55.1x` smaller
+  logic footprint than `0-DSP` `Philox2x32-6`, freeing DSP slices for compute).
 
-### Verification & Benchmark Presentation (v3 Release Target)
+### Verification & Benchmark Presentation (`family/` `v1.0.0`)
 
 Every production member is gated by formal round bijectivity proofs (`Z3`),
 reduced-round ablation failure boundaries, multi-seed/multi-orientation
@@ -103,8 +115,9 @@ pinned-core `LFENCE + RDTSCP` cycle tables with `CV%` stability ratings.
 Rooted in first-principles permutation and statistical-battery experiments
 dating back to 2023-2024 and formalized in mid-2025 with the CSAI2025 paper
 covering 32-bit `RA-PRNG2` and 64-bit `RA-PRNG3` (*ZepFold*), the architecture
-evolved through `RA-Core v1` and the current production `RA-Core v2`
-addressable/streaming engine on `main` into the upcoming `v3` generation.
+evolved through `RA-Core v1` and `RA-Core v2` (`src/ra_core/`) into the
+register-resident `v1.0.0` parameterized family under [`family/`](family/README.md)
+(`RA64`, `RA32`, `RA4x32`, `RA32x32-vec`, `RA32-rtl`).
 
 ## What's in this repository
 
@@ -308,38 +321,34 @@ was a GCC `-O3` Dead-Code Elimination artifact caused by benchmarking with
 documented in [`docs/ERRATA.md`](docs/ERRATA.md), and the pre-v2 experiment
 artifacts remain preserved in pre-v2 git history.
 
-## Current research (`experiments/`) & `v3` track
+## Validation Archives (`benchmarks/` & `experiments/`)
 
-The seven dated directories currently published on `main` under `experiments/`
-preserve the complete verification and benchmark trail backing `ra_core v2`
-(`src/ra_core/c/` and `pip-ra-core/`) and its manuscript
-(`research/2026-9_ra-core-paper/`). Active `v3`-generation design, ablation,
-and cross-silicon validation runs are developed in dedicated research branches
-and held under pre-publication review until their promotion gates and technical
-notes are finalized.
+- **[`benchmarks/SUMMARY.md`](benchmarks/SUMMARY.md):** Unified Terabyte
+  statistical validation (`PractRand`, `TestU01 BigCrush` 3-mode, `SmokeRand`
+  `full` + `coll64dec 2 TiB`, `HWD 1 TiB`, `modlin`, `coll-birth`), cross-machine
+  `LFENCE + RDTSCP` speed tables, OpenMP scaling, Tesla T4 CUDA SIMT benchmarks,
+  and Yosys/ECP5 + Tensix SFPU hardware synthesis for the `v1.0.0` `family/`
+  realizations.
+- **`experiments/`:** Seven preserved `ra_core v2` validation directories
+  backing `src/ra_core/c/`, `pip-ra-core/`, and `research/2026-9_ra-core-paper/`.
 
-## Roadmap (Target `v3` Release: January 2027)
+## Released Milestones & Ongoing Tracks (`v1.0.0`)
 
-* **`RA32` parameterized 2D addressable & streaming family (in Tier 3 preparation, targeted for January 2027):**
-  completed fundamental subtractive-ablation and state-floor studies across
-  elastic state footprints (`N in {256, 32, 4, 1}`, including swap-free and
-  zero-table register-only operation), establishing structural minimum-period
-  guarantees, zero-stack bounded burst evaluation, and lockstep SIMD (`AVX2 x8`
-  / `AVX-512`) parity ahead of promotion via [`docs/TESTING_SOP.md`](docs/TESTING_SOP.md).
-* **`RA-SFPU` multiply-free AI accelerator vector kernels (validated, targeted for January 2027):**
-  instruction-exact, bit-exact 32-bit Word-DAG stream and keyed-tile kernels
-  for wide SIMD AI vector units lacking integer multipliers and barrel rotators,
-  verified across multi-gigabyte multi-regime PractRand batteries with zero
-  register-config or replay-buffer clobber.
-* **`RA-RTL` (`0-DSP / 0-BRAM`) & `RA64` tracks (active synthesis & evaluation):**
-  XAG Boolean gate-level synthesis targeting multiplier-free, block-RAM-free
-  FPGA/ASIC deployment alongside native 64-bit word-width expansion and GPU/SIMT
-  on-the-fly rematerialization benchmarks.
-* **Preprint specification, interactive bit-exact visualizer & external benchmarks (January 2027):**
-  synchronized public release of the `v1.0.0` family preprint ([`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780)),
-  in-tree multi-family interactive step-by-step web visualizer ([`visualizer/`](visualizer/README.md),
-  automated GitHub Pages deployment via [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
-  upon `main` promotion), and upstream benchmark submissions.
+* **Register-resident 2D CPU & GPU/WebGPU family (`RA64`, `RA32`, `RA4x32` — `v1.0.0` released):**
+  standalone zero-dependency C99 headers ([`family/`](family/README.md)) with
+  frozen Golden KATs, `AVX2` SIMD paths, and bit-exact CUDA/WebGPU (`WGSL`)
+  backends.
+* **Specialized AI vector & `0-DSP` hardware cores (`RA32x32-vec`, `RA32-rtl` — `v1.0.0` released):**
+  `12`-cycle rotate-free/multiply-free 32-lane vector kernel (`0/4,096`
+  cross-chip mismatch across Wormhole, Blackhole, and Quasar) and `0-DSP/0-BRAM`
+  XAG hardware core verified against Verilog simulation and ECP5 place-and-route.
+* **Preprint DOI & interactive bit-exact visualizer (`v1.0.0` live):**
+  published on Zenodo ([`10.5281/zenodo.25732780`](https://doi.org/10.5281/zenodo.25732780))
+  alongside the live zero-build step-by-step web visualizer at
+  [`https://hamzy-hams.github.io/ra_prng/`](https://hamzy-hams.github.io/ra_prng/).
+* **Ongoing ecosystem integrations:** upstream community benchmark evaluations
+  and native SIMD (`AVX-512`, `ARM NEON/SVE`, `RISC-V RVV 1.0`) / shader ports
+  governed by the bit-exact backend contract in [`family/README.md`](family/README.md).
 
 ## License
 
