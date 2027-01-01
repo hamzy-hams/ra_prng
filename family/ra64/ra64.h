@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA64 (v1.0.0) — Register-Resident 64-bit 2D Addressable PRNG
+ * RA64 (v1.0.1) — Register-Resident 64-bit 2D Addressable PRNG
  * Two-Stage Register-Resident Architecture: seed_2d(key, addr) + 0-MUL next()
  *
  * Properties:
@@ -21,7 +21,7 @@
 extern "C" {
 #endif
 
-#define RA64_VERSION_STRING "1.0.0"
+#define RA64_VERSION_STRING "1.0.1"
 #define RA64_WEYL_STEP      UINT64_C(0x9E3779B97F4A7C15)
 
 typedef struct {
@@ -79,11 +79,13 @@ static inline uint64_t ra64_next_u64(ra64_t *st) {
     uint64_t a = st->a;
     uint64_t b = st->b;
     uint64_t c = st->c;
+    /* Finish all reads of a before updating st->a; GCC otherwise emits extra register copies. */
+    uint64_t ra = ra64_rotl64(a, 17);
     uint64_t out = ra64_rotl64(a ^ c, 29) + b;
-    st->w = w + RA64_WEYL_STEP;
     st->a = b + w;
+    st->w = w + RA64_WEYL_STEP;
     st->b = c + b;
-    st->c = c + ra64_rotl64(a, 17);
+    st->c = c + ra;
     return out;
 }
 

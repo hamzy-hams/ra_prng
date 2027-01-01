@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  *
- * RA4x32 (v1.0.0) — Portable 4x32-bit 2D Random-Access PRNG
+ * RA4x32 (v1.0.1) — Portable 4x32-bit 2D Random-Access PRNG
  * Standalone Zero-Dependency C99 Reference Header.
  *
  * Target: Universal Cross-Platform GPU (CUDA/ROCm), WebGPU (WGSL), & CPU SIMD (100% 0-MUL, 0-u64).
@@ -17,7 +17,7 @@
 extern "C" {
 #endif
 
-#define RA4X32_VERSION_STR "1.0.0"
+#define RA4X32_VERSION_STR "1.0.1"
 #define RA4X32_WEYL_S0     0x9E3779B9u
 #define RA4X32_WEYL_S1     0x7F4A7C15u
 
@@ -120,28 +120,30 @@ static inline void ra4x32_step4(uint32_t st[6], uint32_t out[4]) {
     uint32_t x2 = c ^ ra4x32_rotl32(x0, 7u);
     uint32_t x1 = b + ra4x32_rotl32(d, 17u);
     uint32_t x3 = d ^ ra4x32_rotl32(x1, 11u);
-    uint32_t u0 = x0 + x1;
+
+    /* Update a..d before the mixer so their live ranges end early. */
+    st[5] = ra4x32_rotl32(a, 7u) + ra4x32_chi(d, c, b);
+    st[4] = d + ra4x32_chi(w0, b, c);
+    st[3] = c + ra4x32_fshl32(w1, b, 13u);
+    st[2] = b + w0;
+
     uint32_t u2 = x2 + x3;
+    uint32_t u0 = x0 + x1;
     uint32_t u1 = x1 ^ ra4x32_rotl32(u0, 9u);
     uint32_t u3 = x3 ^ ra4x32_rotl32(u2, 15u);
-    uint32_t v0 = u0 + u3 + w0;
     uint32_t v2 = u2 + u1 + w1;
-    uint32_t v3 = ra4x32_chi(u3, ra4x32_rotl32(v0, 13u), ra4x32_fshl32(v2, v0, 5u));
-    uint32_t v1 = ra4x32_chi(u1, ra4x32_rotl32(v2, 17u), ra4x32_fshl32(v0, v2, 7u));
+    uint32_t v0 = u0 + u3 + w0;
     uint32_t w0n = w0 + RA4X32_WEYL_S0;
     uint32_t cry = ra4x32_add_carry32(w0, RA4X32_WEYL_S0, w0n);
+    st[0] = w0n;
+    st[1] = w1 + RA4X32_WEYL_S1 + cry;
 
+    uint32_t v3 = ra4x32_chi(u3, ra4x32_rotl32(v0, 13u), ra4x32_fshl32(v2, v0, 5u));
+    uint32_t v1 = ra4x32_chi(u1, ra4x32_rotl32(v2, 17u), ra4x32_fshl32(v0, v2, 7u));
     out[0] = v0 ^ (v0 >> 15u);
     out[1] = v1 ^ (v1 >> 15u);
     out[2] = v2 ^ (v2 >> 15u);
     out[3] = v3 ^ (v3 >> 15u);
-
-    st[0] = w0n;
-    st[1] = w1 + RA4X32_WEYL_S1 + cry;
-    st[2] = b + w0;
-    st[3] = c + ra4x32_fshl32(w1, b, 13u);
-    st[4] = d + ra4x32_chi(w0, b, c);
-    st[5] = ra4x32_rotl32(a, 7u) + ra4x32_chi(d, c, b);
 }
 
 static inline void ra4x32_eval_k4(uint32_t key, uint32_t addr, uint32_t out[4]) {

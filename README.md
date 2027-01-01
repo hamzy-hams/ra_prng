@@ -48,11 +48,12 @@ typedef struct { uint64_t w, a, b, c; } ra64_t;
 
 static inline uint64_t ra64_next_u64(ra64_t *st) {
     uint64_t w = st->w, a = st->a, b = st->b, c = st->c;
+    uint64_t ra = ra64_rotl64(a, 17);
     uint64_t out = ra64_rotl64(a ^ c, 29) + b;
-    st->w = w + UINT64_C(0x9E3779B97F4A7C15);  /* odd-Weyl period anchor */
     st->a = b + w;
+    st->w = w + UINT64_C(0x9E3779B97F4A7C15);  /* odd-Weyl period anchor */
     st->b = c + b;
-    st->c = c + ra64_rotl64(a, 17);
+    st->c = c + ra;
     return out;
 }
 ```
@@ -73,7 +74,7 @@ uint64_t single = ra64_eval_2d_k1(0x1234ULL, 42ULL);    /* O(1) K=1 draw (== x0)
 Verify all five standalone headers and 4,096-word cross-reference KATs in one command:
 
 ```bash
-cc -O3 -std=c99 family/test_family_kat.c -o test_family_kat && ./test_family_kat
+cc -O3 family/test_family_kat.c -lm -o /tmp/test_family_kat && (cd family && /tmp/test_family_kat)
 ```
 
 ---

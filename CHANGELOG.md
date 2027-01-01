@@ -16,7 +16,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   (276 nodes / 375 edges / 32 communities; other `graphify-out/*` outputs are
   regenerable and gitignored).
 
+### Changed
+- `family/ra64/ra64.h` and `family/ra4x32/ra4x32.h` (`v1.0.1`): reorder statements in the
+  step functions so compilers need fewer register copies. Outputs and `KAT.hex` are unchanged.
+  Cycle and instruction counts under `benchmarks/` were measured with the `v1.0.0` order.
+
 ### Fixed
+- `README.md`: the KAT command failed to compile with `-std=c99` on recent GCC and looked for
+  `KAT.hex` outside `family/`.
 - `.gitignore`: every pattern line used a trailing `# comment`, which git does not
   treat as a comment - the whole line (including the comment text) was the literal,
   never-matching pattern. `*.so`/`*.o`/`*.a`/`*.out` were consequently never actually
